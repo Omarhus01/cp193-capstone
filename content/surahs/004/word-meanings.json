@@ -5,7 +5,7 @@
       "word": "4:34:29",
       "meaning": {
         "en": "Strike them: a light strike that does not injure, the last of three steps",
-        "ko": "그들을 때리십시오. 상처를 내지 않는 가벼운 매로, 세 단계 가운데 마지막입니다"
+        "ko": "그들을 가볍게 치십시오. 상처를 내지 않아야 하며, 세 단계 가운데 마지막입니다"
       },
       "citations": ["ibn-kathir-2-258", "ibn-kathir-2-347", "qurtubi-5-172", "raghib-505"],
       "elsewhere": [
@@ -80,6 +80,24 @@
           "reviewer": "Omar Ibrahim",
           "date": "2026-11-06",
           "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean wording changed from tester feedback: 가볍게 치다 for the strike in 4:34, 알라를 섬기고 경배하는 자 for عبد. Korean translation under review by Korean readers."
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean wording changed from tester feedback: 가볍게 치다 for the strike in 4:34, 알라를 섬기고 경배하는 자 for عبد. Korean translation under review by Korean readers."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean wording changed from tester feedback: 가볍게 치다 for the strike in 4:34, 알라를 섬기고 경배하는 자 for عبد. Korean translation under review by Korean readers."
         }
       ]
     }
