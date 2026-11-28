@@ -18,7 +18,7 @@
       },
       {
         "en": "In a hadith qudsi, Allah divides it between Himself and His servant: the verses of praise belong to Allah, 1:5 is shared between them, and the request for guidance belongs to the servant. The reading sections on this page follow that division.",
-        "ko": "하디스 쿠드시에서 알라께서는 이 수라를 자신과 종 사이에 나누십니다. 찬양하는 절들은 알라의 몫이고, 5절은 알라와 종이 함께 나누며, 인도를 구하는 절들은 종의 몫입니다. 이 페이지의 읽기 구간도 이 나눔을 따릅니다.",
+        "ko": "하디스 쿠드시에서 알라께서는 이 수라를 자신과 알라를 섬기고 경배하는 자 사이에 나누십니다. 찬양하는 절들은 알라의 몫이고, 5절은 알라와 알라를 섬기고 경배하는 자가 함께 나누며, 인도를 구하는 절들은 알라를 섬기고 경배하는 자의 몫입니다. 이 페이지의 읽기 구간도 이 나눔을 따릅니다.",
         "citations": [
           { "passage": "ibn-kathir-1-18-30", "quoting": "Muslim" },
           "ibn-uthaymin-1-3-20"
@@ -63,6 +63,24 @@
         "reviewer": "Omar Ibrahim",
         "date": "2026-11-04",
         "notes": "Published for user testing; Korean translation under review by Korean readers."
+      },
+      {
+        "status": "ko_drafted",
+        "reviewer": "Omar Ibrahim",
+        "date": "2026-11-28",
+        "notes": "Korean wording changed from tester feedback: 가볍게 치다 for the strike in 4:34, 알라를 섬기고 경배하는 자 for عبد. Korean translation under review by Korean readers."
+      },
+      {
+        "status": "ko_approved",
+        "reviewer": "Omar Ibrahim",
+        "date": "2026-11-28",
+        "notes": "Korean wording changed from tester feedback: 가볍게 치다 for the strike in 4:34, 알라를 섬기고 경배하는 자 for عبد. Korean translation under review by Korean readers."
+      },
+      {
+        "status": "published",
+        "reviewer": "Omar Ibrahim",
+        "date": "2026-11-28",
+        "notes": "Korean wording changed from tester feedback: 가볍게 치다 for the strike in 4:34, 알라를 섬기고 경배하는 자 for عبد. Korean translation under review by Korean readers."
       }
     ]
   }
