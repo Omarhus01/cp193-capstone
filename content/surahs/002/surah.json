@@ -1,1 +1,80 @@
-{ "$schema": "../../schema/surah.schema.json", "names": { "en": "Al-Baqara", "ko": null } }
+{
+  "$schema": "../../schema/surah.schema.json",
+  "names": { "en": "Al-Baqara", "ko": "알바까라" },
+  "brief": {
+    "items": [
+      {
+        "en": "**Al-Baqara, \"the Cow.\"** The surah takes its name from the cow in the story of Mūsā and the Children of Israel (2:67–73). One early report tells people to call it \"the surah in which the cow is mentioned\" rather than \"Surat al-Baqara\".",
+        "ko": "**알바까라, '암소'.** 이 수라의 이름은 무사와 이스라엘 자손 이야기에 나오는 암소(2:67–73)에서 왔습니다. 한 초기 전승은 이 수라를 '수라 알바까라'라고 하지 말고 '암소 이야기가 나오는 수라'라고 부르라고 합니다.",
+        "citations": ["ibn-kathir-tayba-1-156", "alusi-1-101"]
+      },
+      {
+        "en": "**Is it allowed to say \"Surat al-Baqara\"?** One report has the Prophet ﷺ telling people not to say \"Surat al-Baqara\" but \"the surah in which the cow is mentioned.\" Ibn Kathīr says this report is not sound as the Prophet's ﷺ words: one of its narrators is weak and cannot be relied on. Against it stands a sound report in al-Bukhārī and Muslim: Ibn Masʿūd threw his pebbles at the Jamra, the pillar pilgrims throw pebbles at during the Hajj, and said, \"This is where the one to whom Surat al-Baqara was revealed stood\". Al-Ālūsī says that for this reason most scholars allowed the name without dislike. He adds a possible reconciliation: the name \"Surat al-Baqara\" may have been disliked early on, when the disbelievers mocked it, and once Islam was established the prohibition was lifted and the name spread without objection.",
+        "ko": "**'수라 알바까라'라고 불러도 될까요?** 한 전승에 따르면 예언자 ﷺ께서 '수라 알바까라'라고 하지 말고 '암소 이야기가 나오는 수라'라고 하라고 말씀하셨다고 합니다. 이븐 카시르는 이 전승을 예언자 ﷺ의 말씀으로 볼 수 없다고 말합니다. 전승자 가운데 한 사람을 믿을 수 없어 근거로 삼을 수 없기 때문입니다. 반대로 알부카리와 무슬림에는 확실한 전승이 있습니다. 이븐 마스우드가 하지(메카 순례) 때 순례자들이 돌을 던지는 기둥인 자므라에 돌을 던지고 나서 \"이곳은 수라 알바까라가 내려진 분께서 서셨던 자리이다\"라고 말했다는 것입니다. 알알루시에 따르면 그래서 대부분의 학자는 이 이름을 꺼리지 않고 허용했습니다. 알알루시는 두 전승을 함께 이해하는 길도 하나 내놓습니다. 불신자들이 이 이름을 비웃던 초기에는 '수라 알바까라'라는 이름을 꺼렸지만, 이슬람이 자리를 잡은 뒤에는 그 금지가 풀려 이 이름이 아무 반대 없이 널리 쓰였을 수 있다는 것입니다.",
+        "citations": ["ibn-kathir-tayba-1-156", "alusi-1-101"]
+      },
+      {
+        "en": "**Al-Zahrāwān, \"the two bright ones.\"** The Prophet ﷺ said: \"Recite the two bright ones, al-Baqara and Āl ʿImrān, for they will come on the Day of Resurrection like two clouds, or two canopies, or two flocks of birds in ranks. Recite al-Baqara, for taking it is a blessing, leaving it is a regret, and the sorcerers cannot withstand it.\" Ibn al-Jawzī explains zahrāwān as \"the two that give light,\" and the report is in Ṣaḥīḥ Muslim.",
+        "ko": "**알자흐라완, '빛나는 두 수라'.** 예언자 ﷺ께서 말씀하셨습니다. \"빛나는 두 수라, 알바까라와 알이므란을 낭송하라. 이 두 수라는 부활의 날에 두 구름처럼, 또는 두 그늘처럼, 또는 줄지어 나는 두 새 떼처럼 올 것이다. 알바까라를 낭송하라. 이 수라를 붙드는 것은 축복이고, 버려두는 것은 후회이며, 마술사들은 이 수라를 당해 내지 못한다.\" 이븐 알자우지는 자흐라완을 '빛을 내는 두 가지'로 풀이하며, 이 하디스는 사히흐 무슬림에 실려 있습니다.",
+        "citations": ["ibn-al-jawzi-1-24"]
+      },
+      {
+        "en": "**Fusṭāṭ al-Qurʾān, \"the tent of the Quran.\"** A fusṭāṭ is a large tent that shelters many people. The surah was called this for its size and splendor and for the rulings and counsel it gathers. Al-Ālūsī says the Successor Khālid ibn Maʿdān used this name, and that it also comes in a report attributed to the Prophet ﷺ in Musnad al-Firdaws. That report has no reliable chain in our sources.",
+        "ko": "**푸스따뜨 알꾸란, '꾸란의 천막'.** 푸스따뜨는 많은 사람이 그 아래 머무는 큰 천막입니다. 이 수라는 크고 장엄하며, 많은 규정과 권고를 한데 모았기 때문에 이렇게 불렸습니다. 알알루시에 따르면 타비운 세대의 칼리드 이븐 마아단이 이 이름을 썼고, 무스나드 알피르다우스에 예언자 ﷺ의 말씀으로 전해지는 하디스에도 이 이름이 나옵니다. 우리가 살펴본 자료에서 이 하디스에는 믿을 만한 전승 고리가 없습니다.",
+        "citations": ["ibn-atiyya-1-81", "alusi-1-101"]
+      },
+      {
+        "en": "**Sanām al-Qurʾān, \"the peak of the Quran.\"** Ibn ʿAṭiyya reports, without a chain, that the Prophet ﷺ said: \"Everything has a peak, and the peak of the Quran is al-Baqara; in it is a verse that is the chief of the verses of the Quran, the Verse of the Throne\".",
+        "ko": "**사남 알꾸란, '꾸란의 봉우리'.** 이븐 아띠야는 전승 고리 없이, 예언자 ﷺ께서 이렇게 말씀하셨다고 전합니다. \"모든 것에는 봉우리가 있고, 꾸란의 봉우리는 알바까라이다. 그 안에 꾸란의 모든 절 가운데 으뜸인 절이 있으니, 바로 옥좌의 절이다.\"",
+        "citations": ["ibn-atiyya-1-81"]
+      },
+      {
+        "en": "**Called by its opening letters.** Al-Ṭabarī notes that surahs were also named by the letters they open with, with something added to tell them apart, so a person might say \"I recited Alif Lām Mīm al-Baqara\".",
+        "ko": "**첫 글자로 부르는 이름.** 알따바리에 따르면, 수라는 그 수라를 여는 글자로도 불렸고, 다른 수라와 구별하려고 이름을 조금 덧붙였습니다. 그래서 \"나는 알리프 람 밈 알바까라를 낭송했다\"라고 말하기도 했습니다.",
+        "citations": ["tabari-1-212"]
+      },
+      {
+        "en": "**\"Companions of Surat al-Baqara.\"** The name became a rallying call. Ibn Kathīr reports that the Prophet ﷺ, seeing his Companions fall back, called out \"O companions of Surat al-Baqara,\" and he thinks this was at Ḥunayn. The Companions are the people who met the Prophet ﷺ, believed in him and died as Muslims. At al-Yamāma, against Musaylima's army, the Muhājirūn and the Anṣār called to each other the same way until Allah gave them victory. These reports come through Ibn Mardawayh and Ibn Abī Shayba; Ibn Kathīr does not grade them.",
+        "ko": "**\"수라 알바까라의 사람들이여!\"** 이 이름은 사람들을 다시 불러 모으는 외침이 되었습니다. 이븐 카시르에 따르면, 예언자 ﷺ께서는 사하바가 뒤로 물러서는 것을 보시고 \"수라 알바까라의 사람들이여!\"라고 외치셨습니다. 이븐 카시르는 이 일이 후나인 전투 때였을 것으로 봅니다. 사하바는 예언자 ﷺ를 직접 뵙고 그분을 믿었으며, 무슬림으로 세상을 떠난 이들을 말합니다. 알야마마에서 무사일리마의 군대와 싸울 때에도 무하지룬과 안사르는 서로 이렇게 외쳐 불렀고, 마침내 알라께서 그들에게 승리를 주셨습니다. 이 전승들은 이븐 마르다와이흐와 이븐 아비 샤이바를 거쳐 전해지며, 이븐 카시르는 그 신빙성을 평가하지 않습니다.",
+        "citations": ["ibn-kathir-tayba-1-156"]
+      },
+      {
+        "en": "Its verses are counted as 285, 286 or 287 depending on the counting tradition; the mushaf on this site counts 286. It was revealed in Medina, and Ibn ʿAbbās said it was the first surah revealed there. Medinan surahs speak to a community that already believed, so their warnings are usually less severe, they go into the details of practice, and their verses are usually longer. Ibn ʿAṭiyya reports that it holds five hundred rulings and fifteen parables, and that Ibn ʿUmar spent eight years learning it with its understanding.",
+        "ko": "이 수라의 절 수는 절을 세는 전통에 따라 285절, 286절, 287절로 다릅니다. 이 사이트의 무스하프는 286절로 셉니다. 이 수라는 메디나에서 계시되었고, 이븐 압바스는 메디나에서 가장 먼저 내려온 수라라고 말했습니다. 메디나 수라는 이미 믿음을 가진 공동체를 향해 말합니다. 그래서 경고는 대체로 덜 엄하고, 신앙 실천을 자세히 다루며, 절도 대체로 깁니다. 이븐 아띠야는 이 수라에 규정 오백 가지와 비유 열다섯 가지가 들어 있고, 이븐 우마르가 이 수라를 그 뜻까지 익히는 데 여덟 해가 걸렸다고 전합니다.",
+        "citations": ["ibn-atiyya-1-81", "alusi-1-101", "ibn-al-jawzi-1-24", "ibn-uthaymin-1-21"]
+      },
+      {
+        "en": "It opens by describing three kinds of people. Mujāhid said the opening verses, from Alif Lām Mīm to 2:5, the surah's first page in the mushaf, describe the believers, the next two the disbelievers, and the following thirteen the hypocrites. Al-Fātiḥa ends with a prayer for guidance to the straight path, and al-Baqara begins with \"This is the Book... guidance\": al-Ālūsī suggests the opening answers that prayer: the guidance asked for is this Book. He also notes that al-Fātiḥa praises Allah as Lord, then turns to worship, then asks for guidance, and al-Baqara follows the same order.",
+        "ko": "이 수라는 세 부류의 사람을 그리며 시작합니다. 무자히드는 알리프 람 밈부터 2:5까지, 곧 무스하프에서 이 수라의 첫 쪽에 있는 절들이 믿는 이들을, 다음 두 절이 불신자들을, 그다음 열세 절이 위선자들을 그린다고 말했습니다. 알파티하는 곧은 길로 인도해 달라는 기도로 끝나고, 알바까라는 \"저 경전은… 인도이다\"로 시작합니다. 알알루시는 이 시작을 그 기도에 대한 답으로 봅니다. 사람이 구한 인도가 바로 이 경전이라는 것입니다. 알알루시는 또 알파티하가 먼저 알라를 랍브로 찬양하고, 이어 경배로 넘어가고, 마지막에 인도를 구하는데, 알바까라도 같은 순서를 따른다고 말합니다.",
+        "citations": ["ibn-kathir-tayba-1-171", "alusi-1-101", "alusi-1-109"]
+      },
+      {
+        "en": "The Prophet ﷺ said: \"Do not make your houses graves, for Satan does not enter a house in which Surat al-Baqara is recited\". In the hadith of the two bright ones (see the names), he also said that taking al-Baqara is a blessing, leaving it is a regret, and the sorcerers cannot withstand it.",
+        "ko": "예언자 ﷺ께서 말씀하셨습니다. \"너희 집을 무덤으로 만들지 말라. 수라 알바까라를 낭송하는 집에는 사탄이 들어오지 않기 때문이다.\" 또 빛나는 두 수라의 하디스(수라의 이름 참고)에서, 알바까라를 붙드는 것은 축복이고 버려두는 것은 후회이며 마술사들은 이 수라를 당해 내지 못한다고 말씀하셨습니다.",
+        "citations": ["ibn-al-jawzi-1-24", "jazairi-1-18"]
+      }
+    ],
+    "status": "published",
+    "review": [
+      { "status": "en_approved", "reviewer": "Omar Ibrahim", "date": "2026-11-27" },
+      {
+        "status": "ko_drafted",
+        "reviewer": "Omar Ibrahim",
+        "date": "2026-11-28",
+        "notes": "Korean first draft, written from the meaning (docs/content-drafts/al-baqara-1-5-ko.md, Korean style); pending review by Korean readers"
+      },
+      {
+        "status": "ko_approved",
+        "reviewer": "Omar Ibrahim",
+        "date": "2026-12-07",
+        "notes": "Published for user testing; Korean translation under review by Korean readers."
+      },
+      {
+        "status": "published",
+        "reviewer": "Omar Ibrahim",
+        "date": "2026-12-07",
+        "notes": "Published for user testing; Korean translation under review by Korean readers."
+      }
+    ]
+  }
+}
