@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import en from "../messages/en.json";
 import ko from "../messages/ko.json";
-import { FIXTURE_NARRATOR, FIXTURE_PASSAGE_URL, fixtureBundle } from "./fixtures/content";
+import { FIXTURE_NARRATOR, FIXTURE_PASSAGE_URL } from "./fixtures/content";
 import { expectNoBrokenLinks } from "./links";
 import { E2E_FEEDBACK_URL } from "../playwright.config";
 import {
@@ -11,13 +11,12 @@ import {
   assertLocalTestServer,
   LOCAL_SUPABASE_SKIP_REASON,
   localSupabaseEnabled,
-  restoreContent,
-  seedContent,
   type TestUser,
 } from "./local-supabase";
 
-// The surah page with fixture content (e2e/fixtures/content.ts) seeded into a local Supabase.
-// The tests share that database, so they run one at a time.
+// The surah page with fixture content (e2e/fixtures/content.ts) in a local Supabase. The content
+// is seeded once, before any page is opened, and content/ is put back after the run
+// (e2e/global-setup.ts, ADR 0028). The tests share that database, so they run one at a time.
 test.describe.configure({ mode: "serial" });
 
 let user: TestUser;
@@ -26,16 +25,12 @@ test.beforeAll(async () => {
   test.skip(!localSupabaseEnabled, LOCAL_SUPABASE_SKIP_REASON);
   // The tests log in through the app: its server must use the same local Supabase.
   await assertLocalTestServer(test.info().project.use.baseURL);
-  await seedContent(fixtureBundle());
   user = await createTestUser();
 });
 
 test.afterAll(async () => {
-  if (localSupabaseEnabled) {
-    restoreContent();
-    if (user) {
-      await deleteTestUser(user);
-    }
+  if (localSupabaseEnabled && user) {
+    await deleteTestUser(user);
   }
 });
 
@@ -300,24 +295,11 @@ test.describe("verses with no explanation yet (ADR 0025)", () => {
 });
 
 test.describe("the home page's list of surahs", () => {
-  // Other spec files open the home page in parallel, maybe before the fixtures are seeded, and the
-  // server keeps published content cached; it refreshes an entry in the background once it is a
-  // minute old (ADR 0014). So the first test reloads until the list shows the fixtures.
-  test.describe.configure({ timeout: 150_000 });
-
-  /** The list on the home page in `locale`, once it shows the fixture surahs. */
+  /** The list on the home page in `locale`. */
   async function fixtureSurahList(page: Page, locale: "en" | "ko") {
     const messages = locale === "en" ? en : ko;
-    const list = page.getByRole("region", { name: messages.home.surahsTitle });
-    await expect(async () => {
-      await page.goto(`/${locale}`);
-      await expect(list.getByRole("link")).toHaveCount(3, { timeout: 1_000 });
-      await expect(list.getByRole("link").first()).toContainText(
-        locale === "en" ? "1. [Fixture surah 1]" : "1. [픽스처 수라 1]",
-        { timeout: 1_000 },
-      );
-    }).toPass({ timeout: 120_000, intervals: [2_000, 5_000] });
-    return list;
+    await page.goto(`/${locale}`);
+    return page.getByRole("region", { name: messages.home.surahsTitle });
   }
 
   test("lists every surah in the database, with the verses a partial one holds", async ({
@@ -357,28 +339,11 @@ const pager = (page: Page, where: "header" | "end" = "header") =>
     exact: true,
   });
 
-/**
- * Opens a fixture surah once the server's cached list of surahs holds the fixtures (1, 2 and 4):
- * the list may still be the one from before they were seeded (see the home page's list above).
- */
-async function openWithFixtureList(page: Page, path: string) {
-  await openLoggedIn(page, path);
-  await expect(async () => {
-    await page.goto(path.replace(/\/surah\/\d+$/, "/surah/2"));
-    await expect(
-      pager(page).getByRole("link", { name: new RegExp(`^${en.surah.pager.next}`) }),
-    ).toHaveAttribute("href", "/en/surah/4", { timeout: 1_000 });
-  }).toPass({ timeout: 120_000, intervals: [2_000, 5_000] });
-  await page.goto(path);
-}
-
 test.describe("moving between surahs (issue 6)", () => {
-  test.describe.configure({ timeout: 150_000 });
-
   test("the previous and next links follow the surahs on the site, skipping missing ones", async ({
     page,
   }) => {
-    await openWithFixtureList(page, "/en/surah/2");
+    await openLoggedIn(page, "/en/surah/2");
     for (const where of ["header", "end"] as const) {
       const links = pager(page, where).getByRole("link");
       await expect(links).toHaveCount(2);
@@ -402,7 +367,7 @@ test.describe("moving between surahs (issue 6)", () => {
   });
 
   test("the header's switcher finds a surah by number or name and opens it", async ({ page }) => {
-    await openWithFixtureList(page, "/en/surah/1");
+    await openLoggedIn(page, "/en/surah/1");
     const button = page.getByRole("button", { name: en.surah.switcher.open });
     await expect(button).toHaveAttribute("aria-expanded", "false");
     await button.click();
@@ -440,7 +405,7 @@ test.describe("moving between surahs (issue 6)", () => {
   });
 
   test("the switcher finds a surah by its Korean name on Korean pages", async ({ page }) => {
-    await openWithFixtureList(page, "/en/surah/1");
+    await openLoggedIn(page, "/en/surah/1");
     await page.goto("/ko/surah/1");
     await page.getByRole("button", { name: ko.surah.switcher.open }).click();
     await page
@@ -453,7 +418,7 @@ test.describe("moving between surahs (issue 6)", () => {
   });
 
   test("the switcher works from the keyboard alone", async ({ page }) => {
-    await openWithFixtureList(page, "/en/surah/1");
+    await openLoggedIn(page, "/en/surah/1");
     const button = page.getByRole("button", { name: en.surah.switcher.open });
 
     // Escape closes it and puts focus back on the button.
@@ -478,7 +443,7 @@ test.describe("moving between surahs (issue 6)", () => {
   });
 
   test("a press outside closes the switcher", async ({ page }) => {
-    await openWithFixtureList(page, "/en/surah/1");
+    await openLoggedIn(page, "/en/surah/1");
     await page.getByRole("button", { name: en.surah.switcher.open }).click();
     await expect(
       page.getByRole("searchbox", { name: en.surah.switcher.searchLabel }),
@@ -746,8 +711,7 @@ test.describe("on a phone", () => {
   test("the surah switcher and the previous and next links fit a narrow screen", async ({
     page,
   }) => {
-    test.setTimeout(150_000);
-    await openWithFixtureList(page, "/en/surah/2");
+    await openLoggedIn(page, "/en/surah/2");
     for (const width of [390, 320]) {
       await page.setViewportSize({ width, height: 800 });
       await expectInsideWindow(page, pager(page));
