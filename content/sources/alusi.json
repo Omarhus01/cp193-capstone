@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema/source.schema.json",
+  "source": {
+    "id": "alusi",
+    "titleAr": "روح المعاني",
+    "titleEn": "Rūḥ al-Maʿānī",
+    "author": "al-Ālūsī",
+    "edition": "Dār al-Kutub al-ʿIlmiyya 1415",
+    "type": "tafsir"
+  },
+  "passages": [
+    {
+      "id": "alusi-1-101",
+      "volume": "1",
+      "page": "101",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/22835/99"
+    },
+    {
+      "id": "alusi-1-102",
+      "volume": "1",
+      "page": "102",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/22835/100"
+    },
+    {
+      "id": "alusi-1-109",
+      "volume": "1",
+      "page": "109",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/22835/107"
+    }
+  ]
+}

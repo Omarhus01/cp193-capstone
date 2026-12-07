@@ -1,0 +1,22 @@
+{
+  "$schema": "../schema/source.schema.json",
+  "source": {
+    "id": "ibn-al-jawzi",
+    "titleAr": "زاد المسير",
+    "titleEn": "Zād al-Masīr",
+    "author": "Ibn al-Jawzī",
+    "edition": "ed. al-Mahdī, Dār al-Kitāb al-ʿArabī 1422",
+    "type": "tafsir"
+  },
+  "passages": [
+    {
+      "id": "ibn-al-jawzi-1-24",
+      "volume": "1",
+      "page": "24",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/23619/17"
+    }
+  ]
+}

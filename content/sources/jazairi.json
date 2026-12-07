@@ -29,6 +29,33 @@
         "ko": null
       },
       "url": "https://shamela.ws/book/10088/471"
+    },
+    {
+      "id": "jazairi-1-18",
+      "volume": "1",
+      "page": "18",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/10088/15"
+    },
+    {
+      "id": "jazairi-1-19",
+      "volume": "1",
+      "page": "19",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/10088/16"
+    },
+    {
+      "id": "jazairi-1-21",
+      "volume": "1",
+      "page": "21",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/10088/18"
     }
   ]
 }

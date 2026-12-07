@@ -1,0 +1,22 @@
+{
+  "$schema": "../schema/source.schema.json",
+  "source": {
+    "id": "saadi",
+    "titleAr": "تيسير الكريم الرحمن",
+    "titleEn": "Taysīr al-Karīm al-Raḥmān",
+    "author": "al-Saʿdī",
+    "edition": null,
+    "type": "tafsir"
+  },
+  "passages": [
+    {
+      "id": "saadi-40",
+      "volume": null,
+      "page": "40–41",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/42/32"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "../schema/source.schema.json",
+  "source": {
+    "id": "tirmidhi",
+    "titleAr": "سنن الترمذي",
+    "titleEn": "Sunan",
+    "author": "al-Tirmidhī",
+    "edition": "ed. Aḥmad Shākir et al., Muṣṭafā al-Bābī al-Ḥalabī",
+    "type": "hadith"
+  },
+  "passages": [
+    {
+      "id": "tirmidhi-2910",
+      "volume": "5",
+      "page": "175–176",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/1435/4966"
+    }
+  ]
+}

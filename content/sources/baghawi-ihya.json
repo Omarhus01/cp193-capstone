@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema/source.schema.json",
+  "source": {
+    "id": "baghawi-ihya",
+    "titleAr": "معالم التنزيل",
+    "titleEn": "Maʿālim al-Tanzīl",
+    "author": "al-Baghawī",
+    "edition": "ed. al-Mahdī, Dār Iḥyāʾ al-Turāth 1420",
+    "type": "tafsir"
+  },
+  "passages": [
+    {
+      "id": "baghawi-ihya-1-80",
+      "volume": "1",
+      "page": "80",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/12217/73"
+    },
+    {
+      "id": "baghawi-ihya-1-81",
+      "volume": "1",
+      "page": "81",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/12217/74"
+    },
+    {
+      "id": "baghawi-ihya-1-84",
+      "volume": "1",
+      "page": "84",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/12217/77"
+    }
+  ]
+}
