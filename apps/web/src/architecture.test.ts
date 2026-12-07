@@ -4,6 +4,10 @@ import { describe, expect, it } from "vitest";
 
 // Checks the layer rules in eslint.config.mjs (CLAUDE.md, Architecture) against sample imports.
 const eslint = new ESLint({ cwd: fileURLToPath(new URL("..", import.meta.url)) });
+// Loading the lint config (the Next.js, React and TypeScript plugins) takes seconds; each lint
+// after it takes milliseconds. Load it here, while the file is set up, so the first case doesn't
+// pay for it inside its time limit (issue 72).
+await eslint.calculateConfigForFile("src/components/Example.tsx");
 
 async function restrictedImports(filePath: string, source: string): Promise<number> {
   const [result] = await eslint.lintText(`${source}\n`, { filePath });
