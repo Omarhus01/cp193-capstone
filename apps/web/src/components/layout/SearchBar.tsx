@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 export function SearchBar() {
   const t = useTranslations("header");
   return (
-    <div className="group relative w-full max-w-72">
+    <div className="group relative w-full max-w-72 min-w-0">
       <label htmlFor="site-search" className="sr-only">
         {t("searchLabel")}
       </label>
