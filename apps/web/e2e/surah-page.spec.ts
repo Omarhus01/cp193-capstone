@@ -785,6 +785,37 @@ test("the questions panel follows the section in view", async ({ page }) => {
   ).toHaveAttribute("aria-current", "location");
 });
 
+// A jump to a section near the end of a short page lands at the bottom, where the page marks the
+// last section. The section the reader picked now stays marked until they scroll (issue 64).
+test("a section picked from the list stays current until the reader scrolls", async ({ page }) => {
+  await openLoggedIn(page, "/en/surah/1");
+  const panel = page.getByRole("complementary");
+  const nav = page.getByRole("navigation", { name: en.surah.readingSections });
+
+  // A window tall enough that the page can't scroll 1:3 up to its top.
+  const { sectionTop, pageHeight } = await section(page, "1:3").evaluate((element) => ({
+    sectionTop: element.getBoundingClientRect().top + scrollY,
+    pageHeight: document.documentElement.scrollHeight,
+  }));
+  await page.setViewportSize({ width: 1280, height: Math.ceil(pageHeight - sectionTop) + 100 });
+
+  await nav.getByRole("link", { name: /^1:3/ }).click();
+  const atBottom = () =>
+    page.evaluate(
+      () => scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2,
+    );
+  expect(await atBottom()).toBe(true);
+  await expect(panel.getByText("Reading now: 1:3")).toBeVisible();
+  await expect(nav.getByRole("link", { name: /^1:3/ })).toHaveAttribute("aria-current", "location");
+
+  // Once the reader scrolls, the section in view counts again: at the bottom, the last one.
+  await page.mouse.wheel(0, -200);
+  await expect.poll(atBottom).toBe(false);
+  await page.mouse.wheel(0, 400);
+  await expect.poll(atBottom).toBe(true);
+  await expect(panel.getByText("Reading now: 1:4–5")).toBeVisible();
+});
+
 test("the questions panel lists the section's questions and opens each answer with its sources", async ({
   page,
 }) => {
