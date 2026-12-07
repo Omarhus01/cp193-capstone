@@ -1,0 +1,22 @@
+{
+  "$schema": "../schema/source.schema.json",
+  "source": {
+    "id": "ibn-atiyya",
+    "titleAr": "المحرر الوجيز",
+    "titleEn": "al-Muḥarrar al-Wajīz",
+    "author": "Ibn ʿAṭiyya",
+    "edition": "Dār al-Kutub al-ʿIlmiyya 1422",
+    "type": "tafsir"
+  },
+  "passages": [
+    {
+      "id": "ibn-atiyya-1-81",
+      "volume": "1",
+      "page": "81",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/23632/76"
+    }
+  ]
+}

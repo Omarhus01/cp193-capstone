@@ -1,0 +1,22 @@
+{
+  "$schema": "../schema/source.schema.json",
+  "source": {
+    "id": "tabari",
+    "titleAr": "جامع البيان",
+    "titleEn": "Jāmiʿ al-Bayān",
+    "author": "al-Ṭabarī",
+    "edition": "ed. Shākir, Dār al-Tarbiya wa-l-Turāth",
+    "type": "tafsir"
+  },
+  "passages": [
+    {
+      "id": "tabari-1-212",
+      "volume": "1",
+      "page": "212",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/43/216"
+    }
+  ]
+}

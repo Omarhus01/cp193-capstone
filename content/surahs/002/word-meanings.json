@@ -1,0 +1,369 @@
+{
+  "$schema": "../../schema/word-meanings.schema.json",
+  "wordMeanings": [
+    {
+      "word": "2:2:1",
+      "meaning": {
+        "en": "\"That\": normally far, here pointing to the Book's high rank; also used for \"this\"",
+        "ko": "\"저\": 보통 멀리 있는 것을 가리키지만, 여기서는 경전의 높은 지위를 가리킵니다. \"이\"의 뜻으로도 쓰입니다"
+      },
+      "citations": ["ibn-uthaymin-1-25", "ibn-kathir-tayba-1-162"],
+      "elsewhere": [
+        { "verse": null, "en": "Usually something far away", "ko": "보통 멀리 있는 것" }
+      ],
+      "status": "published",
+      "review": [
+        { "status": "en_approved", "reviewer": "Omar Ibrahim", "date": "2026-11-27" },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean first draft, written from the meaning (docs/content-drafts/al-baqara-1-5-ko.md, Korean style); pending review by Korean readers"
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        }
+      ]
+    },
+    {
+      "word": "2:2:2",
+      "meaning": {
+        "en": "The Book, the Quran: something written, letters joined together",
+        "ko": "경전, 곧 꾸란: 쓰인 것, 글자를 이어 모은 것"
+      },
+      "citations": ["baghawi-ihya-1-81", "jazairi-1-19"],
+      "elsewhere": [],
+      "status": "published",
+      "review": [
+        { "status": "en_approved", "reviewer": "Omar Ibrahim", "date": "2026-11-27" },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean first draft, written from the meaning (docs/content-drafts/al-baqara-1-5-ko.md, Korean style); pending review by Korean readers"
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        }
+      ]
+    },
+    {
+      "word": "2:2:4",
+      "meaning": {
+        "en": "Doubt that unsettles the heart, not only doubt",
+        "ko": "단순한 의심이 아니라 마음을 흔드는 의심"
+      },
+      "citations": ["ibn-uthaymin-1-26", "qasimi-1-243"],
+      "elsewhere": [],
+      "status": "published",
+      "review": [
+        { "status": "en_approved", "reviewer": "Omar Ibrahim", "date": "2026-11-27" },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean first draft, written from the meaning (docs/content-drafts/al-baqara-1-5-ko.md, Korean style); pending review by Korean readers"
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        }
+      ]
+    },
+    {
+      "word": "2:2:6",
+      "meaning": {
+        "en": "Guidance: both showing the way and being enabled to follow it",
+        "ko": "인도: 길을 보여 주는 것과 그 길을 따를 수 있게 해 주는 것"
+      },
+      "citations": ["ibn-uthaymin-1-29", "qasimi-1-243"],
+      "elsewhere": [
+        {
+          "verse": "41:17",
+          "en": "Thamūd \"We guided them\": shown the way only, and they chose blindness",
+          "ko": "사무드에 대해 \"우리는 그들을 인도했다\": 길을 보여 주기만 했고, 그들은 눈먼 채로 있기를 택했습니다"
+        }
+      ],
+      "status": "published",
+      "review": [
+        { "status": "en_approved", "reviewer": "Omar Ibrahim", "date": "2026-11-27" },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean first draft, written from the meaning (docs/content-drafts/al-baqara-1-5-ko.md, Korean style); pending review by Korean readers"
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        }
+      ]
+    },
+    {
+      "word": "2:5:3",
+      "meaning": {
+        "en": "Guidance: both showing the way and being enabled to follow it",
+        "ko": "인도: 길을 보여 주는 것과 그 길을 따를 수 있게 해 주는 것"
+      },
+      "citations": ["ibn-uthaymin-1-29", "qasimi-1-243"],
+      "elsewhere": [
+        {
+          "verse": "41:17",
+          "en": "Thamūd \"We guided them\": shown the way only, and they chose blindness",
+          "ko": "사무드에 대해 \"우리는 그들을 인도했다\": 길을 보여 주기만 했고, 그들은 눈먼 채로 있기를 택했습니다"
+        }
+      ],
+      "status": "published",
+      "review": [
+        { "status": "en_approved", "reviewer": "Omar Ibrahim", "date": "2026-11-27" },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean first draft, written from the meaning (docs/content-drafts/al-baqara-1-5-ko.md, Korean style); pending review by Korean readers"
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        }
+      ]
+    },
+    {
+      "word": "2:2:7",
+      "meaning": {
+        "en": "Those who shield themselves from Allah's punishment by obeying Him",
+        "ko": "알라께 순종하여 알라의 벌에서 자신을 지키는 이들"
+      },
+      "citations": ["ibn-kathir-tayba-1-164", "ibn-uthaymin-1-28"],
+      "elsewhere": [],
+      "status": "published",
+      "review": [
+        { "status": "en_approved", "reviewer": "Omar Ibrahim", "date": "2026-11-27" },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean first draft, written from the meaning (docs/content-drafts/al-baqara-1-5-ko.md, Korean style); pending review by Korean readers"
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        }
+      ]
+    },
+    {
+      "word": "2:3:3",
+      "meaning": {
+        "en": "The unseen: all that is beyond the senses and known through revelation",
+        "ko": "보이지 않는 것: 감각 너머에 있어 계시로만 알 수 있는 모든 것"
+      },
+      "citations": ["ibn-uthaymin-1-30", "baghawi-ihya-1-84"],
+      "elsewhere": [],
+      "status": "published",
+      "review": [
+        { "status": "en_approved", "reviewer": "Omar Ibrahim", "date": "2026-11-27" },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean first draft, written from the meaning (docs/content-drafts/al-baqara-1-5-ko.md, Korean style); pending review by Korean readers"
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        }
+      ]
+    },
+    {
+      "word": "2:3:4",
+      "meaning": {
+        "en": "Establish: perform fully and keep it upright, outwardly and inwardly",
+        "ko": "세우다: 겉과 속을 모두 갖추어 온전히 바르게 드리다"
+      },
+      "citations": ["qasimi-1-244", "saadi-40"],
+      "elsewhere": [],
+      "status": "published",
+      "review": [
+        { "status": "en_approved", "reviewer": "Omar Ibrahim", "date": "2026-11-27" },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean first draft, written from the meaning (docs/content-drafts/al-baqara-1-5-ko.md, Korean style); pending review by Korean readers"
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        }
+      ]
+    },
+    {
+      "word": "2:3:5",
+      "meaning": {
+        "en": "The prayer of standing, bowing and prostration",
+        "ko": "서고, 허리 굽히고, 엎드리는 예배"
+      },
+      "citations": ["ibn-kathir-tayba-1-169", "qasimi-1-244"],
+      "elsewhere": [
+        {
+          "verse": null,
+          "en": "Its original Arabic sense is supplication",
+          "ko": "아랍어 본래 뜻은 간구"
+        }
+      ],
+      "status": "published",
+      "review": [
+        { "status": "en_approved", "reviewer": "Omar Ibrahim", "date": "2026-11-27" },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean first draft, written from the meaning (docs/content-drafts/al-baqara-1-5-ko.md, Korean style); pending review by Korean readers"
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        }
+      ]
+    },
+    {
+      "word": "2:4:12",
+      "meaning": { "en": "Are certain, with no doubt at all", "ko": "의심이 조금도 없이 확신하다" },
+      "citations": ["ibn-uthaymin-1-31", "jazairi-1-21"],
+      "elsewhere": [],
+      "status": "published",
+      "review": [
+        { "status": "en_approved", "reviewer": "Omar Ibrahim", "date": "2026-11-27" },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean first draft, written from the meaning (docs/content-drafts/al-baqara-1-5-ko.md, Korean style); pending review by Korean readers"
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        }
+      ]
+    },
+    {
+      "word": "2:5:8",
+      "meaning": {
+        "en": "The successful: who gain what they seek and are saved from what they fear",
+        "ko": "성공한 이들: 바라는 것을 얻고 두려워하는 것에서 구원받은 이들"
+      },
+      "citations": ["ibn-uthaymin-1-32", "jazairi-1-21"],
+      "elsewhere": [
+        {
+          "verse": null,
+          "en": "The root also means to split the earth; a fallāḥ is a farmer",
+          "ko": "이 뿌리에는 땅을 가른다는 뜻도 있으며, 농부를 뜻하는 낱말도 여기서 왔습니다"
+        }
+      ],
+      "status": "published",
+      "review": [
+        { "status": "en_approved", "reviewer": "Omar Ibrahim", "date": "2026-11-27" },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean first draft, written from the meaning (docs/content-drafts/al-baqara-1-5-ko.md, Korean style); pending review by Korean readers"
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        }
+      ]
+    }
+  ]
+}

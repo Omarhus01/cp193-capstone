@@ -7,12 +7,12 @@
       "ayah": 2,
       "words": [
         { "position": 1, "text": "ذَٰلِكَ", "root": null },
-        { "position": 2, "text": "ٱلْكِتَـٰبُ", "root": null },
+        { "position": 2, "text": "ٱلْكِتَـٰبُ", "root": "ك ت ب" },
         { "position": 3, "text": "لَا", "root": null },
-        { "position": 4, "text": "رَيْبَ", "root": null },
+        { "position": 4, "text": "رَيْبَ", "root": "ر ي ب" },
         { "position": 5, "text": "فِيهِ", "root": null },
-        { "position": 6, "text": "هُدًى", "root": null },
-        { "position": 7, "text": "لِّلْمُتَّقِينَ", "root": null }
+        { "position": 6, "text": "هُدًى", "root": "ه د ي" },
+        { "position": 7, "text": "لِّلْمُتَّقِينَ", "root": "و ق ي" }
       ]
     },
     {
@@ -20,9 +20,9 @@
       "words": [
         { "position": 1, "text": "ٱلَّذِينَ", "root": null },
         { "position": 2, "text": "يُؤْمِنُونَ", "root": null },
-        { "position": 3, "text": "بِٱلْغَيْبِ", "root": null },
-        { "position": 4, "text": "وَيُقِيمُونَ", "root": null },
-        { "position": 5, "text": "ٱلصَّلَوٰةَ", "root": null },
+        { "position": 3, "text": "بِٱلْغَيْبِ", "root": "غ ي ب" },
+        { "position": 4, "text": "وَيُقِيمُونَ", "root": "ق و م" },
+        { "position": 5, "text": "ٱلصَّلَوٰةَ", "root": "ص ل و" },
         { "position": 6, "text": "وَمِمَّا", "root": null },
         { "position": 7, "text": "رَزَقْنَـٰهُمْ", "root": null },
         { "position": 8, "text": "يُنفِقُونَ", "root": null }
@@ -42,7 +42,7 @@
         { "position": 9, "text": "قَبْلِكَ", "root": null },
         { "position": 10, "text": "وَبِٱلْـَٔاخِرَةِ", "root": null },
         { "position": 11, "text": "هُمْ", "root": null },
-        { "position": 12, "text": "يُوقِنُونَ", "root": null }
+        { "position": 12, "text": "يُوقِنُونَ", "root": "ي ق ن" }
       ]
     },
     {
@@ -50,12 +50,12 @@
       "words": [
         { "position": 1, "text": "أُو۟لَـٰٓئِكَ", "root": null },
         { "position": 2, "text": "عَلَىٰ", "root": null },
-        { "position": 3, "text": "هُدًى", "root": null },
+        { "position": 3, "text": "هُدًى", "root": "ه د ي" },
         { "position": 4, "text": "مِّن", "root": null },
         { "position": 5, "text": "رَّبِّهِمْ", "root": null },
         { "position": 6, "text": "وَأُو۟لَـٰٓئِكَ", "root": null },
         { "position": 7, "text": "هُمُ", "root": null },
-        { "position": 8, "text": "ٱلْمُفْلِحُونَ", "root": null }
+        { "position": 8, "text": "ٱلْمُفْلِحُونَ", "root": "ف ل ح" }
       ]
     },
     {

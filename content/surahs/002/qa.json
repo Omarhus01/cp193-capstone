@@ -1,0 +1,403 @@
+{
+  "$schema": "../../schema/qa.schema.json",
+  "questions": [
+    {
+      "id": "002-qa-1",
+      "span": { "from": "2:1", "to": "2:1" },
+      "question": {
+        "en": "What do the letters \"Alif Lām Mīm\" mean?",
+        "ko": "\"알리프 람 밈\"은 무슨 뜻인가요?"
+      },
+      "answer": {
+        "en": "Nothing was established from the Prophet ﷺ about them, and the scholars differ. Some, among them reports from Abū Bakr and ʿAlī, said they are a secret Allah kept to Himself. Others said they are names of the surahs, names of the Quran, or the opening letters of names of Allah. Ibn ʿUthaymīn held that they have no meaning at all, and al-Saʿdī that the safest course is not to assign one. Many scholars see a purpose in them: the Quran is made of these same everyday letters, and still no one could produce anything like it.",
+        "ko": "예언자 ﷺ께서 이 글자들의 뜻을 밝히셨다는 확실한 전승은 없고, 학자들의 견해도 나뉩니다. 어떤 학자들은 이 글자들을 알라께서 홀로 간직하신 비밀로 보았고, 아부 바크르와 알리에게서도 이런 말이 전해집니다. 다른 학자들은 수라의 이름이나 꾸란의 이름으로 보았고, 알라의 여러 이름을 여는 첫 글자로 본 학자들도 있습니다. 이븐 우사이민은 이 글자들에 아무 뜻도 없다고 보았고, 알사아디는 뜻을 정하지 않는 것이 가장 안전하다고 보았습니다. 많은 학자는 이 글자들에서 목적을 봅니다. 꾸란은 사람들이 날마다 쓰던 바로 이 글자들로 이루어져 있는데도, 아무도 그와 같은 것을 지어내지 못했습니다."
+      },
+      "citations": [
+        "baghawi-ihya-1-80",
+        "jazairi-1-19",
+        "ibn-kathir-tayba-1-157",
+        "ibn-uthaymin-1-22",
+        "saadi-40",
+        "ibn-uthaymin-1-23",
+        "ibn-kathir-tayba-1-160"
+      ],
+      "status": "published",
+      "review": [
+        { "status": "en_approved", "reviewer": "Omar Ibrahim", "date": "2026-11-27" },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean first draft, written from the meaning (docs/content-drafts/al-baqara-1-5-ko.md, Korean style); pending review by Korean readers"
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        }
+      ]
+    },
+    {
+      "id": "002-qa-2",
+      "span": { "from": "2:1", "to": "2:1" },
+      "question": {
+        "en": "Is there reward in reciting \"Alif Lām Mīm\" without knowing what it means?",
+        "ko": "뜻을 모르고 \"알리프 람 밈\"을 낭송해도 보상이 있나요?"
+      },
+      "answer": {
+        "en": "Yes. The Prophet ﷺ said that whoever reads a letter of the Book of Allah has a good deed for it, worth ten like it, and that Alif, Lām and Mīm are each a letter. So reciting these three earns thirty good deeds, even with their meaning unknown.",
+        "ko": "있습니다. 예언자 ﷺ께서는 알라의 경전에서 한 글자를 읽는 사람은 선행 하나를 얻고 그 선행은 열 배가 된다고 하셨고, 알리프와 람과 밈이 각각 한 글자라고 하셨습니다. 그래서 이 세 글자를 낭송하면, 뜻을 모르더라도 선행 서른의 보상을 받습니다."
+      },
+      "citations": ["alusi-1-102", "tirmidhi-2910"],
+      "status": "published",
+      "review": [
+        { "status": "en_approved", "reviewer": "Omar Ibrahim", "date": "2026-11-27" },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean first draft, written from the meaning (docs/content-drafts/al-baqara-1-5-ko.md, Korean style); pending review by Korean readers"
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        }
+      ]
+    },
+    {
+      "id": "002-qa-3",
+      "span": { "from": "2:1", "to": "2:1" },
+      "question": {
+        "en": "Are the letters a code for dates or future events?",
+        "ko": "이 글자들은 날짜나 앞으로 일어날 일을 담은 암호인가요?"
+      },
+      "answer": {
+        "en": "No. Ibn Kathīr says whoever claims the letters reveal the timing of events \"has claimed what is not his.\" The idea rests on a weak report in which Ḥuyayy ibn Akhṭab counted the letters' number values to guess how long the Prophet's ﷺ community would last. Its chain goes through al-Kalbī, whose reports are not accepted when he alone narrates them, and even the story ends with the counters confused.",
+        "ko": "아닙니다. 이븐 카시르는 이 글자들로 사건이 일어날 때를 알아낼 수 있다고 주장하는 사람은 \"자기 것이 아닌 것을 주장한 것\"이라고 말합니다. 이 생각은 근거가 약한 전승 하나에 기대고 있습니다. 후야이 이븐 아크따브가 글자들의 숫자 값을 더해 예언자 ﷺ의 공동체가 얼마나 이어질지 셈해 보았다는 이야기입니다. 이 전승은 혼자 전할 때는 받아들여지지 않는 전승자 알칼비를 거쳐 전해지며, 이야기 안에서도 셈하던 사람들은 끝내 갈피를 잡지 못합니다."
+      },
+      "citations": ["ibn-kathir-tayba-1-161", "ibn-kathir-tayba-1-162"],
+      "status": "published",
+      "review": [
+        { "status": "en_approved", "reviewer": "Omar Ibrahim", "date": "2026-11-27" },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean first draft, written from the meaning (docs/content-drafts/al-baqara-1-5-ko.md, Korean style); pending review by Korean readers"
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        }
+      ]
+    },
+    {
+      "id": "002-qa-4",
+      "span": { "from": "2:2", "to": "2:2" },
+      "question": {
+        "en": "Why \"that Book\" when the Book is right here?",
+        "ko": "경전이 바로 앞에 있는데 왜 \"저 경전\"이라고 하나요?"
+      },
+      "answer": {
+        "en": "In Arabic, \"that\" can point to rank rather than distance: it lifts the Book up as exalted. Arabs also used \"that\" and \"this\" in each other's place.",
+        "ko": "아랍어에서 '저'는 거리가 아니라 지위를 가리킬 수 있습니다. 경전을 높고 존귀한 것으로 올려 세우는 말입니다. 아랍인들은 또 '저'와 '이'를 서로 바꿔 쓰기도 했습니다."
+      },
+      "citations": ["ibn-uthaymin-1-25", "jazairi-1-19", "ibn-kathir-tayba-1-162"],
+      "status": "published",
+      "review": [
+        { "status": "en_approved", "reviewer": "Omar Ibrahim", "date": "2026-11-27" },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean first draft, written from the meaning (docs/content-drafts/al-baqara-1-5-ko.md, Korean style); pending review by Korean readers"
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        }
+      ]
+    },
+    {
+      "id": "002-qa-5",
+      "span": { "from": "2:2", "to": "2:2" },
+      "question": {
+        "en": "Many people do doubt the Quran. How can it say \"no doubt in it\"?",
+        "ko": "꾸란을 의심하는 사람이 많은데, 어떻게 \"그 안에는 의심이 없다\"고 할 수 있나요?"
+      },
+      "answer": {
+        "en": "The verse describes the Quran itself, not how each person receives it. Al-Qāsimī explains that its proof is so clear that no one who thinks it through has a reason to doubt it; it does not mean that no one ever doubts. The Quran does not ask to be accepted without thought: it is made of the same letters the Arabs spoke every day, it challenges anyone to produce anything like it, and no one could. Ibn ʿUthaymīn compares it to fresh water: it stays fresh even if a sick mouth finds it bitter. He adds that many who claim to doubt it are in fact denying what they know.",
+        "ko": "이 절은 사람마다 꾸란을 어떻게 받아들이는지가 아니라 꾸란 자체를 말합니다. 알까시미는 이렇게 설명합니다. 아무도 의심하지 않는다는 뜻이 아니라, 증거가 너무 분명해서 곰곰이 생각하는 사람에게는 의심할 까닭이 없다는 뜻입니다. 꾸란은 생각 없이 받아들이라고 하지 않습니다. 꾸란은 아랍인들이 날마다 쓰던 바로 그 글자들로 이루어져 있으면서, 누구든 그와 같은 것을 지어내 보라고 도전하고, 아무도 그렇게 하지 못했습니다. 이븐 우사이민은 꾸란을 단물에 견줍니다. 병든 입에는 쓰게 느껴져도 단물은 여전히 단물이라는 것입니다. 이븐 우사이민은 또 꾸란을 의심한다고 하는 사람 가운데 많은 이가 실제로는 자기가 아는 것을 부정하고 있다고 덧붙입니다."
+      },
+      "citations": [
+        "qasimi-1-243",
+        "ibn-uthaymin-1-23",
+        "ibn-kathir-tayba-1-160",
+        "ibn-uthaymin-1-27"
+      ],
+      "status": "published",
+      "review": [
+        { "status": "en_approved", "reviewer": "Omar Ibrahim", "date": "2026-11-27" },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean first draft, written from the meaning (docs/content-drafts/al-baqara-1-5-ko.md, Korean style); pending review by Korean readers"
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        }
+      ]
+    },
+    {
+      "id": "002-qa-6",
+      "span": { "from": "2:2", "to": "2:2" },
+      "question": {
+        "en": "If the Quran is guidance for all people, why does it say \"for the muttaqīn\"?",
+        "ko": "꾸란이 모든 사람을 위한 인도라면, 왜 \"무따끼인을 위한\" 인도라고 하나요?"
+      },
+      "answer": {
+        "en": "Guidance is of two kinds. Showing the way is for everyone, as 2:185 says. Being enabled to follow it comes to those who approach the Book with taqwā, so they are the ones who benefit from it.",
+        "ko": "인도에는 두 가지가 있습니다. 길을 보여 주는 인도는 2:185가 말하듯 모든 사람에게 주어집니다. 그 길을 따를 수 있게 해 주는 인도는 타끄와를 지니고 경전에 다가오는 이들에게 주어지며, 그래서 경전에서 유익을 얻는 사람은 바로 그들입니다."
+      },
+      "citations": ["ibn-uthaymin-1-29", "saadi-40"],
+      "status": "published",
+      "review": [
+        { "status": "en_approved", "reviewer": "Omar Ibrahim", "date": "2026-11-27" },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean first draft, written from the meaning (docs/content-drafts/al-baqara-1-5-ko.md, Korean style); pending review by Korean readers"
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        }
+      ]
+    },
+    {
+      "id": "002-qa-7",
+      "span": { "from": "2:3", "to": "2:3" },
+      "question": {
+        "en": "Why \"establish the prayer\" and not just \"pray\"?",
+        "ko": "왜 그냥 \"예배한다\"가 아니라 \"예배를 세운다\"고 하나요?"
+      },
+      "answer": {
+        "en": "Performing the motions is not enough. Establishing it means doing it fully, on time and with its conditions, and with a heart that is present. Al-Rāghib notes that the Quran praises prayer with this word, and says \"those who pray\" only of the hypocrites, as in 107:4–5, warning those who are heedless of it.",
+        "ko": "동작만 해서는 충분하지 않기 때문입니다. 예배를 세운다는 것은 정해진 시간에, 조건을 갖추고, 깨어 있는 마음으로 예배를 온전히 드리는 것입니다. 알라기브는 꾸란이 예배를 칭찬할 때 이 말을 쓰고, \"예배하는 이들\"이라는 말은 위선자들에 대해서만 쓴다고 짚습니다. 107:4–5가 그 예이며, 예배를 소홀히 하는 이들에 대한 경고입니다."
+      },
+      "citations": ["saadi-40", "qasimi-1-244"],
+      "status": "published",
+      "review": [
+        { "status": "en_approved", "reviewer": "Omar Ibrahim", "date": "2026-11-27" },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean first draft, written from the meaning (docs/content-drafts/al-baqara-1-5-ko.md, Korean style); pending review by Korean readers"
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        }
+      ]
+    },
+    {
+      "id": "002-qa-8",
+      "span": { "from": "2:3", "to": "2:3" },
+      "question": {
+        "en": "Does \"spend from what We provided them\" mean zakāh only?",
+        "ko": "\"우리가 그들에게 준 양식에서 베푼다\"는 자카트만 뜻하나요?"
+      },
+      "answer": {
+        "en": "No. It covers zakāh, supporting one's family and those one is responsible for, and voluntary charity. Beyond zakāh there is no fixed amount. Abū Bakr once gave all his wealth, which is allowed as long as it does not leave a duty undone, such as supporting one's family.",
+        "ko": "아닙니다. 자카트, 가족과 자기가 책임진 이들을 부양하는 것, 그리고 자발적인 자선이 모두 들어갑니다. 자카트 말고는 정해진 양이 없습니다. 아부 바크르는 한번 재산을 모두 내놓은 적이 있는데, 가족 부양처럼 해야 할 의무를 저버리지 않는 한 이것도 허용됩니다."
+      },
+      "citations": ["ibn-kathir-tayba-1-168", "ibn-uthaymin-1-33"],
+      "status": "published",
+      "review": [
+        { "status": "en_approved", "reviewer": "Omar Ibrahim", "date": "2026-11-27" },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean first draft, written from the meaning (docs/content-drafts/al-baqara-1-5-ko.md, Korean style); pending review by Korean readers"
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        }
+      ]
+    },
+    {
+      "id": "002-qa-9",
+      "span": { "from": "2:3", "to": "2:3" },
+      "question": {
+        "en": "Can a believer today have faith as valuable as the Companions'?",
+        "ko": "오늘날의 믿는 이도 사하바만큼 값진 믿음을 가질 수 있나요?"
+      },
+      "answer": {
+        "en": "Ibn Masʿūd said the Prophet's ﷺ truth was clear to anyone who saw him, and that no one ever believed with a faith better than faith in the unseen. When Abū ʿUbayda asked whether anyone was better than the Companions, the Prophet ﷺ said: \"Yes, people after you who believe in me without having seen me.\" Ibn Ḥajar graded its chain good, as the editor's note to Ibn Kathīr cites from Fatḥ al-Bārī (7/6). This does not rank later believers above the Companions. The Quran says: \"The most honored of you with Allah is the one of you with the most taqwā\" (49:13), so every person is ranked by taqwā. What the Prophet ﷺ praised here is believing in him without having seen him or been with him.",
+        "ko": "이븐 마스우드는 예언자 ﷺ의 진실함이 그분을 직접 뵌 사람에게는 분명했고, 보이지 않는 것을 믿는 믿음보다 나은 믿음으로 믿은 사람은 아무도 없다고 말했습니다. 아부 우바이다가 사하바보다 나은 사람이 있느냐고 여쭙자, 예언자 ﷺ께서는 \"있다. 너희 뒤에 와서 나를 보지 않고도 나를 믿는 사람들이다\"라고 말씀하셨습니다. 이븐 카시르 책의 편집자 주석에 따르면, 이븐 하자르는 『파트흐 알바리』(7/6)에서 이 하디스의 전승 고리를 좋다고 평가했습니다. 이 말씀은 나중에 온 믿는 이들이 사하바보다 높다는 뜻이 아닙니다. 꾸란은 \"알라 앞에서 너희 가운데 가장 존귀한 이는 타끄와가 가장 깊은 이다\"(49:13)라고 말하므로, 모든 사람은 타끄와로 평가받습니다. 예언자 ﷺ께서 여기서 칭찬하신 것은 그분을 직접 뵙거나 그분과 함께 지내지 않고도 그분을 믿는 믿음입니다."
+      },
+      "citations": ["ibn-kathir-tayba-1-166"],
+      "status": "published",
+      "review": [
+        { "status": "en_approved", "reviewer": "Omar Ibrahim", "date": "2026-11-27" },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean first draft, written from the meaning (docs/content-drafts/al-baqara-1-5-ko.md, Korean style); pending review by Korean readers"
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        }
+      ]
+    },
+    {
+      "id": "002-qa-10",
+      "span": { "from": "2:4", "to": "2:4" },
+      "question": {
+        "en": "Why is the Hereafter named on its own when the unseen already includes it?",
+        "ko": "내세는 이미 보이지 않는 것에 들어 있는데, 왜 따로 나오나요?"
+      },
+      "answer": {
+        "en": "Because belief in it is what drives a person to do good and avoid wrong. Without it, a person works only for this world.",
+        "ko": "내세에 대한 믿음이 사람을 움직여 선을 행하게 하고 그릇된 것을 멀리하게 하기 때문입니다. 이 믿음이 없으면 사람은 이 세상만을 위해 일합니다."
+      },
+      "citations": ["ibn-uthaymin-1-31", "ibn-uthaymin-1-34"],
+      "status": "published",
+      "review": [
+        { "status": "en_approved", "reviewer": "Omar Ibrahim", "date": "2026-11-27" },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean first draft, written from the meaning (docs/content-drafts/al-baqara-1-5-ko.md, Korean style); pending review by Korean readers"
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        }
+      ]
+    },
+    {
+      "id": "002-qa-11",
+      "span": { "from": "2:4", "to": "2:4" },
+      "question": {
+        "en": "Who are \"those who believe in what was revealed to you and what was revealed before you\"?",
+        "ko": "\"그대에게 내려진 것과 그대 이전에 내려진 것을 믿는 이들\"은 누구인가요?"
+      },
+      "answer": {
+        "en": "The scholars differ: every believer, believers from the People of the Book only, or believers from the People of the Book as distinct from the Arab believers of 2:3. Ibn Kathīr prefers that these are qualities every believer must have together.",
+        "ko": "학자들의 의견이 나뉩니다. 모든 믿는 이, 또는 성서의 백성 가운데 믿는 이들만, 또는 2:3의 아랍인 믿는 이들과 구별되는 성서의 백성 가운데 믿는 이들이라는 견해가 있습니다. 이븐 카시르는 이것이 모든 믿는 이가 함께 갖추어야 할 자질이라는 견해를 택합니다."
+      },
+      "citations": ["ibn-kathir-tayba-1-170", "ibn-kathir-tayba-1-171"],
+      "status": "published",
+      "review": [
+        { "status": "en_approved", "reviewer": "Omar Ibrahim", "date": "2026-11-27" },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean first draft, written from the meaning (docs/content-drafts/al-baqara-1-5-ko.md, Korean style); pending review by Korean readers"
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        }
+      ]
+    }
+  ]
+}

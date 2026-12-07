@@ -1,0 +1,139 @@
+{
+  "$schema": "../schema/source.schema.json",
+  "source": {
+    "id": "ibn-kathir-tayba",
+    "titleAr": "تفسير القرآن العظيم",
+    "titleEn": "Tafsīr al-Qurʾān al-ʿAẓīm",
+    "author": "Ibn Kathīr",
+    "edition": "ed. al-Salāma, Dār Ṭayba 1999",
+    "type": "tafsir"
+  },
+  "passages": [
+    {
+      "id": "ibn-kathir-tayba-1-156",
+      "volume": "1",
+      "page": "156",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/8473/205"
+    },
+    {
+      "id": "ibn-kathir-tayba-1-157",
+      "volume": "1",
+      "page": "157",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/8473/206"
+    },
+    {
+      "id": "ibn-kathir-tayba-1-160",
+      "volume": "1",
+      "page": "160",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/8473/209"
+    },
+    {
+      "id": "ibn-kathir-tayba-1-161",
+      "volume": "1",
+      "page": "161",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/8473/210"
+    },
+    {
+      "id": "ibn-kathir-tayba-1-162",
+      "volume": "1",
+      "page": "162",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/8473/211"
+    },
+    {
+      "id": "ibn-kathir-tayba-1-163",
+      "volume": "1",
+      "page": "163",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/8473/212"
+    },
+    {
+      "id": "ibn-kathir-tayba-1-164",
+      "volume": "1",
+      "page": "164",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/8473/213"
+    },
+    {
+      "id": "ibn-kathir-tayba-1-165",
+      "volume": "1",
+      "page": "165",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/8473/214"
+    },
+    {
+      "id": "ibn-kathir-tayba-1-166",
+      "volume": "1",
+      "page": "166",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/8473/215"
+    },
+    {
+      "id": "ibn-kathir-tayba-1-168",
+      "volume": "1",
+      "page": "168",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/8473/217"
+    },
+    {
+      "id": "ibn-kathir-tayba-1-169",
+      "volume": "1",
+      "page": "169",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/8473/218"
+    },
+    {
+      "id": "ibn-kathir-tayba-1-170",
+      "volume": "1",
+      "page": "170",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/8473/219"
+    },
+    {
+      "id": "ibn-kathir-tayba-1-171",
+      "volume": "1",
+      "page": "171",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/8473/220"
+    },
+    {
+      "id": "ibn-kathir-tayba-1-172",
+      "volume": "1",
+      "page": "172",
+      "verse": null,
+      "textAr": null,
+      "summary": { "en": null, "ko": null },
+      "url": "https://shamela.ws/book/8473/221"
+    }
+  ]
+}

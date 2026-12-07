@@ -1,0 +1,226 @@
+{
+  "$schema": "../../schema/explanations.schema.json",
+  "explanations": [
+    {
+      "id": "002-reading-1",
+      "kind": "reading_section",
+      "span": { "from": "2:1", "to": "2:5" },
+      "parts": {
+        "wordMeanings": [],
+        "background": [
+          {
+            "en": "**A Medinan surah.** Al-Baqara was revealed after the Hijra, and so it is Medinan: scholars classify a surah by when it came, before or after the Hijra, not by where. Ibn ʿAbbās, Mujāhid, ʿIkrima, Qatāda and others said it was the first surah revealed in Medina. It came down over a long time, and one of its verses, \"And fear a day when you will be returned to Allah\" (2:281), was revealed at Minā during the Farewell Pilgrimage, near the end of the Prophet's ﷺ life.",
+            "ko": "**메디나 수라.** 알바까라는 히즈라 뒤에 계시되었으므로 메디나 수라입니다. 학자들은 수라가 어디서 내려왔는지가 아니라 언제, 곧 히즈라 전인지 후인지에 따라 메카 수라와 메디나 수라를 나눕니다. 이븐 압바스, 무자히드, 이크리마, 까타다를 비롯한 학자들은 이 수라가 메디나에서 가장 먼저 내려온 수라라고 말했습니다. 이 수라는 오랜 기간에 걸쳐 내려왔습니다. 그 가운데 \"너희가 알라께 돌아갈 날을 두려워하라\"(2:281)라는 절은 예언자 ﷺ의 생애가 끝나 갈 무렵, 고별 순례 때 미나에서 내려왔습니다.",
+            "citations": ["ibn-uthaymin-1-21", "ibn-al-jawzi-1-24", "ibn-atiyya-1-81"]
+          },
+          {
+            "en": "**Three readings of 2:4.** The scholars differ over who \"those who believe in what was revealed to you and what was revealed before you\" are:",
+            "ko": "**2:4를 읽는 세 가지 견해.** \"그대에게 내려진 것과 그대 이전에 내려진 것을 믿는 이들\"이 누구인지에 대해 학자들의 의견이 나뉩니다.",
+            "citations": ["ibn-kathir-tayba-1-170"]
+          },
+          {
+            "en": "The same believers as in 2:3, every believer, Arab or from the People of the Book: the view of Mujāhid, Abū al-ʿĀliya and Qatāda.",
+            "ko": "2:3의 믿는 이들과 같은 사람들, 곧 아랍인이든 성서의 백성이든 모든 믿는 이입니다. 무자히드, 아부 알알리야, 까타다의 견해입니다.",
+            "citations": ["ibn-kathir-tayba-1-170"]
+          },
+          {
+            "en": "Believers from the People of the Book only, the same people as in 2:3.",
+            "ko": "성서의 백성 가운데 믿는 이들만을 가리키며, 2:3도 같은 사람들을 말합니다.",
+            "citations": ["ibn-kathir-tayba-1-170"]
+          },
+          {
+            "en": "2:3 describes the Arab believers and 2:4 the believers from the People of the Book: reported from Ibn ʿAbbās and Ibn Masʿūd, and chosen by al-Ṭabarī.",
+            "ko": "2:3은 아랍인 가운데 믿는 이들을, 2:4는 성서의 백성 가운데 믿는 이들을 그립니다. 이븐 압바스와 이븐 마스우드에게서 전해지며, 알따바리가 택한 견해입니다.",
+            "citations": ["ibn-kathir-tayba-1-170"]
+          },
+          {
+            "en": "Ibn Kathīr prefers the first: these are qualities of every believer, and none of them is valid without the others. He adds that those of the People of the Book who accept Islam have a particular reward. The Prophet ﷺ said such a person \"is given his reward twice,\" in al-Bukhārī and Muslim.",
+            "ko": "이븐 카시르는 첫 번째 견해를 택합니다. 이 자질들은 모든 믿는 이가 갖추어야 할 것이고, 어느 하나도 나머지 없이는 성립하지 않는다는 것입니다. 이븐 카시르는 또 이슬람을 받아들인 성서의 백성에게는 특별한 보상이 있다고 덧붙입니다. 예언자 ﷺ께서는 그런 사람은 \"보상을 두 번 받는다\"고 말씀하셨고, 이 하디스는 알부카리와 무슬림에 실려 있습니다.",
+            "citations": ["ibn-kathir-tayba-1-171", "ibn-kathir-tayba-1-170"]
+          }
+        ],
+        "context": [
+          {
+            "en": "**\"Alif Lām Mīm.\"** The surah opens with three letters of the Arabic alphabet, read by their names, \"Alif, Lām, Mīm,\" not as a word. Twenty-nine surahs open with such letters, from one letter (Ṣād, Qāf, Nūn) to five. Nothing was established from the Prophet ﷺ about what they mean, and the scholars hold several views. Some, among them reports from Abū Bakr, ʿAlī and al-Shaʿbī, said they are a secret whose meaning Allah kept to Himself, and believed in them without explaining them. Others said they are names of the surahs, or names of the Quran, or the opening letters of names of Allah. Ibn ʿUthaymīn held, as the most correct view and one reported from Mujāhid, that they are letters with no meaning at all, and al-Saʿdī that the safest course is not to assign them a meaning, while being certain Allah did not reveal them without purpose but for a wisdom we do not know.",
+            "ko": "**\"알리프 람 밈.\"** 이 수라는 아랍어 알파벳 세 글자로 시작합니다. 이 글자들은 한 낱말처럼 읽지 않고, 글자 이름대로 \"알리프, 람, 밈\"이라고 읽습니다. 이런 글자로 시작하는 수라는 모두 스물아홉 개이며, 한 글자(사드, 까프, 눈)부터 다섯 글자까지 있습니다. 예언자 ﷺ께서 이 글자들의 뜻을 밝히셨다는 확실한 전승은 없고, 학자들의 견해는 여러 가지입니다. 어떤 학자들은 이 글자들을 알라께서 그 뜻을 홀로 간직하신 비밀로 보고, 풀이하지 않은 채 믿었습니다. 아부 바크르, 알리, 알샤아비에게서도 이런 말이 전해집니다. 다른 학자들은 이 글자들을 수라의 이름으로, 또는 꾸란의 이름으로 보았고, 알라의 여러 이름을 여는 첫 글자로 본 학자들도 있습니다. 이븐 우사이민은 이 글자들에 아무 뜻도 없다는 견해를 가장 옳은 견해로 보았고, 이 견해는 무자히드에게서도 전해집니다. 알사아디는 뜻을 정하지 않는 것이 가장 안전하다고 보면서도, 알라께서 아무 목적 없이 이 글자들을 내리지 않으시고 우리가 알지 못하는 지혜를 위해 내리셨다는 것은 확신했습니다.",
+            "citations": [
+              "ibn-uthaymin-1-21",
+              "jazairi-1-18",
+              "baghawi-ihya-1-80",
+              "jazairi-1-19",
+              "ibn-kathir-tayba-1-157",
+              "ibn-uthaymin-1-22",
+              "saadi-40"
+            ]
+          },
+          {
+            "en": "Whatever their meaning, reciting them is rewarded. Ibn Masʿūd reports that the Prophet ﷺ said: \"Whoever reads a letter of the Book of Allah has a good deed for it, and a good deed is worth ten like it. I do not say Alif Lām Mīm is one letter; Alif is a letter, Lām is a letter and Mīm is a letter\". Al-Tirmidhī reports it (no. 2910) and grades it ḥasan ṣaḥīḥ gharīb by this chain: ḥasan ṣaḥīḥ means the hadith is sound, and gharīb by this chain means this chain of it comes through a single line of narrators.",
+            "ko": "뜻이 무엇이든, 이 글자들을 낭송하면 보상을 받습니다. 이븐 마스우드에 따르면 예언자 ﷺ께서 이렇게 말씀하셨습니다. \"알라의 경전에서 한 글자를 읽는 사람은 그 글자로 선행 하나를 얻고, 선행 하나는 열 배가 된다. 나는 알리프 람 밈이 한 글자라고 말하지 않는다. 알리프가 한 글자, 람이 한 글자, 밈이 한 글자이다.\" 알티르미디는 이 하디스를 전하고(2910번), '하산 사히흐'이며 이 전승 고리로는 '가립'이라고 평가합니다. '하산 사히흐'는 믿을 만한 하디스라는 뜻이고, '이 전승 고리로는 가립'은 이 고리가 전승자 한 줄기를 거쳐서만 전해진다는 뜻입니다.",
+            "citations": ["alusi-1-102", "tirmidhi-2910"]
+          },
+          {
+            "en": "On why they are there, many scholars, among them Ibn Taymiyya and Ibn Kathīr, see a challenge. The Quran is built from the same letters the Arabs spoke every day, the masters of eloquence among them could not produce anything like it, and so it cannot be human speech. This is why every surah that opens with these letters, all twenty-nine, speaks of the Quran's greatness and that no one can produce its like, often right after the letters, as here: \"Alif Lām Mīm. That is the Book\".",
+            "ko": "이 글자들이 왜 여기 있는지에 대해서는, 이븐 타이미야와 이븐 카시르를 비롯한 많은 학자가 도전의 뜻을 읽습니다. 꾸란은 아랍인들이 날마다 쓰던 바로 그 글자들로 이루어져 있습니다. 그런데도 아랍인 가운데 가장 말을 잘하는 이들조차 그와 같은 것을 지어내지 못했습니다. 그러니 꾸란은 사람의 말일 수 없습니다. 그래서 이런 글자로 시작하는 스물아홉 수라는 모두 꾸란의 위대함과, 아무도 그와 같은 것을 지어낼 수 없다는 것을 이야기합니다. 이 글자들 바로 뒤에 이어지는 경우가 많으며, 여기서도 \"알리프 람 밈. 저 경전\"으로 이어집니다.",
+            "citations": ["ibn-kathir-tayba-1-160", "ibn-uthaymin-1-23"]
+          },
+          {
+            "en": "**\"That is the Book.\"** \"That\" (dhālika) normally points at something far away, yet the Book is right in front of the listener. The distance is one of rank: it points to the Book as high and exalted. Ibn Kathīr reports from several early scholars, among them Saʿīd ibn Jubayr and al-Suddī, that dhālika here means \"this,\" since Arabs used \"that\" and \"this\" in each other's place. \"The Book\" is the Quran. Kitāb means something written, from a root meaning to gather and join, as letters are joined into words. Ibn ʿUthaymīn says it is written in three places: with Allah, in the scrolls in the hands of angels (80:13–15), and in the copies in people's hands.",
+            "ko": "**\"저 경전.\"** 아랍어 '달리카'는 '저'처럼 보통 멀리 있는 것을 가리킵니다. 그런데 경전은 듣는 사람 바로 앞에 있습니다. 여기서 말하는 거리는 공간의 거리가 아니라 지위의 거리입니다. 경전이 높고 존귀하다는 것을 가리키는 말입니다. 이븐 카시르는 사이드 이븐 주바이르와 알숫디를 비롯한 여러 초기 학자에게서, 여기서 '달리카'가 '이'라는 뜻이라고 전합니다. 아랍인들이 '저'와 '이'를 서로 바꿔 썼기 때문입니다. \"경전\"은 꾸란입니다. 키타브는 '쓰인 것'이라는 뜻이며, 모으고 잇는다는 뜻의 뿌리에서 왔습니다. 글자를 이어 낱말을 이루기 때문입니다. 이븐 우사이민은 꾸란이 세 곳에 쓰여 있다고 말합니다. 알라 곁에, 천사들의 손에 있는 두루마리에(80:13–15), 그리고 사람들이 손에 든 꾸란 사본에 쓰여 있습니다.",
+            "citations": [
+              "ibn-uthaymin-1-25",
+              "jazairi-1-19",
+              "ibn-kathir-tayba-1-162",
+              "baghawi-ihya-1-81"
+            ]
+          },
+          {
+            "en": "**\"There is no doubt in it.\"** Rayb is more than doubt: it is doubt that unsettles the heart and leaves no peace. The Arabic denies every kind of it, small or large. The sentence states a fact about the Book: it is from Allah, without doubt. Some read it as a command, \"do not doubt it,\" but Ibn ʿUthaymīn holds the plain reading, since the Quran is to be read by its plain meaning unless there is evidence otherwise. Al-Saʿdī adds that denying doubt affirms its opposite: the Book is full of certainty.",
+            "ko": "**\"그 안에는 의심이 없습니다.\"** 라이브는 단순한 의심보다 더한 것입니다. 마음을 뒤흔들어 평안을 앗아 가는 의심입니다. 아랍어 문장은 작든 크든 모든 의심을 부정합니다. 이 문장은 경전에 대한 사실을 말합니다. 경전은 의심할 여지 없이 알라께서 내리신 것입니다. 어떤 이들은 이 문장을 \"의심하지 말라\"라는 명령으로 읽습니다. 그러나 이븐 우사이민은 드러난 뜻 그대로 읽습니다. 다른 근거가 없는 한 꾸란은 드러난 뜻대로 읽어야 하기 때문입니다. 알사아디는 의심을 부정하면 그 반대를 긍정하게 된다고 덧붙입니다. 이 경전은 확신으로 가득하다는 것입니다.",
+            "citations": ["ibn-uthaymin-1-26", "qasimi-1-243", "saadi-40"]
+          },
+          {
+            "en": "**\"Guidance for the muttaqīn.\"** The muttaqīn are those who guard themselves. The word comes from wiqāya, a shield: they put obeying Allah, doing what He commands and avoiding what He forbids, between themselves and His punishment. It is told that ʿUmar asked Ubayy ibn Kaʿb what taqwā is, and Ubayy asked him: \"Have you ever walked a path full of thorns?\" ʿUmar said yes. \"What did you do?\" \"I tucked up my clothes and made every effort.\" \"That is taqwā\".",
+            "ko": "**\"무따끼인을 위한 인도.\"** 무따끼인은 타끄와를 지닌 이들, 곧 자신을 지키는 이들입니다. 이 말은 방패라는 뜻의 위까야에서 왔습니다. 그들은 알라께 순종하는 것, 곧 알라께서 명하신 것을 행하고 금하신 것을 멀리하는 것을 자신과 알라의 벌 사이에 방패로 세웁니다. 이런 이야기가 전해집니다. 우마르가 우바이 이븐 카아브에게 타끄와가 무엇이냐고 묻자, 우바이가 되물었습니다. \"가시가 가득한 길을 걸어 본 적이 있습니까?\" 우마르가 그렇다고 하자 우바이가 다시 물었습니다. \"어떻게 했습니까?\" \"옷자락을 걷어 올리고 온 힘을 다했습니다.\" \"그것이 타끄와입니다.\"",
+            "citations": ["ibn-kathir-tayba-1-164", "ibn-uthaymin-1-28"]
+          },
+          {
+            "en": "The Quran is guidance for all people, as 2:185 says, yet here it is \"for the muttaqīn.\" The scholars explain that guidance is of two kinds. One is showing the way: this is for everyone. The other is being enabled to walk it: only those who come to the Book with taqwā receive this, so they are the ones who benefit. The more taqwā a person has, the more guidance they take from the Quran.",
+            "ko": "2:185가 말하듯 꾸란은 모든 사람을 위한 인도입니다. 그런데 여기서는 \"무따끼인을 위한\" 인도라고 합니다. 학자들은 인도에 두 가지가 있다고 설명합니다. 하나는 길을 보여 주는 인도이며, 모든 사람에게 주어집니다. 다른 하나는 그 길을 실제로 걸을 수 있게 해 주는 인도이며, 타끄와를 지니고 경전에 다가오는 이들만 받습니다. 그래서 경전에서 유익을 얻는 사람은 바로 그들입니다. 타끄와가 깊을수록 꾸란에서 얻는 인도도 커집니다.",
+            "citations": ["ibn-uthaymin-1-29", "saadi-40"]
+          },
+          {
+            "en": "**\"Those who believe in the unseen.\"** Īmān is belief: Ibn ʿAbbās explained \"they believe\" as \"they accept as true\". The unseen (al-ghayb) is everything beyond the senses that a person knows only because Allah and His Messenger ﷺ told of it: Allah Himself, the angels, the Books, the messengers, the Last Day, Paradise and the Fire, and the decree. Believing in what one can see sets no one apart; believing in the unseen is what separates a believer from a disbeliever. Ibn Masʿūd said: \"The matter of Muhammad ﷺ was clear to anyone who saw him. By the One besides whom there is no god, no one ever believed with a faith better than faith in the unseen,\" and then he recited these five verses.",
+            "ko": "**\"보이지 않는 것을 믿는 이들.\"** 이만은 믿음입니다. 이븐 압바스는 \"믿는다\"를 \"참이라고 받아들인다\"로 풀이했습니다. 보이지 않는 것(알가이브)은 감각 너머에 있어서, 알라와 그분의 사도 ﷺ께서 알려 주신 것으로만 알 수 있는 모든 것입니다. 알라, 천사들, 경전들, 사도들, 마지막 날, 천국과 지옥, 그리고 알라께서 정하신 운명(까다르)이 여기에 들어갑니다. 눈에 보이는 것을 믿는다고 해서 누가 남달라지지는 않습니다. 믿는 이와 불신자를 가르는 것은 보이지 않는 것에 대한 믿음입니다. 이븐 마스우드는 이렇게 말했습니다. \"무함마드 ﷺ의 일은 그분을 직접 뵌 사람에게는 분명했습니다. 그분 외에는 신이 없는 알라께 맹세하건대, 보이지 않는 것을 믿는 믿음보다 나은 믿음으로 믿은 사람은 아무도 없습니다.\" 그러고 나서 이 다섯 절을 낭송했습니다.",
+            "citations": [
+              "ibn-kathir-tayba-1-165",
+              "ibn-uthaymin-1-30",
+              "baghawi-ihya-1-84",
+              "saadi-40",
+              "ibn-kathir-tayba-1-166"
+            ]
+          },
+          {
+            "en": "**\"And establish the prayer.\"** The verse does not say \"they pray\" but \"they establish the prayer.\" To establish it is to perform it fully: its times, conditions, standing, bowing and prostration, and its inner part, a present heart that understands what it says. The Arabic word comes from straightening a stick. Al-Rāghib, quoted by al-Qāsimī, notes that the Quran praises prayer with this word, and says \"those who pray\" only when speaking of the hypocrites, as in 107:4–5, a warning to those who are heedless of their prayers. Ṣalāh comes from an Arabic word for supplication, because prayer is full of it.",
+            "ko": "**\"예배를 세우는.\"** 이 절은 \"예배하는\"이라고 하지 않고 \"예배를 세우는\"이라고 말합니다. 예배를 세운다는 것은 예배를 온전히 드린다는 뜻입니다. 시간과 조건을 지키고, 서고 허리 굽히고 엎드리는 것을 다 갖추고, 그 속까지, 곧 자기가 하는 말을 깨닫는 깨어 있는 마음까지 갖추는 것입니다. 이 아랍어 낱말은 굽은 막대를 곧게 세운다는 데서 왔습니다. 알까시미가 인용한 알라기브는 꾸란이 예배를 칭찬할 때 이 말을 쓰고, \"예배하는 이들\"이라는 말은 위선자들에 대해서만 쓴다고 짚습니다. 107:4–5가 그 예이며, 예배를 소홀히 하는 이들에 대한 경고입니다. 살라(예배)라는 말은 간구를 뜻하는 아랍어 낱말에서 왔습니다. 예배가 간구로 가득하기 때문입니다.",
+            "citations": [
+              "saadi-40",
+              "ibn-kathir-tayba-1-168",
+              "qasimi-1-244",
+              "ibn-kathir-tayba-1-169"
+            ]
+          },
+          {
+            "en": "**\"And spend from what We have provided them.\"** This covers obligatory spending (zakāh and supporting one's family) and voluntary charity. \"From\" means part of it: Allah asks only a small portion, nothing that harms or burdens them, and both they and others benefit from it. \"We have provided them\" reminds them that the wealth in their hands is Allah's provision, not something they gained by their own strength. Prayer and spending come together often in the Quran: prayer is devotion to Allah, and spending is kindness to His creation.",
+            "ko": "**\"우리가 그들에게 준 양식에서 베푸는.\"** 여기에는 의무로 베푸는 것, 곧 자카트와 가족 부양, 그리고 자발적인 자선이 모두 들어갑니다. \"에서\"는 그 가운데 일부라는 뜻입니다. 알라께서는 적은 일부만 요구하시고, 그들을 해치거나 무겁게 하는 것은 요구하지 않으십니다. 오히려 베푸는 사람도, 다른 이들도 그 유익을 얻습니다. \"우리가 그들에게 준\"이라는 말은 그들 손에 있는 재산이 자기 힘으로 얻은 것이 아니라 알라께서 주신 양식임을 일깨웁니다. 꾸란에서 예배와 베풂은 자주 함께 나옵니다. 예배는 알라를 향한 헌신이고, 베풂은 알라께서 지으신 이들에게 베푸는 친절입니다.",
+            "citations": ["ibn-kathir-tayba-1-168", "saadi-40", "ibn-kathir-tayba-1-169"]
+          },
+          {
+            "en": "**\"And those who believe in what was revealed to you and what was revealed before you.\"** They believe in the Quran revealed to the Prophet ﷺ and in the Books before it: the Torah, the Gospel, the Psalms and the scrolls of Ibrāhīm and Mūsā, and others. They do not accept some of what was revealed and reject the rest. The Quran is named first, though it came last, because it stands over the Books before it and its rulings replace theirs.",
+            "ko": "**\"그대에게 내려진 것과 그대 이전에 내려진 것을 믿는 이들.\"** 그들은 예언자 ﷺ께 내려진 꾸란을 믿고, 그 이전의 경전들, 곧 토라, 복음서, 시편, 그리고 이브라힘과 무사의 두루마리, 그리고 다른 경전들도 믿습니다. 그들은 내려진 것을 가려서 믿지 않습니다. 일부는 받아들이고 나머지는 거부하는 일이 없습니다. 꾸란은 가장 나중에 내려왔지만 가장 먼저 이름이 나옵니다. 꾸란이 앞선 경전들보다 높은 자리에 있고, 꾸란의 규정이 그 경전들의 규정을 대신하기 때문입니다.",
+            "citations": ["ibn-uthaymin-1-31", "jazairi-1-21", "saadi-40"]
+          },
+          {
+            "en": "**\"And of the Hereafter they are certain.\"** The Hereafter is all that comes after death: the resurrection, the reckoning, the scale, Paradise and the Fire. It is part of the unseen already, but it is named on its own because belief in it is what moves a person to do good and leave wrong. Yaqīn, certainty, is knowledge with no doubt in it, and it leads to action.",
+            "ko": "**\"그리고 그들은 내세를 확신합니다.\"** 내세는 죽음 뒤에 오는 모든 것입니다. 부활, 행위의 결산, 저울, 천국과 지옥이 여기에 들어갑니다. 내세는 이미 보이지 않는 것에 들어 있지만 따로 이름이 나옵니다. 내세에 대한 믿음이 사람을 움직여 선을 행하게 하고 그릇된 것을 멀리하게 하기 때문입니다. 야낀, 곧 확신은 의심이 조금도 없는 앎이며, 행동으로 이어집니다.",
+            "citations": ["ibn-kathir-tayba-1-170", "ibn-uthaymin-1-31", "saadi-40"]
+          },
+          {
+            "en": "**\"Those are upon guidance from their Lord.\"** \"Upon\" pictures them riding on guidance, in control of it, as a rider sits on a horse; with misguidance the Quran says \"in,\" as if sunk in it (34:24). Ibn ʿUthaymīn describes them as walking a clear road with a lamp before them. \"From their Lord\" tells them this guidance comes from Allah, who directs them and enables them.",
+            "ko": "**\"그들은 자기 랍브께서 주신 인도 위에 있습니다.\"** \"위에\"라는 말은 그들이 인도 위에 올라타 그것을 다루는 모습을 그립니다. 말 위에 앉은 기수와 같습니다. 반대로 길을 잃은 상태에 대해서는 꾸란이 \"속에\"라고 말합니다. 그 안에 빠져 있는 것처럼 말입니다(34:24). 이븐 우사이민은 그들을 앞에 등불을 들고 분명한 길을 걷는 사람들로 그립니다. \"랍브께서 주신\"이라는 말은 이 인도가 알라께서 그들을 바르게 이끄시고 할 수 있게 해 주셔서 주어진 것임을 알려 줍니다.",
+            "citations": ["saadi-40", "jazairi-1-21", "ibn-uthaymin-1-31", "ibn-kathir-tayba-1-172"]
+          },
+          {
+            "en": "**\"And those are the successful.\"** Falāḥ is gaining what one seeks and being saved from what one fears; it gathers every good and the absence of every harm. \"Those\" is repeated to stress it, and the grammar limits success to them. Ibn ʿUthaymīn notes that success comes in the measure of these qualities: whatever a person lacks of them, they lack of success, since faith rises and falls.",
+            "ko": "**\"그리고 바로 그들이 성공한 이들입니다.\"** 팔라흐는 바라는 것을 얻고 두려워하는 것에서 구원받는 것입니다. 모든 좋은 것을 얻고 모든 해로운 것에서 벗어나는 것을 아우르는 말입니다. \"바로 그들\"이라는 말이 되풀이되어 뜻을 강조하고, 아랍어 문법은 성공을 그들에게만 한정합니다. 이븐 우사이민은 성공이 이 자질들을 갖춘 만큼 온다고 말합니다. 믿음은 늘기도 하고 줄기도 하므로, 이 자질이 모자란 만큼 성공도 모자랍니다.",
+            "citations": ["ibn-uthaymin-1-32", "saadi-40", "ibn-uthaymin-1-35"]
+          }
+        ],
+        "connectedVerses": [
+          {
+            "verse": "32:1",
+            "en": "(verses 32:1–2) «الٓمٓ ۝ تَنزِيلُ ٱلْكِتَٰبِ لَا رَيْبَ فِيهِ مِن رَّبِّ ٱلْعَٰلَمِينَ», \"Alif Lām Mīm. The revelation of the Book, in which there is no doubt, is from the Lord of the worlds\": the same opening, \"no doubt in it,\" stating where the Book comes from.",
+            "ko": "(32:1–2절) «الٓمٓ ۝ تَنزِيلُ ٱلْكِتَٰبِ لَا رَيْبَ فِيهِ مِن رَّبِّ ٱلْعَٰلَمِينَ», \"알리프 람 밈. 의심할 여지가 없는 이 경전은 모든 존재의 랍브께서 내리신 것이다\": 같은 글자로 시작하고 \"그 안에는 의심이 없다\"고 말하며, 경전이 어디에서 왔는지 밝힙니다.",
+            "citations": ["ibn-kathir-tayba-1-162"]
+          },
+          {
+            "verse": "2:185",
+            "en": "\"guidance for the people\": the general guidance, beside the particular guidance \"for the muttaqīn\" here.",
+            "ko": "\"사람들을 위한 인도\": 모든 사람에게 주어지는 인도입니다. 여기서 말하는 \"무따끼인을 위한\" 인도와 나란히 놓고 읽습니다.",
+            "citations": ["ibn-uthaymin-1-29"]
+          },
+          {
+            "verse": "41:44",
+            "en": "\"Say: it is guidance and healing for those who believe\": the Quran benefits those who come to it with belief.",
+            "ko": "\"말하라. 이것은 믿는 이들에게 인도이자 치유이다\": 꾸란은 믿음을 지니고 다가오는 이들에게 유익이 됩니다.",
+            "citations": ["ibn-kathir-tayba-1-163"]
+          },
+          {
+            "verse": "1:6",
+            "en": "\"Guide us to the straight path\": the prayer at the end of al-Fātiḥa that this opening answers.",
+            "ko": "\"저희를 곧은 길로 인도하소서\": 알파티하 끝의 기도이며, 알바까라의 시작이 이 기도에 답합니다.",
+            "citations": ["alusi-1-109"]
+          },
+          {
+            "verse": "107:4",
+            "en": "(verses 107:4–5) \"Woe to those who pray, who are heedless of their prayer\": where, al-Rāghib notes, the Quran says \"those who pray\" of the hypocrites instead of \"establish the prayer\".",
+            "ko": "(107:4–5절) \"예배하는 이들에게 화가 있으리라. 그들은 자기 예배를 소홀히 하는 이들이다\": 알라기브에 따르면, 꾸란이 \"예배를 세우는\" 대신 위선자들에 대해 \"예배하는 이들\"이라고 말하는 곳입니다.",
+            "citations": ["qasimi-1-244"]
+          },
+          {
+            "verse": "2:285",
+            "en": "believing in all of Allah's Books and messengers without separating them.",
+            "ko": "알라의 모든 경전과 사도를 가리지 않고 믿는 것.",
+            "citations": ["ibn-kathir-tayba-1-171"]
+          },
+          {
+            "verse": "4:136",
+            "en": "believing in all of Allah's Books and messengers without separating them.",
+            "ko": "알라의 모든 경전과 사도를 가리지 않고 믿는 것.",
+            "citations": ["ibn-kathir-tayba-1-171"]
+          },
+          {
+            "verse": "3:199",
+            "en": "believers from the People of the Book.",
+            "ko": "성서의 백성 가운데 믿는 이들.",
+            "citations": ["ibn-kathir-tayba-1-170"]
+          },
+          {
+            "verse": "28:52",
+            "en": "(verses 28:52–54) believers from the People of the Book, given their reward twice.",
+            "ko": "(28:52–54절) 보상을 두 번 받는, 성서의 백성 가운데 믿는 이들.",
+            "citations": ["ibn-kathir-tayba-1-170"]
+          },
+          {
+            "verse": "2:6",
+            "en": "(verses 2:6–20) the next verses, on the disbelievers and the hypocrites.",
+            "ko": "(2:6–20절) 이어지는 절들이며, 불신자들과 위선자들을 다룹니다.",
+            "citations": ["ibn-kathir-tayba-1-171"]
+          }
+        ]
+      },
+      "contextLinks": [],
+      "status": "published",
+      "review": [
+        { "status": "en_approved", "reviewer": "Omar Ibrahim", "date": "2026-11-27" },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-11-28",
+          "notes": "Korean first draft, written from the meaning (docs/content-drafts/al-baqara-1-5-ko.md, Korean style); pending review by Korean readers"
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Published for user testing; Korean translation under review by Korean readers."
+        }
+      ]
+    }
+  ]
+}
