@@ -16,10 +16,15 @@ function trackErrors(page: Page): string[] {
 
 async function expectLocale(page: Page, locale: "en" | "ko") {
   const messages = locale === "en" ? en : ko;
+  const banner = page.getByRole("banner");
   await expect(page.locator("html")).toHaveAttribute("lang", locale);
-  await expect(page.getByRole("link", { name: messages.header.surah })).toBeVisible();
+  // Only the top bar's links, by their whole name: the home page's list of surahs may hold names
+  // that contain "수라" (the test surahs' "[픽스처 수라 1]"), which made this check fail (issue 34).
+  await expect(
+    banner.getByRole("link", { name: messages.header.surah, exact: true }),
+  ).toBeVisible();
   // Rendered by AuthControls, which streams in behind Suspense after the static shell.
-  await expect(page.getByRole("link", { name: messages.auth.login })).toBeVisible();
+  await expect(banner.getByRole("link", { name: messages.auth.login, exact: true })).toBeVisible();
 }
 
 test("switching between /en and /ko when logged out renders without errors", async ({ page }) => {
