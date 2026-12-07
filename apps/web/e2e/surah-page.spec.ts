@@ -158,6 +158,65 @@ test.describe("reading sections", () => {
   });
 });
 
+/**
+ * The verses whose number (﴿٤﴾) is not on the same line as the verse's last word, and those whose
+ * number runs past the window's side. Measured on the text itself, so the check doesn't depend on
+ * how the page groups the words.
+ */
+async function misplacedVerseNumbers(page: Page) {
+  return page.evaluate(() => {
+    const textRect = (node: Node) => {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      return range.getBoundingClientRect();
+    };
+    const misplaced: string[] = [];
+    for (const verse of document.querySelectorAll<HTMLElement>('[id^="verse-"]')) {
+      const texts: Text[] = [];
+      const walker = document.createTreeWalker(verse, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const node = walker.currentNode as Text;
+        if (node.data.trim() !== "") {
+          texts.push(node);
+        }
+      }
+      const at = texts.findIndex((node) => node.data.startsWith("﴿"));
+      const number = textRect(texts[at]);
+      const lastWord = textRect(texts[at - 1]);
+      if (Math.abs(number.top - lastWord.top) > lastWord.height / 2) {
+        misplaced.push(`${verse.id}: on another line`);
+      }
+      if (number.left < 0 || number.right > window.innerWidth) {
+        misplaced.push(`${verse.id}: past the window's side`);
+      }
+    }
+    return misplaced;
+  });
+}
+
+// Testers saw a verse's number wrap onto a line of its own (issue 30). Every width from a small
+// phone to a wide screen is tried, since where a line breaks depends on the exact width.
+test("a verse's number stays on the line of its last word, at any width and text size", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await openLoggedIn(page, "/en/surah/1");
+  for (const locale of ["en", "ko"] as const) {
+    await page.goto(`/${locale}/surah/1`);
+    for (const textSize of ["100%", "200%"]) {
+      await page.evaluate((size) => {
+        document.documentElement.style.fontSize = size;
+      }, textSize);
+      for (let width = 320; width <= 1440; width += 8) {
+        await page.setViewportSize({ width, height: 800 });
+        expect(await misplacedVerseNumbers(page), `${locale}, ${width} px, ${textSize}`).toEqual(
+          [],
+        );
+      }
+    }
+  }
+});
+
 test.describe("a surah holding only some of its verses", () => {
   test("shows only those verses, says how many, and moves between its sections", async ({
     page,
