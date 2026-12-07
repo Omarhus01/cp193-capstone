@@ -477,7 +477,6 @@ describe.skipIf(!enabled)("content in the database (local Supabase)", () => {
       const plan = toSeedPlan(dbBundle());
       const [first] = plan.surahs;
       const calls: [string, object | undefined][] = [
-        ["seed_content", { payload: {} }],
         ["seed_surah_text", { payload: first.text }],
         ["seed_shared_content", { payload: plan.shared }],
         ["seed_surah_content", { payload: first.content }],
