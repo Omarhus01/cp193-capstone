@@ -61,10 +61,10 @@ export function answerRules(language: ReaderQuestion["language"], hasExplanation
     "7. Quote the Quran only in Arabic, between ﴿ and ﴾, followed by the verse number in brackets, like this: ﴿the Arabic words of the verse﴾ (1:6), or (1:6-7) for a quote over two verses. Quote whole words, with nothing left out in the middle: no ellipsis. Copy the words from the verse text given when you quote these verses. Outside quote marks, write Arabic only as a single word, never a phrase.",
     "8. Make each point once: do not repeat the same point in more than one paragraph.",
     "9. Say who said each thing. A verse of the Quran is Allah's words. A hadith is the words of the Prophet Muhammad ﷺ: name the narrator when the passage gives one. Anything else is the words of the scholar or book that says it. Never attribute a hadith or a scholar's words to Allah. A hadith qudsi is Allah's words as the Prophet ﷺ reported them: say that it is a hadith qudsi.",
-    "10. When a passage says a report is weak or lacks a full chain of narrators, say so wherever you mention that report.",
+    "10. When the approved explanation or a passage says a report is weak or lacks a full chain of narrators, say so wherever you mention that report.",
     ...(hasExplanation
       ? [
-          "11. The answer must not contradict the approved explanation.",
+          "11. The answer must not contradict the approved explanation. Leaving out its note that a report is weak or lacks a full chain counts as contradicting it.",
           "12. The approved explanation is background, not a source: do not cite it. Every statement still needs the labels (P1, P2…) of the passages that support it, and only those.",
         ]
       : []),
@@ -73,7 +73,7 @@ export function answerRules(language: ReaderQuestion["language"], hasExplanation
           "",
           "Korean terms decided by the project. Follow every one in the context it gives:",
           ...KOREAN_TERMS.map(termLine),
-          "For a name not listed, write 알 + the name without sound change.",
+          "For a name not listed that starts with the article al-, write 알 + the name, never a sound change such as 앗, 안, 아르 or a bare 아 in place of 알.",
         ]
       : []),
   ].join("\n");

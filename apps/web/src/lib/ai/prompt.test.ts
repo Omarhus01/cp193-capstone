@@ -82,7 +82,7 @@ describe("the answer rules", () => {
     expect(rules).toContain("only the passages that paragraph actually uses");
     expect(rules).toContain("a passage the paragraph does not use is not listed");
     expect(rules).toContain(
-      "10. When a passage says a report is weak or lacks a full chain of narrators, say so",
+      "10. When the approved explanation or a passage says a report is weak or lacks a full chain of narrators, say so",
     );
   });
 
@@ -109,15 +109,28 @@ describe("the answer rules", () => {
     expect(decided("예언자", ["선지자"])).toBeDefined();
     expect(decided("알라", ["하나님"])).toBeDefined();
     expect(decided("알신끼띠", ["앗샨끼띠", "알샨키티"])).toBeDefined();
+    expect(decided("알샤피이", ["아샤피이", "앗샤피이"])?.arabic).toBe("الشافعي");
     expect(termLine({ arabic: "ع", context: "c", use: "u", never: ["x", "y"], reason: "r." })).toBe(
       "- ع (c): write u; never x, y. r.",
     );
   });
 
+  it("tell Korean answers that a name with al- never takes a sound change at the start", () => {
+    const article = KOREAN_TERMS.find((t) => t.arabic === "ال in a name");
+    expect(article?.use).toContain("알 + the name, always, with no sound change at the start");
+    expect(article?.never).toEqual(expect.arrayContaining(["앗-", "안-", "아르-"]));
+    expect(answerRules("ko")).toContain(
+      "never a sound change such as 앗, 안, 아르 or a bare 아 in place of 알",
+    );
+  });
+
   it("add the explanation rules only when there is an approved explanation", () => {
-    expect(answerRules("en")).not.toContain("approved explanation");
+    expect(answerRules("en")).not.toContain("must not contradict the approved explanation");
     expect(answerRules("en", true)).toContain(
       "11. The answer must not contradict the approved explanation.",
+    );
+    expect(answerRules("en", true)).toContain(
+      "Leaving out its note that a report is weak or lacks a full chain counts as contradicting it.",
     );
     expect(answerRules("en", true)).toContain("12. The approved explanation is background");
     expect(answerRules("en", true)).toContain("Every statement still needs the labels");

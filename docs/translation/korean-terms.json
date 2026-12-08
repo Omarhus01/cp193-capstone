@@ -38,10 +38,10 @@
     },
     {
       "arabic": "ال in a name",
-      "context": "an Arabic name or title with the article al-",
-      "use": "알 + the name, without sound change (알까시미, 알꾸르뚜비, 알라지)",
-      "never": ["앗-", "안-", "아르-"],
-      "reason": "Korean style rule: 알 + name without sound change (Translation Quality Log, Korean style, rule 5)."
+      "context": "any Arabic name or title that starts with the article al-",
+      "use": "알 + the name, always, with no sound change at the start (알샤피이, 알까시미, 알꾸르뚜비, 알라지)",
+      "never": ["앗-", "안-", "아르-", "아- in place of 알"],
+      "reason": "Korean style rule: 알 + name without sound change (Translation Quality Log, Korean style, rule 5). Owner, Dec 7: the article never assimilates to the next letter, so never 앗, 안, 아르 or a bare 아 in place of 알."
     },
     {
       "arabic": "الشنقيطي",
@@ -49,6 +49,13 @@
       "use": "알신끼띠",
       "never": ["앗샨끼띠", "알샨키티"],
       "reason": "Owner's decision, Dec 7: a model spelled it two ways in one answer."
+    },
+    {
+      "arabic": "الشافعي",
+      "context": "the name al-Shāfiʿī",
+      "use": "알샤피이",
+      "never": ["아샤피이", "앗샤피이"],
+      "reason": "Owner's decision, Dec 7: a model wrote 아샤피이, with a sound change."
     },
     {
       "arabic": "ابن كثير",
