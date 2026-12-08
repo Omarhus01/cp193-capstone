@@ -1,7 +1,7 @@
 import { stripLocale, type Locale } from "@/i18n/locale";
 
 /** Path prefixes (without the locale) that require a logged-in user. */
-const PROTECTED_PREFIXES = ["/surah"];
+const PROTECTED_PREFIXES = ["/surah", "/chat"];
 
 /** The login and signup pages (without the locale). */
 const AUTH_PATHS = ["/login", "/signup"];

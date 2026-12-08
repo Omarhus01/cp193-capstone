@@ -11,7 +11,11 @@ import {
   type QuestionsBySection,
   type QuestionView,
 } from "@/lib/services/qa";
-import { AskAnswer, AskForm, AskNotes, useAsk } from "./AskBox";
+import { ChatComposer } from "@/components/chat/ChatComposer";
+import { ChatNotes } from "@/components/chat/ChatNotes";
+import { ConversationActions } from "@/components/chat/ConversationActions";
+import { useConversation } from "@/components/chat/ConversationProvider";
+import { ConversationProblem, ConversationTurns } from "@/components/chat/ConversationTurns";
 import { LocalizedText } from "./LocalizedText";
 import { SourceChips } from "./SourceLink";
 import { useReader } from "./SurahReader";
@@ -32,12 +36,15 @@ type QaPanelProps =
   | { variant: "inline"; span: string; explained: boolean; questions: QuestionView[] };
 
 /**
- * Questions and answers: the reader's own question about the block's verses first (ADR 0031),
- * then the block's fixed questions (ADR 0018), each opening its answer with the sources behind it.
+ * Questions and answers: the reader's own questions about the block's verses first, in the page's
+ * one saved conversation (ADR 0031, 0033), then the block's fixed questions (ADR 0018), each
+ * opening its answer with the sources behind it.
  *
  * In the right column the panel fits the window (ADR 0032): the title and the ask form stay at its
- * top, and the answer, the questions and the notes scroll below them. A block without a published
- * explanation says so there, and the reader can still ask about its verses.
+ * top, and the conversation (newest turn first), the questions and the notes scroll below them.
+ * Moving to another block keeps the conversation; a new question is about the block in view. A
+ * block without a published explanation says so there, and the reader can still ask about its
+ * verses. On phones the conversation shows under the block where the latest question was asked.
  */
 export function QaPanel(props: QaPanelProps) {
   const t = useTranslations("qa");
@@ -48,13 +55,15 @@ export function QaPanel(props: QaPanelProps) {
   const span = panel ? (section?.span ?? "") : props.span;
   const explained = panel ? (section?.explained ?? false) : props.explained;
   const questions = panel ? questionsForSection(props.questions, currentSection) : props.questions;
-  const ask = useAsk(span, locale);
+  const { state, lastAsked } = useConversation();
+  const showTurns = panel || state.latestSpan === span;
+  const showProblem = panel || lastAsked === span;
 
-  // A new block starts at the top of the scrolling part.
+  // A new block, or a new answer (shown first), starts at the top of the scrolling part.
   const scrolling = useRef<HTMLDivElement>(null);
   useEffect(() => {
     scrolling.current?.scrollTo({ top: 0 });
-  }, [currentSection]);
+  }, [currentSection, state.turns.length]);
 
   return (
     <section
@@ -75,11 +84,19 @@ export function QaPanel(props: QaPanelProps) {
           </p>
         ) : null}
         <div className="mt-4">
-          <AskForm ask={ask} />
+          <ChatComposer
+            target={{ kind: "section", span }}
+            label={t("askLabel")}
+            placeholder={t("askPlaceholder")}
+          />
         </div>
       </div>
       <div ref={scrolling} className={panel ? "min-h-0 overflow-y-auto px-5 pb-5" : undefined}>
-        <AskAnswer ask={ask} />
+        <div aria-live="polite" className="mt-3 flex flex-col gap-3 empty:hidden">
+          {showProblem ? <ConversationProblem /> : null}
+          {showTurns ? <ConversationActions /> : null}
+          {showTurns ? <ConversationTurns order="newest" /> : null}
+        </div>
         {/* On phones the block's own "coming soon" line is just above, so it isn't repeated. */}
         {!explained && panel ? (
           <p className="mt-4 rounded-lg border border-dashed border-line bg-page p-3 text-sm text-ink-muted">
@@ -95,7 +112,7 @@ export function QaPanel(props: QaPanelProps) {
           />
         ) : null}
         <div className="mt-5">
-          <AskNotes />
+          <ChatNotes />
         </div>
       </div>
     </section>

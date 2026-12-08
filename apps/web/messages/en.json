@@ -8,6 +8,7 @@
     "navLabel": "Main navigation",
     "home": "Home",
     "surah": "Surahs",
+    "chat": "Chat",
     "searchLabel": "Search",
     "searchPlaceholder": "Search verses or ask a question",
     "searchComingSoon": "Search is coming soon",
@@ -145,7 +146,7 @@
       "notLoggedIn": "Please log in again to ask a question.",
       "badRequest": "This question couldn't be sent. Please reload the page and try again.",
       "credit": "Sources found with <link>Athars</link>, built by Ali.",
-      "privacy": "Questions are saved privately to improve answers.",
+      "privacy": "Your questions and answers are saved to your account, where only you can see them. Questions are also saved privately to improve answers.",
       "report": {
         "button": "Report a problem",
         "label": "What is wrong with this answer?",
@@ -160,8 +161,37 @@
         "tooLong": "Please keep your note under {max} characters.",
         "notLoggedIn": "Please log in again to send a report.",
         "badRequest": "This report couldn't be sent. Please reload the page and try again."
-      }
+      },
+      "youAskedGeneral": "You asked:",
+      "conversationLabel": "Your conversation",
+      "continueInChat": "Continue in chat",
+      "newConversation": "New conversation",
+      "unsaved": "This answer couldn't be saved, so it won't be here next time."
     }
+  },
+  "chat": {
+    "title": "Ask about the Quran",
+    "intro": "Ask about any surah or verse (for example 2:255), or about the Quran in general. Answers come from the classical books on the Quran, with their sources. Write in English or Korean: the answer comes in the language of your question.",
+    "askLabel": "Your question",
+    "askPlaceholder": "Ask about a verse or about the Quran",
+    "listLabel": "Your conversations",
+    "showList": "Your conversations",
+    "hideList": "Hide conversations",
+    "empty": "No conversations yet. Your questions here and on surah pages are saved in this list.",
+    "new": "New conversation",
+    "newTitle": "New conversation",
+    "sectionLabel": "{surah} {range}",
+    "aboutSection": "Questions here are about {surah} {range}.",
+    "openSurah": "Open the verses",
+    "rename": "Rename",
+    "renameLabel": "New name for this conversation",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "confirmDelete": "Delete this conversation? Its questions and answers can't be brought back.",
+    "confirm": "Delete",
+    "failed": "That didn't work. Please try again.",
+    "current": "Open now"
   },
   "footer": {
     "quranText": "Arabic Quran text: <link>Tanzil Project (tanzil.net)</link>. Every explanation shows its sources."

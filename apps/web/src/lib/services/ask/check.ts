@@ -1,8 +1,10 @@
-import type { DraftParagraph } from "@/lib/domain/qa";
+import { MAX_CITATIONS, type DraftParagraph } from "@/lib/domain/qa";
+import { versesExist } from "@/lib/services/quran/verse-counts";
 import { findBannedTerms } from "@/lib/services/terminology";
 import {
   findArabicRuns,
   findQuotes,
+  findVerseMentions,
   hasStrayQuoteMark,
   matchQuote,
   matchUnmarked,
@@ -11,11 +13,23 @@ import {
 } from "./quran-quote";
 
 /** Why a draft was declined. Logged privately; the reader sees one polite message. */
-export type CheckFailure = "uncited" | "unknownCitation" | "bannedTerm" | "quranMismatch";
+export type CheckFailure =
+  | "uncited"
+  | "unknownCitation"
+  | "tooManyCitations"
+  | "bannedTerm"
+  | "quranMismatch"
+  | "badVerseRef";
 
-/** A piece of an answer paragraph: the model's text, or a Quran quote in Tanzil's words. */
+/**
+ * A piece of an answer paragraph: the model's text, a Quran quote in Tanzil's words, or another
+ * verse the answer names, "(2:255)". `href` opens the verse on the surah page; it is set
+ * (verse-links.ts) only when the site has that verse.
+ */
 export type AnswerSegment =
-  { kind: "text"; text: string } | { kind: "quran"; textAr: string; ref: string };
+  | { kind: "text"; text: string }
+  | { kind: "quran"; textAr: string; ref: string; href?: string }
+  | { kind: "verse"; ref: string; surah: number; ayah: number; href?: string };
 
 /** A paragraph that passed, with the indexes (into the retrieved passages) it cites. */
 export type CheckedParagraph = { segments: AnswerSegment[]; passageIndexes: number[] };
@@ -26,8 +40,10 @@ export type CheckResult =
 /**
  * The check before anything reaches the reader (ADR 0031). A draft is declined when:
  * - it has no paragraph, or a paragraph cites no passage (every claim needs a source);
- * - a paragraph cites a label that isn't one of the retrieved passages;
+ * - a paragraph cites a label that isn't one of the retrieved passages, or cites more than
+ *   MAX_CITATIONS passages (ADR 0033);
  * - findBannedTerms finds a banned term (ADR 0008);
+ * - it names a verse that doesn't exist, "(2:300)" (ADR 0033);
  * - a Quran quote doesn't match the Tanzil text of the verse it names, a quote mark is left
  *   unpaired, or two or more Arabic words outside quote marks match no verse the answer is about
  *   (they may be a quote the model didn't mark).
@@ -44,8 +60,15 @@ export function checkDraft(
   if (indexes.some((list) => list.some((i) => i === null))) {
     return { ok: false, reason: "unknownCitation" };
   }
+  if (indexes.some((list) => new Set(list).size > MAX_CITATIONS)) {
+    return { ok: false, reason: "tooManyCitations" };
+  }
   if (paragraphs.some((p) => findBannedTerms(p.text).length > 0)) {
     return { ok: false, reason: "bannedTerm" };
+  }
+  const mentions = paragraphs.flatMap((p) => findVerseMentions(p.text));
+  if (mentions.some(({ verses: v }) => !versesExist(v.surah, v.from, v.to))) {
+    return { ok: false, reason: "badVerseRef" };
   }
 
   const checked: CheckedParagraph[] = [];
@@ -103,16 +126,33 @@ function pushText(segments: AnswerSegment[], text: string, tanzil: TanzilLookup)
   return true;
 }
 
+/** Adds plain text, with each verse it names, "(2:255)", as a verse segment. */
 function pushPlain(segments: AnswerSegment[], text: string) {
+  let at = 0;
+  for (const { start, end, verses } of findVerseMentions(text)) {
+    pushPlainText(segments, text.slice(at, start));
+    segments.push({
+      kind: "verse",
+      ref: rangeRef(verses),
+      surah: verses.surah,
+      ayah: verses.from,
+    });
+    at = end;
+  }
+  pushPlainText(segments, text.slice(at));
+}
+
+function pushPlainText(segments: AnswerSegment[], text: string) {
   if (text.trim() !== "") {
     segments.push({ kind: "text", text });
   }
 }
 
-function quranSegment({ textAr, verses: { surah, from, to } }: MatchedQuote): AnswerSegment {
-  return {
-    kind: "quran",
-    textAr,
-    ref: from === to ? `${surah}:${from}` : `${surah}:${from}–${to}`,
-  };
+/** "2:255", or "2:255–257" for a range. */
+function rangeRef({ surah, from, to }: { surah: number; from: number; to: number }): string {
+  return from === to ? `${surah}:${from}` : `${surah}:${from}–${to}`;
+}
+
+function quranSegment({ textAr, verses }: MatchedQuote): AnswerSegment {
+  return { kind: "quran", textAr, ref: rangeRef(verses) };
 }

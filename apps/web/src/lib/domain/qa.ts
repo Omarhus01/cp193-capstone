@@ -1,10 +1,28 @@
 import type { Passage, VerseText } from "./content";
 
-/** The language of the page a question is asked on; the answer is written in it. */
+/** The language an answer is written in: the question's own (Korean when it has Hangul). */
 export type AnswerLanguage = "en" | "ko";
 
-/** Whole verses of one surah that a question is about: the reading section in view (1:1–7). */
+/** Whole verses of one surah that a question is about: the section in view (1:1–7), or verses it names. */
 export type VerseSpan = { surah: number; from: number; to: number };
+
+/**
+ * An earlier message of the conversation, sent with a follow-up question (ADR 0033): to the model
+ * as an earlier message, and to the optimized Athars search as chat history. Background only, never
+ * a source.
+ */
+export type HistoryTurn = { role: "user" | "assistant"; content: string };
+
+/** The question as the provider gets it before the sources are found: its text and the history. */
+export type QuestionToRead = { text: string; history: HistoryTurn[] };
+
+/**
+ * What the read step made of a question: the English text for the search (the question itself
+ * when it isn't in Korean), and the verses the model says it names ("2:255", "2:1-5"), unchecked.
+ */
+export type ReadQuestion =
+  | { ok: true; searchQuery: string; translated: boolean; verses: string[] }
+  | { ok: false; error: "busy" | "unavailable" };
 
 /**
  * A point of the section's published explanation, given to the model as approved background: the
@@ -19,16 +37,23 @@ export type ApprovedPoint = { text: string; english: string | null; verse: strin
  */
 export type ApprovedPassage = { passage: Passage; text: string };
 
-/** A question a reader typed about a span, with the Tanzil text of the span's verses. */
+/**
+ * A question a reader typed, with the verses it is about and their Tanzil text: the section in
+ * view, and any verses the question names. A general question with no verse has none.
+ */
 export type ReaderQuestion = {
-  span: VerseSpan;
+  spans: VerseSpan[];
   verses: VerseText[];
   text: string;
+  /** The English sent to the search: the question itself unless it was translated. */
+  searchQuery: string;
   language: AnswerLanguage;
-  /** The span's published explanation; empty when it has none. */
+  /** The published explanation of those verses' sections; empty when they have none. */
   explanation: ApprovedPoint[];
   /** The passages that explanation cites, which the answer may cite too; empty when it has none. */
   approvedPassages: ApprovedPassage[];
+  /** The last turns of the conversation, oldest first; empty for a first question. */
+  history: HistoryTurn[];
 };
 
 /**
@@ -52,6 +77,9 @@ export type RetrievedPassage = {
   pages: [number, number] | null;
   textAr: string;
 };
+
+/** The most passages one paragraph of an answer may cite (ADR 0033): the prompt asks for it, the check declines more. */
+export const MAX_CITATIONS = 4;
 
 /** A paragraph of a model's answer, with the labels (P1, P2…) of the passages it cites. */
 export type DraftParagraph = { text: string; cites: string[] };

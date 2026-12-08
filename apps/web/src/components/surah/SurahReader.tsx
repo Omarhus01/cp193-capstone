@@ -95,10 +95,17 @@ export function SurahReader({
     if (sections.length === 0) {
       return;
     }
-    // Opening the page at a section's link counts as choosing it; the browser has already jumped.
-    const linked = sections.find((section) => `#${section.id}` === window.location.hash);
-    if (linked) {
-      choice.current = { position: Number(linked.dataset.section), landedAt: window.scrollY };
+    // Opening the page at a section's link, or at a verse's (an answer's verse link, ADR 0033),
+    // counts as choosing that section. On a full load the browser has already jumped; an in-app
+    // link (from the Chat page or another surah) arrives before the verses have streamed in, so
+    // the jump is made here.
+    const target = window.location.hash
+      ? document.getElementById(decodeURIComponent(window.location.hash.slice(1)))
+      : null;
+    const linked = sections.find((section) => section === target?.closest("[data-section]"));
+    if (target && linked) {
+      chooseSection(Number(linked.dataset.section));
+      target.scrollIntoView();
     }
     let frame = 0;
     function update() {
@@ -133,7 +140,7 @@ export function SurahReader({
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
-  }, []);
+  }, [chooseSection]);
 
   const reader = useMemo(
     () => ({

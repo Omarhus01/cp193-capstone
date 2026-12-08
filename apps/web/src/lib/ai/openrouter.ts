@@ -10,7 +10,8 @@ export const ANSWER_MODEL = "google/gemini-3.8-flash";
 
 const CHAT_TIMEOUT_MS = 45_000;
 
-export type ChatMessage = { role: "system" | "user"; content: string };
+/** An "assistant" message is an earlier answer of the conversation, sent as background. */
+export type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
 
 export type ChatRequest = {
   messages: ChatMessage[];

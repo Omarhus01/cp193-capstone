@@ -84,11 +84,52 @@ export async function clearQuestionLog() {
   }
 }
 
+/** The start of the email of a reader created to test the limits: ageQuestionLog skips them. */
+const LIMIT_READER = "e2e-limits-";
+
+/**
+ * Moves every question in the log back by a day and a minute, out of the limits' windows, so tests
+ * asking many questions in parallel don't reach the site-wide limit of 9 a minute. Unlike
+ * clearQuestionLog, the rows stay, so a test in another worker can still report on its answer.
+ * The questions of readers made with createTestUser({ testsLimits: true }) stay where they are,
+ * since their test counts on them.
+ */
+export async function ageQuestionLog() {
+  const client = serviceClient("age the question log");
+  const users = await client.auth.admin.listUsers({ perPage: 1000 });
+  if (users.error) {
+    throw new Error(`Couldn't list the test users: ${users.error.message}`);
+  }
+  const kept = new Set(
+    users.data.users.filter((u) => u.email?.startsWith(LIMIT_READER)).map((u) => u.id),
+  );
+  const { data, error } = await client.from("question_log").select("id, user_id, created_at");
+  if (error) {
+    throw new Error(`Couldn't read the question log: ${error.message}`);
+  }
+  const DAY_AND_A_MINUTE = (24 * 60 + 1) * 60_000;
+  const recent = (data ?? []).filter(
+    (row) => !kept.has(row.user_id) && Date.now() - Date.parse(row.created_at) < DAY_AND_A_MINUTE,
+  );
+  await Promise.all(
+    recent.map(async (row) => {
+      const created_at = new Date(Date.parse(row.created_at) - DAY_AND_A_MINUTE).toISOString();
+      const update = await client.from("question_log").update({ created_at }).eq("id", row.id);
+      if (update.error) {
+        throw new Error(`Couldn't age the question log: ${update.error.message}`);
+      }
+    }),
+  );
+}
+
 export type TestUser = { id: string; email: string; password: string };
 
-/** A confirmed account for the tests, created through the admin API. */
-export async function createTestUser(): Promise<TestUser> {
-  const email = `e2e-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.com`;
+/**
+ * A confirmed account for the tests, created through the admin API. `testsLimits` marks a reader
+ * whose test counts on its questions staying recent (see ageQuestionLog).
+ */
+export async function createTestUser({ testsLimits = false } = {}): Promise<TestUser> {
+  const email = `${testsLimits ? LIMIT_READER : "e2e-"}${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.com`;
   const password = "e2e-test-password";
   const { data, error } = await serviceClient("create a test user").auth.admin.createUser({
     email,

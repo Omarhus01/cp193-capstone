@@ -1,6 +1,6 @@
 import "server-only";
 import { z } from "zod";
-import type { RetrievedPassage } from "@/lib/domain/qa";
+import type { HistoryTurn, RetrievedPassage } from "@/lib/domain/qa";
 
 /**
  * The Shamela categories whose passages an answer may use: tafsir and the Quran sciences, hadith
@@ -45,14 +45,18 @@ export type BothSearches =
   | { ok: false; error: "busy" | "unavailable"; ms: number };
 
 export type AtharsClient = {
-  /** One search by meaning (`sparse: false`), with or without Athars' query optimizer. */
-  search(query: string, optimize: boolean): Promise<SearchResult>;
+  /**
+   * One search by meaning (`sparse: false`), with or without Athars' query optimizer. The
+   * conversation's earlier turns go with an optimized search only: Athars ignores them without the
+   * optimizer (ADR 0033).
+   */
+  search(query: string, optimize: boolean, history?: readonly HistoryTurn[]): Promise<SearchResult>;
   /**
    * The two searches at once. The optimizer finds tafsir passages close to the question; without
    * it, the search also finds the dictionary entries (ADR 0031). One failed search still leaves
    * the other's passages.
    */
-  searchBoth(query: string): Promise<BothSearches>;
+  searchBoth(query: string, history?: readonly HistoryTurn[]): Promise<BothSearches>;
 };
 
 type AtharsOptions = { apiKey: string; url: string; fetch?: typeof fetch; now?: () => number };
@@ -63,14 +67,19 @@ export function createAtharsClient({
   fetch: fetchFn = fetch,
   now = Date.now,
 }: AtharsOptions): AtharsClient {
-  async function search(query: string, optimize: boolean): Promise<SearchResult> {
+  async function search(
+    query: string,
+    optimize: boolean,
+    history: readonly HistoryTurn[] = [],
+  ): Promise<SearchResult> {
+    const chatHistory = optimize && history.length > 0 ? { chat_history: history } : {};
     let response: Response;
     try {
       response = await fetchFn(url, {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-API-Key": apiKey },
         // Keyword search stays off: it returns passages unrelated to the question (ADR 0021).
-        body: JSON.stringify({ query, sparse: false, optimize }),
+        body: JSON.stringify({ query, sparse: false, optimize, ...chatHistory }),
         signal: AbortSignal.timeout(SEARCH_TIMEOUT_MS),
       });
     } catch {
@@ -91,9 +100,12 @@ export function createAtharsClient({
 
   return {
     search,
-    async searchBoth(query) {
+    async searchBoth(query, history = []) {
       const started = now();
-      const [optimized, plain] = await Promise.all([search(query, true), search(query, false)]);
+      const [optimized, plain] = await Promise.all([
+        search(query, true, history),
+        search(query, false),
+      ]);
       const ms = now() - started;
       if (!optimized.ok && !plain.ok) {
         const busy = optimized.error === "busy" || plain.error === "busy";

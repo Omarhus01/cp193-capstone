@@ -12,7 +12,7 @@ import {
   type TestUser,
 } from "./local-supabase";
 
-// The ask box on the surah page (ADR 0031), with Athars and OpenRouter replaced by
+// The ask box on the surah page (ADR 0031, 0033), with Athars and OpenRouter replaced by
 // e2e/mock-ai-server.mjs: its answers are placeholders that quote the fixture verse 1:1 (made-up
 // letters) and cite the first and the last passage the model was given: on the fixture section of
 // 1:1–2, a passage its approved explanation cites and one of a recorded search. The logged-in tests need the local
@@ -29,13 +29,15 @@ async function openLoggedIn(page: Page, user: TestUser, path: string) {
   await expect(page).toHaveURL(path, { timeout: 15_000 });
 }
 
-/** Asks in the right-hand panel and waits for the answer area to show the question. */
+/** Asks in the right-hand panel and waits for the question's turn of the conversation. */
 async function askInPanel(page: Page, question: string, messages = en) {
   const panel = page.getByRole("complementary");
   await panel.getByLabel(messages.qa.askLabel).fill(question);
   await panel.getByRole("button", { name: messages.qa.ask.submit, exact: true }).click();
-  const answer = panel.getByRole("region", { name: messages.qa.ask.answerLabel });
-  await expect(answer.getByText(question, { exact: true })).toBeVisible({ timeout: 20_000 });
+  const answer = panel
+    .getByRole("region", { name: messages.qa.ask.answerLabel })
+    .filter({ has: page.getByText(question, { exact: true }) });
+  await expect(answer).toBeVisible({ timeout: 20_000 });
   return answer;
 }
 
@@ -173,7 +175,7 @@ test.describe("a reader who asks too often", () => {
   test.beforeAll(async () => {
     test.skip(!localSupabaseEnabled, LOCAL_SUPABASE_SKIP_REASON);
     await assertLocalTestServer(test.info().project.use.baseURL);
-    user = await createTestUser();
+    user = await createTestUser({ testsLimits: true });
   });
 
   test.afterAll(async () => {
@@ -188,8 +190,12 @@ test.describe("a reader who asks too often", () => {
       const answer = await askInPanel(page, `Question number ${n}?`);
       await expect(answer.getByText(en.qa.ask.generated)).toBeVisible();
     }
-    const limited = await askInPanel(page, "Question number 4?");
-    await expect(limited.getByText(en.qa.ask.limited)).toBeVisible();
+    // A limited question gets no turn: the reader is told to try again.
+    const panel = page.getByRole("complementary");
+    await panel.getByLabel(en.qa.askLabel).fill("Question number 4?");
+    await panel.getByRole("button", { name: en.qa.ask.submit, exact: true }).click();
+    await expect(panel.getByRole("alert")).toHaveText(en.qa.ask.limited, { timeout: 20_000 });
+    await expect(panel.getByText("Question number 4?", { exact: true })).toHaveCount(0);
   });
 });
 

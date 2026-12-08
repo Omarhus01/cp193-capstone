@@ -3,9 +3,8 @@
 import { redirect } from "next/navigation";
 import { isLocale } from "@/i18n/locale";
 import { routing } from "@/i18n/routing";
-import { askQuestion } from "@/lib/services/ask/ask";
 import { reportAnswer } from "@/lib/services/ask/report";
-import type { AskResult, ReportResult } from "@/lib/services/ask/types";
+import type { ReportResult } from "@/lib/services/ask/types";
 import { loginRedirectPath, safeNextPath } from "@/lib/services/auth/paths";
 
 /**
@@ -18,29 +17,12 @@ function sendToLogin(formData: FormData): never {
   redirect(loginRedirectPath(pageLocale, safeNextPath(formData.get("next"), pageLocale)));
 }
 
-/** The ask box's state: the last question asked, the verses it was about, and its result. */
-export type AskState = { question: string; span: string; result: AskResult | null };
-
-/**
- * A reader's own question on the surah page (ADR 0031). askQuestion checks that the reader is
- * logged in; a reader whose session ended is sent to log in.
- */
-export async function ask(_previous: AskState, formData: FormData): Promise<AskState> {
-  const question = String(formData.get("question") ?? "");
-  const span = String(formData.get("span") ?? "");
-  const locale = String(formData.get("locale") ?? "");
-  const result = await askQuestion({ span, locale, question });
-  if (result.kind === "invalid" && result.problem === "notLoggedIn") {
-    sendToLogin(formData);
-  }
-  return { question: question.trim(), span, result };
-}
-
 /** The report form's state: the result of the last report sent. */
 export type ReportState = { result: ReportResult | null };
 
 /**
- * A reader's report of a problem with a generated answer (ADR 0031). reportAnswer checks that the
+ * A reader's report of a problem with a generated answer (ADR 0031), under every answer of a
+ * conversation (ADR 0033); readers' questions themselves are asked in chat-actions.ts. reportAnswer checks that the
  * reader is logged in and saves the note on the answer's row of the private question log. A
  * reader whose session ended is sent to log in.
  */

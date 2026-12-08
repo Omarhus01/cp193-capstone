@@ -13,12 +13,14 @@ import {
 
 const verses = tanzilVerses(1).slice(5, 7);
 const question: ReaderQuestion = {
-  span: { surah: 1, from: 6, to: 7 },
+  spans: [{ surah: 1, from: 6, to: 7 }],
   verses,
   text: "What is the path asked for here?",
+  searchQuery: "What is the path asked for here?",
   language: "en",
   explanation: [],
   approvedPassages: [],
+  history: [],
 };
 
 /** A passage the approved explanation cites, as the surah page's source record. */
@@ -152,23 +154,19 @@ describe("the answer rules", () => {
   it("add the explanation rules only when there is an approved explanation", () => {
     expect(answerRules("en")).not.toContain("must not contradict the approved explanation");
     expect(answerRules("en", true)).toContain(
-      "11. The answer must not contradict the approved explanation.",
+      "13. The answer must not contradict the approved explanation.",
     );
     expect(answerRules("en", true)).toContain(
       "Leaving out its note that a report is weak or lacks a full chain counts as contradicting it.",
     );
-    expect(answerRules("en", true)).toContain("12. Do not cite the approved explanation itself.");
+    expect(answerRules("en", true)).toContain("14. Do not cite the approved explanation itself.");
     expect(answerRules("en", true)).toContain("Every statement still needs the labels");
   });
 });
 
 describe("buildAnswerMessages", () => {
   it("gives the verses' Tanzil text, the question and the labelled passages", () => {
-    const [system, user] = buildAnswerMessages(
-      question,
-      [passage("a"), passage("b")],
-      question.text,
-    );
+    const [system, user] = buildAnswerMessages(question, [passage("a"), passage("b")]);
     expect(system).toEqual({ role: "system", content: answerRules("en") });
     expect(user.role).toBe("user");
     expect(user.content).toContain("Quran 1:6-7");
@@ -184,19 +182,17 @@ describe("buildAnswerMessages", () => {
   });
 
   it("leaves out the explanation block and its rules when the section has none", () => {
-    const [system, user] = buildAnswerMessages(question, [passage("a")], question.text);
+    const [system, user] = buildAnswerMessages(question, [passage("a")]);
     expect(system.content).toBe(answerRules("en", false));
-    expect(system.content).not.toContain("11.");
+    expect(system.content).not.toContain("13.");
     expect(user.content).not.toContain("Approved explanation");
     expect(user.content).toContain(`Reader's question: ${question.text}\n\nPassages:`);
   });
 
   it("puts the approved explanation after the question and before the passages", () => {
-    const [system, user] = buildAnswerMessages(
-      { ...question, explanation: approved },
-      [passage("a")],
-      question.text,
-    );
+    const [system, user] = buildAnswerMessages({ ...question, explanation: approved }, [
+      passage("a"),
+    ]);
     expect(system.content).toBe(answerRules("en", true));
     const text = user.content;
     const block = text.indexOf("Approved explanation of these verses");
@@ -215,13 +211,17 @@ describe("buildAnswerMessages", () => {
       language: "ko",
       explanation: [{ text: "[자리표시 의미]", english: "[Placeholder meaning.]", verse: null }],
     };
-    const [, user] = buildAnswerMessages(korean, [passage("a")], "The question");
+    const [, user] = buildAnswerMessages({ ...korean, searchQuery: "The question" }, [
+      passage("a"),
+    ]);
     expect(user.content).toContain("- [자리표시 의미]\n  In English: [Placeholder meaning.]");
   });
 
   it("adds the English used for the search when the question was translated", () => {
     const korean = { ...question, text: "질문", language: "ko" as const };
-    const [, user] = buildAnswerMessages(korean, [passage("a")], "The question");
+    const [, user] = buildAnswerMessages({ ...korean, searchQuery: "The question" }, [
+      passage("a"),
+    ]);
     expect(user.content).toContain("Reader's question: 질문\nIn English: The question");
   });
 
@@ -233,7 +233,6 @@ describe("buildAnswerMessages", () => {
         approvedPassages: [approvedPassage("q1", "[Placeholder passage text.]")],
       },
       [passage("a"), passage("b")],
-      question.text,
     );
     expect(user.content).toContain(
       "[P1] الجامع لأحكام القرآن, al-Qurṭubī, volume 5, pages 168–170 (cited by the approved explanation)\n[Placeholder passage text.]",
@@ -247,9 +246,42 @@ describe("buildAnswerMessages", () => {
 
   it("cuts long passages", () => {
     const long = "ب".repeat(PASSAGE_CHARS + 500);
-    const [, user] = buildAnswerMessages(question, [passage("a", long)], question.text);
+    const [, user] = buildAnswerMessages(question, [passage("a", long)]);
     expect(user.content).toContain(`${"ب".repeat(PASSAGE_CHARS)}…`);
     expect(user.content).not.toContain("ب".repeat(PASSAGE_CHARS + 1));
+  });
+});
+
+describe("conversations and other verses (ADR 0033)", () => {
+  it("limits each paragraph's citations and asks for other verses by number", () => {
+    const rules = answerRules("en");
+    expect(rules).toContain("only the passages that paragraph actually uses, at most 4:");
+    expect(rules).toContain(
+      "11. When the passages or the approved explanation show that other verses",
+    );
+    expect(rules).toContain("like (2:255) or (2:255-257)");
+    expect(rules).toContain("12. The earlier messages of the conversation are background");
+  });
+
+  it("puts the earlier turns between the rules and the question", () => {
+    const history = [
+      { role: "user" as const, content: "[Placeholder earlier question]" },
+      { role: "assistant" as const, content: "[Placeholder earlier answer]" },
+    ];
+    const messages = buildAnswerMessages({ ...question, history }, [passage("a")]);
+    expect(messages.map((m) => m.role)).toEqual(["system", "user", "assistant", "user"]);
+    expect(messages[1].content).toBe("[Placeholder earlier question]");
+    expect(messages[3].content).toContain(`Reader's question: ${question.text}`);
+  });
+
+  it("names every span, or none for a general question", () => {
+    const [, two] = buildAnswerMessages(
+      { ...question, spans: [...question.spans, { surah: 2, from: 255, to: 255 }] },
+      [passage("a")],
+    );
+    expect(two.content).toContain("Verses: Quran 1:6-7, 2:255 (Tanzil text)");
+    const [, general] = buildAnswerMessages({ ...question, spans: [], verses: [] }, [passage("a")]);
+    expect(general.content).toContain("Verses: none (a question about the Quran in general)");
   });
 });
 

@@ -116,3 +116,48 @@ describe("checkDraft", () => {
     ).toEqual({ ok: false, reason: "quranMismatch" });
   });
 });
+
+describe("checkDraft: citations and other verses (ADR 0033)", () => {
+  it("passes a paragraph citing four passages and declines one citing five", () => {
+    expect(check([{ text: "Placeholder.", cites: ["P1", "P2", "P3", "P4"] }], 5).ok).toBe(true);
+    // A label repeated counts once.
+    expect(check([{ text: "Placeholder.", cites: ["P1", "P2", "P3", "P4", "P1"] }], 5).ok).toBe(
+      true,
+    );
+    expect(check([{ text: "Placeholder.", cites: ["P1", "P2", "P3", "P4", "P5"] }], 5)).toEqual({
+      ok: false,
+      reason: "tooManyCitations",
+    });
+  });
+
+  it("shows another verse the answer names as a verse segment", () => {
+    const result = check([{ text: "Placeholder, see (2:255) and [1:2-3].", cites: ["P1"] }]);
+    expect(result.ok && result.paragraphs[0].segments).toEqual([
+      { kind: "text", text: "Placeholder, see " },
+      { kind: "verse", ref: "2:255", surah: 2, ayah: 255 },
+      { kind: "text", text: " and " },
+      { kind: "verse", ref: "1:2–3", surah: 1, ayah: 2 },
+      { kind: "text", text: "." },
+    ]);
+  });
+
+  it("doesn't take a quote's own verse number for another verse", () => {
+    const result = check([
+      { text: `Placeholder ﴿${plainSpelling(verse6)}﴾ (1:6).`, cites: ["P1"] },
+    ]);
+    expect(result.ok && result.paragraphs[0].segments.map((s) => s.kind)).toEqual([
+      "text",
+      "quran",
+      "text",
+    ]);
+  });
+
+  it("declines an answer naming a verse that doesn't exist", () => {
+    for (const ref of ["(2:287)", "(1:0)", "(115:1)", "(1:5-9)"]) {
+      expect(check([{ text: `Placeholder ${ref}.`, cites: ["P1"] }])).toEqual({
+        ok: false,
+        reason: "badVerseRef",
+      });
+    }
+  });
+});

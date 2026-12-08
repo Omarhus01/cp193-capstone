@@ -8,6 +8,7 @@
     "navLabel": "주 메뉴",
     "home": "홈",
     "surah": "수라",
+    "chat": "채팅",
     "searchLabel": "검색",
     "searchPlaceholder": "구절을 검색하거나 질문하세요",
     "searchComingSoon": "검색 기능은 곧 제공됩니다",
@@ -145,7 +146,7 @@
       "notLoggedIn": "질문하려면 다시 로그인하세요.",
       "badRequest": "이 질문을 보내지 못했습니다. 페이지를 새로 고친 뒤 다시 시도하세요.",
       "credit": "출처 검색: <link>Athars</link> (Ali 제작).",
-      "privacy": "질문은 답변 개선을 위해 비공개로 저장됩니다.",
+      "privacy": "질문과 답변은 내 계정에 저장되며 나만 볼 수 있습니다. 질문은 답변 개선을 위해서도 비공개로 저장됩니다.",
       "report": {
         "button": "문제 신고",
         "label": "이 답변의 어떤 점이 잘못되었나요?",
@@ -160,8 +161,37 @@
         "tooLong": "메모는 {max}자 이내로 적어 주세요.",
         "notLoggedIn": "신고하려면 다시 로그인해 주세요.",
         "badRequest": "신고를 보낼 수 없습니다. 페이지를 새로 고친 뒤 다시 시도해 주세요."
-      }
+      },
+      "youAskedGeneral": "내 질문:",
+      "conversationLabel": "내 대화",
+      "continueInChat": "채팅에서 이어가기",
+      "newConversation": "새 대화",
+      "unsaved": "이 답변은 저장하지 못해 다음에는 보이지 않습니다."
     }
+  },
+  "chat": {
+    "title": "꾸란에 대해 질문하기",
+    "intro": "어느 수라나 구절(예: 2:255)에 대해서도, 꾸란 전반에 대해서도 질문할 수 있습니다. 답변은 꾸란에 관한 고전 문헌에서 출처와 함께 나옵니다. 한국어나 영어로 쓰세요. 답변은 질문한 언어로 나옵니다.",
+    "askLabel": "내 질문",
+    "askPlaceholder": "구절이나 꾸란에 대해 질문하세요",
+    "listLabel": "내 대화 목록",
+    "showList": "내 대화 목록",
+    "hideList": "대화 목록 닫기",
+    "empty": "아직 대화가 없습니다. 여기와 수라 페이지에서 한 질문이 이 목록에 저장됩니다.",
+    "new": "새 대화",
+    "newTitle": "새 대화",
+    "sectionLabel": "{surah} {range}",
+    "aboutSection": "여기서 하는 질문은 {surah} {range} 구절에 대한 것입니다.",
+    "openSurah": "구절 열기",
+    "rename": "이름 바꾸기",
+    "renameLabel": "이 대화의 새 이름",
+    "save": "저장",
+    "cancel": "취소",
+    "delete": "삭제",
+    "confirmDelete": "이 대화를 삭제할까요? 질문과 답변을 되살릴 수 없습니다.",
+    "confirm": "삭제",
+    "failed": "처리하지 못했습니다. 다시 시도해 주세요.",
+    "current": "지금 보는 대화"
   },
   "footer": {
     "quranText": "꾸란 아랍어 본문: <link>Tanzil Project (tanzil.net)</link>. 해설은 각 출처에 근거하며, 출처는 해설마다 표시됩니다."
