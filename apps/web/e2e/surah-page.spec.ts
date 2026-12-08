@@ -45,6 +45,19 @@ async function openLoggedIn(page: Page, path: string) {
 
 const section = (page: Page, label: string) => page.getByRole("region", { name: label });
 
+/** Waits until the browser has drawn `count` frames, so scroll handlers and their renders have run. */
+function afterFrames(page: Page, count: number) {
+  return page.evaluate(
+    (frames) =>
+      new Promise<void>((resolve) => {
+        const next = (left: number) =>
+          left === 0 ? resolve() : requestAnimationFrame(() => next(left - 1));
+        next(frames);
+      }),
+    count,
+  );
+}
+
 /** Checks that an element lies within the window's width, so nothing is cut off at the side. */
 async function expectInsideWindow(page: Page, element: Locator) {
   const box = (await element.boundingBox())!;
@@ -805,8 +818,14 @@ test("a section picked from the list stays current until the reader scrolls", as
       () => scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2,
     );
   expect(await atBottom()).toBe(true);
-  await expect(panel.getByText("Reading now: 1:3")).toBeVisible();
-  await expect(nav.getByRole("link", { name: /^1:3/ })).toHaveAttribute("aria-current", "location");
+  // The picked section shows at once; what matters is that it is still marked after the jump's
+  // scroll has been handled. So wait a few frames, then read the page once instead of polling,
+  // which would pass on the moment before the scroll handler runs.
+  await afterFrames(page, 5);
+  expect(await panel.getByText("Reading now: 1:3").isVisible()).toBe(true);
+  expect(await nav.getByRole("link", { name: /^1:3/ }).getAttribute("aria-current")).toBe(
+    "location",
+  );
 
   // Once the reader scrolls, the section in view counts again: at the bottom, the last one.
   await page.mouse.wheel(0, -200);
