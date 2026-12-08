@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { ReaderQuestion, RetrievedPassage } from "@/lib/domain/qa";
 import { tanzilVerses } from "./fixtures/recorded";
+import { KOREAN_TERMS, termLine } from "./korean-terms";
 import {
   ANSWER_SCHEMA,
   PASSAGE_CHARS,
@@ -73,14 +74,52 @@ describe("the answer rules", () => {
     expect(rules).toContain("A verse of the Quran is Allah's words.");
     expect(rules).toContain("name the narrator when the passage gives one");
     expect(rules).toContain("Never attribute a hadith or a scholar's words to Allah.");
+    expect(rules).toContain("say that it is a hadith qudsi");
+  });
+
+  it("ask the model to cite only the passages a paragraph uses, and to say when a report is weak", () => {
+    const rules = answerRules("en");
+    expect(rules).toContain("only the passages that paragraph actually uses");
+    expect(rules).toContain("a passage the paragraph does not use is not listed");
+    expect(rules).toContain(
+      "10. When a passage says a report is weak or lacks a full chain of narrators, say so",
+    );
+  });
+
+  it("give every Korean term decision to Korean answers, and none to English ones", () => {
+    const korean = answerRules("ko");
+    expect(KOREAN_TERMS.length).toBeGreaterThan(0);
+    for (const term of KOREAN_TERMS) {
+      expect(korean).toContain(termLine(term));
+    }
+    expect(answerRules("en")).not.toContain("Korean terms decided by the project");
+  });
+
+  it("start from the decisions the owner named", () => {
+    const decided = (use: string, never: string[]) =>
+      KOREAN_TERMS.find(
+        (t) =>
+          t.use === use &&
+          t.never.length === never.length &&
+          never.every((w) => t.never.includes(w)),
+      );
+    expect(decided("가볍게 치다", ["때리다", "매"])?.context).toContain("4:34");
+    expect(decided("때리다", [])?.context).toContain("slap");
+    expect(decided("알라를 섬기고 경배하는 자", ["종"])).toBeDefined();
+    expect(decided("예언자", ["선지자"])).toBeDefined();
+    expect(decided("알라", ["하나님"])).toBeDefined();
+    expect(decided("알신끼띠", ["앗샨끼띠", "알샨키티"])).toBeDefined();
+    expect(termLine({ arabic: "ع", context: "c", use: "u", never: ["x", "y"], reason: "r." })).toBe(
+      "- ع (c): write u; never x, y. r.",
+    );
   });
 
   it("add the explanation rules only when there is an approved explanation", () => {
     expect(answerRules("en")).not.toContain("approved explanation");
     expect(answerRules("en", true)).toContain(
-      "10. The answer must not contradict the approved explanation.",
+      "11. The answer must not contradict the approved explanation.",
     );
-    expect(answerRules("en", true)).toContain("11. The approved explanation is background");
+    expect(answerRules("en", true)).toContain("12. The approved explanation is background");
     expect(answerRules("en", true)).toContain("Every statement still needs the labels");
   });
 });
@@ -109,7 +148,7 @@ describe("buildAnswerMessages", () => {
   it("leaves out the explanation block and its rules when the section has none", () => {
     const [system, user] = buildAnswerMessages(question, [passage("a")], question.text);
     expect(system.content).toBe(answerRules("en", false));
-    expect(system.content).not.toContain("10.");
+    expect(system.content).not.toContain("11.");
     expect(user.content).not.toContain("Approved explanation");
     expect(user.content).toContain(`Reader's question: ${question.text}\n\nPassages:`);
   });

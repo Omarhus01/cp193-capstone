@@ -1,5 +1,6 @@
 import "server-only";
 import type { ApprovedPoint, ReaderQuestion, RetrievedPassage, VerseSpan } from "@/lib/domain/qa";
+import { KOREAN_TERMS, termLine } from "./korean-terms";
 import type { ChatMessage } from "./openrouter";
 
 /** How much of each passage the model reads. Some passages run to 18,000 characters. */
@@ -52,18 +53,27 @@ export function answerRules(language: ReaderQuestion["language"], hasExplanation
     "",
     "Rules:",
     `1. Write the answer in ${LANGUAGE_NAME[language]}, in plain text: no markdown, no HTML.`,
-    '2. Give at most 4 short paragraphs. For each one, list in "passages" the labels (P1, P2…) of the passages that support every statement in it. Cite only labels from the list. Leave out any statement no passage supports. Do not write the labels in the text.',
+    '2. Give at most 4 short paragraphs. For each one, list in "passages" the labels (P1, P2…) of only the passages that paragraph actually uses: every statement in it must be supported by one of them, and a passage the paragraph does not use is not listed. Cite only labels from the list. Leave out any statement no passage supports. Do not write the labels in the text.',
     '3. If the passages do not answer the question, reply with "answerable": false and no paragraphs. Do not guess.',
     '4. الله is a name: write "Allah" in English and 알라 in Korean. Never write "God" for Allah, and never write 하나님. إله means a god or deity (lowercase "god" in English). رب means Lord. In Korean, a prophet is 예언자, never 선지자.',
     "5. After every mention of the Prophet Muhammad, write ﷺ. Always write his name or title before ﷺ (the Prophet Muhammad ﷺ, 예언자 무함마드 ﷺ), never ﷺ on its own.",
     "6. Leave out harsh or extreme lines from the passages. Do not mention that anything was left out.",
     "7. Quote the Quran only in Arabic, between ﴿ and ﴾, followed by the verse number in brackets, like this: ﴿the Arabic words of the verse﴾ (1:6), or (1:6-7) for a quote over two verses. Quote whole words, with nothing left out in the middle: no ellipsis. Copy the words from the verse text given when you quote these verses. Outside quote marks, write Arabic only as a single word, never a phrase.",
     "8. Make each point once: do not repeat the same point in more than one paragraph.",
-    "9. Say who said each thing. A verse of the Quran is Allah's words. A hadith is the words of the Prophet Muhammad ﷺ: name the narrator when the passage gives one. Anything else is the words of the scholar or book that says it. Never attribute a hadith or a scholar's words to Allah.",
+    "9. Say who said each thing. A verse of the Quran is Allah's words. A hadith is the words of the Prophet Muhammad ﷺ: name the narrator when the passage gives one. Anything else is the words of the scholar or book that says it. Never attribute a hadith or a scholar's words to Allah. A hadith qudsi is Allah's words as the Prophet ﷺ reported them: say that it is a hadith qudsi.",
+    "10. When a passage says a report is weak or lacks a full chain of narrators, say so wherever you mention that report.",
     ...(hasExplanation
       ? [
-          "10. The answer must not contradict the approved explanation.",
-          "11. The approved explanation is background, not a source: do not cite it. Every statement still needs the labels (P1, P2…) of the passages that support it, and only those.",
+          "11. The answer must not contradict the approved explanation.",
+          "12. The approved explanation is background, not a source: do not cite it. Every statement still needs the labels (P1, P2…) of the passages that support it, and only those.",
+        ]
+      : []),
+    ...(language === "ko"
+      ? [
+          "",
+          "Korean terms decided by the project. Follow every one in the context it gives:",
+          ...KOREAN_TERMS.map(termLine),
+          "For a name not listed, write 알 + the name without sound change.",
         ]
       : []),
   ].join("\n");

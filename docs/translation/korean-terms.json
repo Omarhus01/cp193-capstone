@@ -1,0 +1,460 @@
+{
+  "about": "The Korean term decisions from the Translation Quality Log (translation-quality-log.md), in the form the answer prompt reads. Every entry reaches the model for every Korean answer. When a decision is added to the log, add its entry here: the next answers follow it. Fields: arabic (the word or name), context (where the decision applies), use (the Korean to write), never (Korean never to write there), reason (why, and where it was decided).",
+  "terms": [
+    {
+      "arabic": "واضربوهن (ضرب)",
+      "context": "the strike in 4:34, a husband and his wife",
+      "use": "가볍게 치다",
+      "never": ["때리다", "매"],
+      "reason": "3 of 4 Korean testers found 때리다 too strong for a strike that may not injure, and 매 reads as a rod or punishment (Translation Quality Log, Korean feedback log, Nov 28)."
+    },
+    {
+      "arabic": "ضرب",
+      "context": "hitting in general, outside the strike in 4:34, such as a slap told in a report",
+      "use": "때리다",
+      "never": [],
+      "reason": "The 4:34 decision is for that verse's permission only; other hitting keeps the plain word (owner's decision, Dec 7)."
+    },
+    {
+      "arabic": "عبد",
+      "context": "a servant of Allah (عبد الله, عباد الله)",
+      "use": "알라를 섬기고 경배하는 자",
+      "never": ["종"],
+      "reason": "종 reads as a slave (Translation Quality Log, Korean feedback log, Nov 28)."
+    },
+    {
+      "arabic": "نبي",
+      "context": "a prophet, the Prophet Muhammad ﷺ included",
+      "use": "예언자",
+      "never": ["선지자"],
+      "reason": "예언자 is the project's word (owner's decision, Dec 7). The check declines 선지자."
+    },
+    {
+      "arabic": "الله",
+      "context": "the name of Allah, everywhere",
+      "use": "알라",
+      "never": ["하나님"],
+      "reason": "الله is a name. 하나님 is the Christian term and changes the meaning (decision record: terms follow the Arabic word). The check declines 하나님."
+    },
+    {
+      "arabic": "ال in a name",
+      "context": "an Arabic name or title with the article al-",
+      "use": "알 + the name, without sound change (알까시미, 알꾸르뚜비, 알라지)",
+      "never": ["앗-", "안-", "아르-"],
+      "reason": "Korean style rule: 알 + name without sound change (Translation Quality Log, Korean style, rule 5)."
+    },
+    {
+      "arabic": "الشنقيطي",
+      "context": "the name al-Shinqīṭī",
+      "use": "알신끼띠",
+      "never": ["앗샨끼띠", "알샨키티"],
+      "reason": "Owner's decision, Dec 7: a model spelled it two ways in one answer."
+    },
+    {
+      "arabic": "ابن كثير",
+      "context": "the name Ibn Kathīr",
+      "use": "이븐 카시르",
+      "never": [],
+      "reason": "Hangul spelling already on the site"
+    },
+    {
+      "arabic": "ابن عثيمين",
+      "context": "the name Ibn ʿUthaymīn",
+      "use": "이븐 우사이민",
+      "never": [],
+      "reason": "Hangul spelling already on the site"
+    },
+    {
+      "arabic": "الجزائري",
+      "context": "the name al-Jazāʾirī",
+      "use": "알자자이리",
+      "never": [],
+      "reason": "Hangul spelling already on the site"
+    },
+    {
+      "arabic": "القاسمي",
+      "context": "the name al-Qāsimī",
+      "use": "알까시미",
+      "never": [],
+      "reason": "Hangul spelling already on the site"
+    },
+    {
+      "arabic": "القرطبي",
+      "context": "the name al-Qurṭubī",
+      "use": "알꾸르뚜비",
+      "never": [],
+      "reason": "Hangul spelling already on the site"
+    },
+    {
+      "arabic": "الرازي",
+      "context": "the name al-Rāzī",
+      "use": "알라지",
+      "never": [],
+      "reason": "Hangul spelling already on the site"
+    },
+    {
+      "arabic": "ابن عاشور",
+      "context": "the name Ibn ʿĀshūr",
+      "use": "이븐 아슈르",
+      "never": [],
+      "reason": "Hangul spelling already on the site"
+    },
+    {
+      "arabic": "ابن العربي",
+      "context": "the name Ibn al-ʿArabī",
+      "use": "이븐 알아라비",
+      "never": [],
+      "reason": "Hangul spelling already on the site"
+    },
+    {
+      "arabic": "ابن أبي حاتم",
+      "context": "the name Ibn Abī Ḥātim",
+      "use": "이븐 아비 하팀",
+      "never": [],
+      "reason": "Hangul spelling already on the site"
+    },
+    {
+      "arabic": "ابن عباس",
+      "context": "the name Ibn ʿAbbās",
+      "use": "이븐 압바스",
+      "never": [],
+      "reason": "Hangul spelling already on the site"
+    },
+    {
+      "arabic": "عدي بن حاتم",
+      "context": "the name ʿAdī ibn Ḥātim",
+      "use": "아디 이븐 하팀",
+      "never": [],
+      "reason": "Hangul spelling already on the site"
+    },
+    {
+      "arabic": "عائشة",
+      "context": "the name ʿĀʾisha",
+      "use": "아이샤",
+      "never": [],
+      "reason": "Hangul spelling already on the site"
+    },
+    {
+      "arabic": "أم سلمة",
+      "context": "the name Umm Salama",
+      "use": "움무 살라마",
+      "never": [],
+      "reason": "Hangul spelling already on the site"
+    },
+    {
+      "arabic": "أبو سفيان",
+      "context": "the name Abū Sufyān",
+      "use": "아부 수피안",
+      "never": [],
+      "reason": "Hangul spelling already on the site"
+    },
+    {
+      "arabic": "أبو حنيفة",
+      "context": "the name Abū Ḥanīfa",
+      "use": "아부 하니파",
+      "never": [],
+      "reason": "Hangul spelling already on the site"
+    },
+    {
+      "arabic": "الحسن البصري",
+      "context": "the name al-Ḥasan al-Baṣrī",
+      "use": "알하산 알바스리",
+      "never": [],
+      "reason": "Hangul spelling already on the site"
+    },
+    {
+      "arabic": "سعد بن الربيع",
+      "context": "the name Saʿd ibn al-Rabīʿ",
+      "use": "사아드 이븐 알라비으",
+      "never": [],
+      "reason": "Hangul spelling already on the site"
+    },
+    {
+      "arabic": "حبيبة بنت زيد",
+      "context": "the name Ḥabība bint Zayd",
+      "use": "하비바 빈트 자이드",
+      "never": [],
+      "reason": "Hangul spelling already on the site"
+    },
+    {
+      "arabic": "عبد الحميد أبو سليمان",
+      "context": "the name ʿAbd al-Ḥamīd Abū Sulaymān",
+      "use": "압둘하미드 아부 술라이만",
+      "never": [],
+      "reason": "Hangul spelling already on the site"
+    },
+    {
+      "arabic": "حبيب الله زكريا",
+      "context": "the name Habibullah Zakariya",
+      "use": "하비불라 자카리야",
+      "never": [],
+      "reason": "Hangul spelling already on the site"
+    },
+    {
+      "arabic": "قتادة",
+      "context": "the name Qatāda",
+      "use": "까타다",
+      "never": [],
+      "reason": "Hangul spelling already on the site"
+    },
+    {
+      "arabic": "المهاجرون",
+      "context": "the name the Muhājirūn",
+      "use": "무하지룬",
+      "never": [],
+      "reason": "Hangul spelling already on the site"
+    },
+    {
+      "arabic": "الأنصار",
+      "context": "the name the Anṣār",
+      "use": "안사르",
+      "never": [],
+      "reason": "Hangul spelling already on the site"
+    },
+    {
+      "arabic": "ابن عطية",
+      "context": "the name Ibn ʿAṭiyya",
+      "use": "이븐 아띠야",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "ابن الجوزي",
+      "context": "the name Ibn al-Jawzī",
+      "use": "이븐 알자우지",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "الآلوسي",
+      "context": "the name al-Ālūsī",
+      "use": "알알루시",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "السعدي",
+      "context": "the name al-Saʿdī",
+      "use": "알사아디",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "البغوي",
+      "context": "the name al-Baghawī",
+      "use": "알바가위",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "الطبري",
+      "context": "the name al-Ṭabarī",
+      "use": "알따바리",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "الترمذي",
+      "context": "the name al-Tirmidhī",
+      "use": "알티르미디",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "البخاري",
+      "context": "the name al-Bukhārī",
+      "use": "알부카리",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "الراغب",
+      "context": "the name al-Rāghib",
+      "use": "알라기브",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "ابن تيمية",
+      "context": "the name Ibn Taymiyya",
+      "use": "이븐 타이미야",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "ابن حجر",
+      "context": "the name Ibn Ḥajar",
+      "use": "이븐 하자르",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "ابن مسعود",
+      "context": "the name Ibn Masʿūd",
+      "use": "이븐 마스우드",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "ابن عمر",
+      "context": "the name Ibn ʿUmar",
+      "use": "이븐 우마르",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "أبي بن كعب",
+      "context": "the name Ubayy ibn Kaʿb",
+      "use": "우바이 이븐 카아브",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "أبو عبيدة",
+      "context": "the name Abū ʿUbayda",
+      "use": "아부 우바이다",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "أبو العالية",
+      "context": "the name Abū al-ʿĀliya",
+      "use": "아부 알알리야",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "الشعبي",
+      "context": "the name al-Shaʿbī",
+      "use": "알샤아비",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "مجاهد",
+      "context": "the name Mujāhid",
+      "use": "무자히드",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "عكرمة",
+      "context": "the name ʿIkrima",
+      "use": "이크리마",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "خالد بن معدان",
+      "context": "the name Khālid ibn Maʿdān",
+      "use": "칼리드 이븐 마아단",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "ابن مردويه",
+      "context": "the name Ibn Mardawayh",
+      "use": "이븐 마르다와이흐",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "ابن أبي شيبة",
+      "context": "the name Ibn Abī Shayba",
+      "use": "이븐 아비 샤이바",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "حيي بن أخطب",
+      "context": "the name Ḥuyayy ibn Akhṭab",
+      "use": "후야이 이븐 아크따브",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "الكلبي",
+      "context": "the name al-Kalbī",
+      "use": "알칼비",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "مسيلمة",
+      "context": "the name Musaylima",
+      "use": "무사일리마",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "اليمامة",
+      "context": "the name al-Yamāma (a place)",
+      "use": "알야마마",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "حنين",
+      "context": "the name Ḥunayn (a place)",
+      "use": "후나인",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "منى",
+      "context": "the name Minā (a place)",
+      "use": "미나",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "ثمود",
+      "context": "the name Thamūd (a people)",
+      "use": "사무드",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "موسى",
+      "context": "the name Mūsā (the prophet Moses)",
+      "use": "무사",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "إبراهيم",
+      "context": "the name Ibrāhīm (the prophet Abraham)",
+      "use": "이브라힘",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "مسند الفردوس",
+      "context": "the name Musnad al-Firdaws (a book)",
+      "use": "무스나드 알피르다우스",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "الزهراوان",
+      "context": "the name al-Zahrāwān (a name of al-Baqara and Āl ʿImrān)",
+      "use": "알자흐라완",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "فسطاط القرآن",
+      "context": "the name Fusṭāṭ al-Qurʾān (a name of al-Baqara)",
+      "use": "푸스따뜨 알꾸란",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    },
+    {
+      "arabic": "سنام القرآن",
+      "context": "the name Sanām al-Qurʾān (a name of al-Baqara)",
+      "use": "사남 알꾸란",
+      "never": [],
+      "reason": "Hangul spelling from the al-Baqara 2:1–5 Korean draft (docs/content-drafts/al-baqara-1-5-ko.md, Names in Hangul)"
+    }
+  ]
+}
