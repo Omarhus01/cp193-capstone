@@ -343,11 +343,11 @@
       "span": { "from": "4:34", "to": "4:34" },
       "question": {
         "en": "Does qawwām mean men are better than women?",
-        "ko": "까우왐은 남자가 여자보다 낫다는 뜻인가요?"
+        "ko": "깟왐은 남자가 여자보다 낫다는 뜻인가요?"
       },
       "answer": {
         "en": "The scholars put it in different ways. The verse itself says \"some of them over others,\" not \"men over women,\" and al-Qāsimī notes that \"them\" covers both. Ibn Kathīr reads it as men being given precedence for this role. Ibn ʿĀshūr explains the favor as the qualities that make protecting the family fall to men, and says \"men\" and \"women\" here speak of what is generally true, not of every individual. All of them read qawwām first as a responsibility: to protect, to provide, to look after.",
-        "ko": "학자들의 표현은 서로 다릅니다. 이 구절 자체는 \"남자를 여자보다\"가 아니라 \"그들 가운데 일부를 다른 일부보다\"라고 말하고, 알까시미는 \"그들\"이 남자와 여자를 함께 가리킨다고 설명합니다. 이븐 카시르는 알라께서 이 역할을 위해 남자에게 앞자리를 주셨다고 풀이합니다. 이븐 아슈르는 이 낫게 하심을 가족을 지키는 일이 남자에게 돌아가게 하는 자질로 설명하고, 여기서 \"남자\"와 \"여자\"는 모든 개인이 아니라 대체로 그렇다는 것을 말한다고 봅니다. 모두가 까우왐을 먼저 책임으로 읽습니다. 지키고, 먹여 살리고, 돌보는 책임입니다."
+        "ko": "학자들의 표현은 서로 다릅니다. 이 구절 자체는 \"남자를 여자보다\"가 아니라 \"그들 가운데 일부를 다른 일부보다\"라고 말하고, 알까시미는 \"그들\"이 남자와 여자를 함께 가리킨다고 설명합니다. 이븐 카시르는 알라께서 이 역할을 위해 남자에게 앞자리를 주셨다고 풀이합니다. 이븐 아슈르는 이 낫게 하심을 가족을 지키는 일이 남자에게 돌아가게 하는 자질로 설명하고, 여기서 \"남자\"와 \"여자\"는 모든 개인이 아니라 대체로 그렇다는 것을 말한다고 봅니다. 모두가 깟왐을 먼저 책임으로 읽습니다. 지키고, 먹여 살리고, 돌보는 책임입니다."
       },
       "citations": ["qasimi-3-96", "ibn-kathir-2-256", "ibn-ashur-5-39", "qurtubi-5-168"],
       "status": "published",
@@ -370,6 +370,24 @@
           "reviewer": "Omar Ibrahim",
           "date": "2026-11-06",
           "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Korean pronunciation spelled as in the verse line, from tester feedback."
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Korean pronunciation spelled as in the verse line, from tester feedback."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Korean pronunciation spelled as in the verse line, from tester feedback."
         }
       ]
     }

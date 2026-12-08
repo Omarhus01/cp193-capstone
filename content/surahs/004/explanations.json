@@ -48,7 +48,7 @@
         "context": [
           {
             "en": "**\"Men are qawwāmūn over women.\"** English has no single word for qawwām. It comes from qāma, to stand, and describes someone who stands over a thing to look after it: you stand over what you care for and manage. The form qawwām is stronger than qayyim, the plain word for a caretaker. It means someone who carries this out fully and constantly: he sees to her needs, runs the affairs of the home and sets things right. Al-Qurṭubī puts it in practical terms: men spend on women and defend them. Ibn Kathīr adds that the qawwām is the head of the household who corrects her when she goes astray. The verse states a responsibility before it states any authority. Ibn ʿĀshūr sums up the standing as two things: protecting her and earning for her.",
-            "ko": "**\"남자들은 여자들의 까우왐입니다.\"** 까우왐에 꼭 맞는 한국어 단어는 없습니다. 이 말은 '서다'라는 뜻의 까마에서 왔습니다. 무언가를 아끼고 돌보는 사람은 그 곁에 서서 살피기 때문입니다. 까우왐은 '돌보는 사람'을 뜻하는 까이임보다 강한 꼴로, 이 일을 온전히, 늘 해내는 사람을 가리킵니다. 아내에게 필요한 것을 챙기고, 집안일을 이끌고, 어긋난 것을 바로잡습니다. 알꾸르뚜비는 이를 실제 삶으로 풀어, 남자가 여자를 먹여 살리고 지켜 준다고 설명합니다. 이븐 카시르는 까우왐이 집안의 어른으로서 아내가 그릇된 길로 가면 바로잡는 사람이라고 덧붙입니다. 이 구절은 권한보다 책임을 먼저 말합니다. 이븐 아슈르는 이 '서 있음'을 두 가지로 요약합니다. 아내를 지키는 것과 아내를 위해 버는 것입니다.",
+            "ko": "**\"남자들은 여자들의 깟와문입니다.\"** 깟왐에 꼭 맞는 한국어 단어는 없습니다. 이 말은 '서다'라는 뜻의 까마에서 왔습니다. 무언가를 아끼고 돌보는 사람은 그 곁에 서서 살피기 때문입니다. 깟왐은 '돌보는 사람'을 뜻하는 까이임보다 강한 꼴로, 이 일을 온전히, 늘 해내는 사람을 가리킵니다. 아내에게 필요한 것을 챙기고, 집안일을 이끌고, 어긋난 것을 바로잡습니다. 알꾸르뚜비는 이를 실제 삶으로 풀어, 남자가 여자를 먹여 살리고 지켜 준다고 설명합니다. 이븐 카시르는 깟왐이 집안의 어른으로서 아내가 그릇된 길로 가면 바로잡는 사람이라고 덧붙입니다. 이 구절은 권한보다 책임을 먼저 말합니다. 이븐 아슈르는 이 '서 있음'을 두 가지로 요약합니다. 아내를 지키는 것과 아내를 위해 버는 것입니다.",
             "citations": [
               "jazairi-1-472",
               "baghawi-2-207",
@@ -203,6 +203,24 @@
           "reviewer": "Omar Ibrahim",
           "date": "2026-11-28",
           "notes": "Korean wording changed from tester feedback: 가볍게 치다 for the strike in 4:34, 알라를 섬기고 경배하는 자 for عبد. Korean translation under review by Korean readers."
+        },
+        {
+          "status": "ko_drafted",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Korean pronunciation spelled as in the verse line, from tester feedback."
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Korean pronunciation spelled as in the verse line, from tester feedback."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Korean pronunciation spelled as in the verse line, from tester feedback."
         }
       ]
     }

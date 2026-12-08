@@ -52,7 +52,7 @@ Ar-rijālu qawwāmūna ʿalan-nisāʾi bimā faḍḍalal-lāhu baʿḍahum ʿal
  
 ### 한국어 (초안)
  
-**"남자들은 여자들의 까우왐입니다."** 까우왐에 꼭 맞는 한국어 단어는 없습니다. 이 말은 '서다'라는 뜻의 까마에서 왔습니다. 무언가를 아끼고 돌보는 사람은 그 곁에 서서 살피기 때문입니다. 까우왐은 '돌보는 사람'을 뜻하는 까이임보다 강한 꼴로, 이 일을 온전히, 늘 해내는 사람을 가리킵니다. 아내에게 필요한 것을 챙기고, 집안일을 이끌고, 어긋난 것을 바로잡습니다. 알꾸르뚜비는 이를 실제 삶으로 풀어, 남자가 여자를 먹여 살리고 지켜 준다고 설명합니다. 이븐 카시르는 까우왐이 집안의 어른으로서 아내가 그릇된 길로 가면 바로잡는 사람이라고 덧붙입니다. 이 구절은 권한보다 책임을 먼저 말합니다. 이븐 아슈르는 이 '서 있음'을 두 가지로 요약합니다. 아내를 지키는 것과 아내를 위해 버는 것입니다.
+**"남자들은 여자들의 깟와문입니다."** 깟왐에 꼭 맞는 한국어 단어는 없습니다. 이 말은 '서다'라는 뜻의 까마에서 왔습니다. 무언가를 아끼고 돌보는 사람은 그 곁에 서서 살피기 때문입니다. 깟왐은 '돌보는 사람'을 뜻하는 까이임보다 강한 꼴로, 이 일을 온전히, 늘 해내는 사람을 가리킵니다. 아내에게 필요한 것을 챙기고, 집안일을 이끌고, 어긋난 것을 바로잡습니다. 알꾸르뚜비는 이를 실제 삶으로 풀어, 남자가 여자를 먹여 살리고 지켜 준다고 설명합니다. 이븐 카시르는 깟왐이 집안의 어른으로서 아내가 그릇된 길로 가면 바로잡는 사람이라고 덧붙입니다. 이 구절은 권한보다 책임을 먼저 말합니다. 이븐 아슈르는 이 '서 있음'을 두 가지로 요약합니다. 아내를 지키는 것과 아내를 위해 버는 것입니다.
  
 **"알라께서 그들 가운데 일부를 다른 일부보다 낫게 하셨기 때문에"** 아랍어 원문은 "남자를 여자보다"라고 하지 않고 "그들 가운데 일부를 다른 일부보다"라고 말합니다. 알까시미는 여기서 "그들"이 남자와 여자를 함께 가리킨다고 설명합니다. 이븐 카시르는 알라께서 이 역할을 위해 남자에게 앞자리를 주셨다고 풀이하고, 그래서 예언자의 직분과 통치와 재판을 남자가 맡았다고 말합니다. 알꾸르뚜비는 남자들이 맡아 온 역할, 곧 통치자와 지도자와 전장에 나가는 이들을 예로 듭니다.
  
@@ -203,14 +203,14 @@ The questions this verse raises for a first-time reader, answered from the sourc
 7. **Can a government forbid it today?** Yes, according to Ibn ʿĀshūr. He reads the permission as fitted to people among whom a strike was no insult and no harm [ibn-ashur-5-41]. The "you" in "admonish them" can address husbands and the authorities together, each doing their part [ibn-ashur-5-43]. So if rulers see husbands misusing it, they may forbid it and announce that a man who strikes his wife will be punished, so that harm between spouses does not spread [ibn-ashur-5-44].
    - 오늘날 정부가 이를 금지할 수 있나요? 이븐 아슈르에 따르면 할 수 있습니다. 이븐 아슈르는 이 허락이 매를 모욕이나 해로 여기지 않던 사람들에게 맞춘 것이라고 봅니다. 또 "그들을 타이르십시오"의 "너희"는 남편과 당국을 함께 가리킬 수 있고, 각자 자기 몫을 맡는다고 설명합니다. 그래서 통치자는 남편들이 이를 잘못 쓰는 것을 보면 이를 금지하고, 아내를 때리는 남자는 벌을 받는다고 알릴 수 있습니다. 부부 사이에 해가 번지지 않게 하기 위해서입니다.
 8. **Does qawwām mean men are better than women?** The scholars put it in different ways. The verse itself says "some of them over others," not "men over women," and al-Qāsimī notes that "them" covers both [qasimi-3-96]. Ibn Kathīr reads it as men being given precedence for this role [ibn-kathir-2-256]. Ibn ʿĀshūr explains the favor as the qualities that make protecting the family fall to men, and says "men" and "women" here speak of what is generally true, not of every individual [ibn-ashur-5-39]. All of them read qawwām first as a responsibility: to protect, to provide, to look after [qurtubi-5-168, ibn-ashur-5-39].
-   - 까우왐은 남자가 여자보다 낫다는 뜻인가요? 학자들의 표현은 서로 다릅니다. 이 구절 자체는 "남자를 여자보다"가 아니라 "그들 가운데 일부를 다른 일부보다"라고 말하고, 알까시미는 "그들"이 남자와 여자를 함께 가리킨다고 설명합니다. 이븐 카시르는 알라께서 이 역할을 위해 남자에게 앞자리를 주셨다고 풀이합니다. 이븐 아슈르는 이 낫게 하심을 가족을 지키는 일이 남자에게 돌아가게 하는 자질로 설명하고, 여기서 "남자"와 "여자"는 모든 개인이 아니라 대체로 그렇다는 것을 말한다고 봅니다. 모두가 까우왐을 먼저 책임으로 읽습니다. 지키고, 먹여 살리고, 돌보는 책임입니다.
+   - 깟왐은 남자가 여자보다 낫다는 뜻인가요? 학자들의 표현은 서로 다릅니다. 이 구절 자체는 "남자를 여자보다"가 아니라 "그들 가운데 일부를 다른 일부보다"라고 말하고, 알까시미는 "그들"이 남자와 여자를 함께 가리킨다고 설명합니다. 이븐 카시르는 알라께서 이 역할을 위해 남자에게 앞자리를 주셨다고 풀이합니다. 이븐 아슈르는 이 낫게 하심을 가족을 지키는 일이 남자에게 돌아가게 하는 자질로 설명하고, 여기서 "남자"와 "여자"는 모든 개인이 아니라 대체로 그렇다는 것을 말한다고 봅니다. 모두가 깟왐을 먼저 책임으로 읽습니다. 지키고, 먹여 살리고, 돌보는 책임입니다.
 ## Glossary additions for Korean Muslim reviewers
  
 New terms this verse uses. al-fatiha.md has the rest.
  
 | Arabic | English | Korean (draft) | Note for reviewer |
 | --- | --- | --- | --- |
-| قوّام | qawwām | 까우왐 | Kept as a word, meaning explained in the text |
+| قوّام | qawwām | 깟왐 | Kept as a word, meaning explained in the text |
 | قانتات | qānitāt | 까니타트 | Kept as a word, meaning explained |
 | نشوز | nushūz | 누슈즈 | Kept as a word, meaning explained |
 | مهر | dowry | 마흐르 | Or 혼인 선물? |

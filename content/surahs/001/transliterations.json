@@ -224,7 +224,7 @@
     {
       "verse": "1:6",
       "language": "ko",
-      "text": "이흐디나스 시라땄 무스타낌",
+      "text": "이흐디나스 시라딸 무스타낌",
       "status": "published",
       "review": [
         {
@@ -238,6 +238,18 @@
           "reviewer": "Omar Ibrahim",
           "date": "2026-10-26",
           "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Korean pronunciation spelled as in the verse line, from tester feedback."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Korean pronunciation spelled as in the verse line, from tester feedback."
         }
       ]
     },
@@ -264,7 +276,7 @@
     {
       "verse": "1:7",
       "language": "ko",
-      "text": "시라땄라지나 안암타 알라이힘 가이릴 마그두비 알라이힘 왈랏 달린",
+      "text": "시라딸라지나 안암타 알라이힘 가이릴 마그두비 알라이힘 왈랏 달린",
       "status": "published",
       "review": [
         {
@@ -278,6 +290,18 @@
           "reviewer": "Omar Ibrahim",
           "date": "2026-10-26",
           "notes": "Published for user testing; Korean translation under review by Korean readers."
+        },
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Korean pronunciation spelled as in the verse line, from tester feedback."
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-07",
+          "notes": "Korean pronunciation spelled as in the verse line, from tester feedback."
         }
       ]
     }
