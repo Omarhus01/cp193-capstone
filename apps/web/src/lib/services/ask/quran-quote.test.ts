@@ -9,7 +9,7 @@ import {
   skeleton,
   type QuranQuote,
 } from "./quran-quote";
-import { plainSpelling, tanzilLookup, tanzilWords } from "./test-tanzil";
+import { modelSpelling, plainSpelling, tanzilLookup, tanzilWords } from "./test-tanzil";
 
 const tanzil = tanzilLookup(1, 2);
 const verse6 = tanzilWords(tanzil, "1:6");
@@ -55,6 +55,26 @@ describe("matchQuote", () => {
     const words = plainSpelling(verse6).split(" ");
     words[1] = `${words[1].slice(0, -1)}ا${words[1].slice(-1)}`;
     expect(matchQuote(quote(words.join(" ")), tanzil)?.textAr).toBe(verse6.join(" "));
+  });
+
+  it("accepts a whole verse in a model's plain spelling: a doubled lam and a long a written out", () => {
+    // Gemini quoted 4:34 this way, with اللاتي and الصالحات, and the check declined it.
+    const lookup = tanzilLookup(4);
+    const words = tanzilWords(lookup, "4:34");
+    const plain = modelSpelling(words);
+    expect(plain).toContain("اللات");
+    expect(plain).toContain("الصالحات");
+    expect(matchQuote(quote(plain, 4, 34), lookup)?.textAr).toBe(words.join(" "));
+  });
+
+  it("accepts a doubled lam written out where Tanzil has a shadda (92:1)", () => {
+    const lookup = tanzilLookup(92);
+    const words = tanzilWords(lookup, "92:1");
+    const plain = modelSpelling(words);
+    expect(plain).toContain("الليل");
+    expect(matchQuote(quote(plain, 92, 1), lookup)?.textAr).toBe(words.join(" "));
+    // Still only the verse it names.
+    expect(matchQuote(quote(plain, 92, 2), lookup)).toBeNull();
   });
 
   it("accepts a quote over two verses", () => {
@@ -135,6 +155,13 @@ describe("skeleton", () => {
   it("is the same for Tanzil's spelling and the plain one", () => {
     for (const word of [...verse6, ...verse7]) {
       expect(skeleton(plainSpelling([word]))).toBe(skeleton(word));
+    }
+  });
+
+  it("drops tatweel and counts a letter written twice in a row once", () => {
+    for (const word of tanzilWords(tanzilLookup(4), "4:34")) {
+      expect(skeleton(word)).not.toContain("ـ");
+      expect(skeleton(modelSpelling([word]))).toBe(skeleton(word));
     }
   });
 });

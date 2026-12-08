@@ -26,3 +26,19 @@ export function plainSpelling(words: readonly string[]): string {
     .filter(Boolean)
     .join(" ");
 }
+
+/**
+ * Tanzil words in the plain spelling a model writes for some words: a long a written with alef
+ * where Tanzil has tatweel and a small alef (ٱلصَّـٰلِحَـٰتُ, الصالحات), and the article's lam written
+ * out before a doubled lam (ٱلَّيْلِ, الليل; ٱلَّـٰتِى, اللاتي). Then as plainSpelling.
+ */
+export function modelSpelling(words: readonly string[]): string {
+  return plainSpelling(
+    words.map((w) =>
+      w
+        .normalize("NFC")
+        .replace(/ـٰ/g, "ا")
+        .replace(/ٱل(?=[ً-ِْ]*ّ)/g, "الل"),
+    ),
+  );
+}

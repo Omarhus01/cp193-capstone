@@ -142,11 +142,16 @@ export function matchQuote(quote: QuranQuote, tanzil: TanzilLookup): MatchedQuot
 /**
  * A word's consonant skeleton: no vowel marks, Quranic signs or tatweel, and no alef, hamza or
  * long-vowel letters (written in one spelling and not the other). ة counts as ه.
+ *
+ * A letter written twice in a row counts once. Tanzil writes a doubled letter once with a shadda,
+ * where plain spelling may write it twice: ٱلَّيْلِ against الليل, ٱلَّـٰتِى against اللاتي.
  */
 export function skeleton(word: string): string {
   return word
     .normalize("NFC")
     .replace(/ة/g, "ه")
+    .replace(/ـ/g, "")
     .replace(/[ٱأإآاىيیئؤوء]/g, "")
-    .replace(/[^ء-ي]/g, "");
+    .replace(/[^ء-ي]/g, "")
+    .replace(/(.)\1+/g, "$1");
 }
