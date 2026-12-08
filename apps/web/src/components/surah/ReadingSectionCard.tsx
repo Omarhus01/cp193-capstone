@@ -13,7 +13,7 @@ type ReadingSectionCardProps = { section: SectionView; questions: QuestionView[]
 
 /**
  * One block of the surah page. A reading section shows its verses, then its explanation or a note
- * that it is coming soon, and on phones its questions. A page block holds verses no section covers
+ * that it is coming soon, and on phones its questions and the ask box. A page block holds verses no section covers
  * yet, from one page of the mushaf, with a one-line coming-soon note (ADR 0025).
  */
 export function ReadingSectionCard({ section, questions, locale }: ReadingSectionCardProps) {
@@ -70,12 +70,16 @@ export function ReadingSectionCard({ section, questions, locale }: ReadingSectio
           <p className="mt-1 text-sm text-ink-muted">{t("comingSoonBody")}</p>
         </div>
       )}
-      {/* On phones the questions sit under each section instead of in a side panel. */}
-      {explanation || questions.length > 0 ? (
-        <div className="mt-6 lg:hidden">
-          <QaPanel variant="inline" span={blockSpan(section.verses)} questions={questions} />
-        </div>
-      ) : null}
+      {/* On phones the questions sit under each block instead of in a side panel. A block with
+          no explanation yet still has the ask box (ADR 0032). */}
+      <div className="mt-6 lg:hidden">
+        <QaPanel
+          variant="inline"
+          span={blockSpan(section.verses)}
+          explained={Boolean(explanation)}
+          questions={questions}
+        />
+      </div>
     </SectionFrame>
   );
 }

@@ -267,24 +267,27 @@ test.describe("verses with no explanation yet (ADR 0025)", () => {
   }) => {
     await openLoggedIn(page, "/en/surah/2");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("[Fixture surah 2]");
-    const first = section(page, "Page 3 · 2:1–2");
+    // 2:1 is a reading section; the verses after it have no explanation yet.
+    const first = section(page, "Page 3 · 2:2");
     const second = section(page, "Page 4 · 2:3");
-    await expect(first.locator("[id^='verse-2-']")).toHaveCount(2);
+    await expect(first.locator("[id^='verse-2-']")).toHaveCount(1);
     await expect(second.locator("[id^='verse-2-']")).toHaveCount(1);
-    await expect(first.getByText(en.surah.comingSoonLine)).toBeVisible();
-    await expect(second.getByText(en.surah.comingSoonLine)).toBeVisible();
-    await expect(page.getByText(/^Reading section \d+ of/)).toHaveCount(0);
+    for (const block of [first, second]) {
+      await expect(block.getByText(en.surah.comingSoonLine)).toBeVisible();
+      await expect(block.getByText(/^Reading section \d+ of/)).toHaveCount(0);
+    }
 
     const nav = page.getByRole("navigation", { name: en.surah.readingSections });
-    await expect(nav.getByRole("link")).toHaveCount(2);
+    // The section 2:1, then a block a page from page 3 to page 13.
+    await expect(nav.getByRole("link")).toHaveCount(12);
     await expect(nav.getByText(en.surah.inReview)).toHaveCount(0);
     await nav.getByRole("link", { name: /^Page 4 · 2:3/ }).click();
-    await expect(page).toHaveURL(/#section-2$/);
+    await expect(page).toHaveURL(/#section-3$/);
   });
 
   test("Korean pages name the blocks by page too", async ({ page }) => {
     await openLoggedIn(page, "/ko/surah/2");
-    await expect(section(page, "3쪽 · 2:1–2").getByText(ko.surah.comingSoonLine)).toBeVisible();
+    await expect(section(page, "3쪽 · 2:2").getByText(ko.surah.comingSoonLine)).toBeVisible();
   });
 
   test("a surah with no Korean name is titled by its number, with the English name", async ({
@@ -322,7 +325,6 @@ test.describe("the home page's list of surahs", () => {
     await expect(links).toHaveCount(3);
     await expect(links.nth(0)).toContainText("1. [Fixture surah 1]");
     await expect(links.nth(0)).toHaveAttribute("href", "/en/surah/1");
-    // Surah 2 has no reading sections: it is listed all the same.
     await expect(links.nth(1)).toContainText("2. [Fixture surah 2]");
     await expect(links.nth(2)).toContainText("4. [Fixture surah 4] 4:34–35");
     await expect(links.nth(2)).toHaveAttribute("href", "/en/surah/4");
@@ -704,8 +706,12 @@ test.describe("on a phone", () => {
     await expect(page.getByRole("complementary")).toBeHidden();
     await expect(section(page, "1:1–2").getByRole("heading", { name: ko.qa.title })).toBeVisible();
     await expect(section(page, "1:1–2").getByLabel(ko.qa.askLabel)).toBeEnabled();
-    // A section without a published explanation has no questions yet.
-    await expect(section(page, "1:3").getByRole("heading", { name: ko.qa.title })).toHaveCount(0);
+    // A section without a published explanation has no questions yet, but its verses can be asked
+    // about (ADR 0032).
+    await expect(section(page, "1:3").getByLabel(ko.qa.askLabel)).toBeEnabled();
+    await expect(
+      section(page, "1:3").getByRole("list", { name: ko.qa.questionsLabel }),
+    ).toHaveCount(0);
     // Each section lists its own questions; tapping one opens its answer.
     const questions = section(page, "1:1–2").getByRole("list", { name: ko.qa.questionsLabel });
     await questions.getByRole("button", { name: "[question 1 ko]" }).tap();
@@ -869,9 +875,188 @@ test("the questions panel lists the section's questions and opens each answer wi
   const nav = page.getByRole("navigation", { name: en.surah.readingSections });
   await nav.getByRole("link", { name: /^1:3/ }).click();
   await expect(panel.getByText("Reading now: 1:3")).toBeVisible();
-  await expect(panel.getByText(en.qa.noQuestions)).toBeVisible();
+  // It has no explanation yet: the panel says so, and the reader can still ask (ADR 0032).
+  await expect(panel.getByText(en.qa.unexplained)).toBeVisible();
+  await expect(panel.getByLabel(en.qa.askLabel)).toBeEnabled();
   await nav.getByRole("link", { name: /^1:4–5/ }).click();
   await expect(panel.getByText("Reading now: 1:4–5")).toBeVisible();
   await expect(questions.getByRole("button")).toHaveText(["[question 3 en]"]);
   await expect(panel.getByLabel(en.qa.askLabel)).toBeEnabled();
+});
+
+// On a wide screen the side columns stick to the window while the page scrolls. With al-Baqara's
+// 11 questions on 2:1–5 the right one ran past the bottom of the window, hiding the ask box and the
+// feedback button, and a long surah's section list did too (issue 83, ADR 0032). Fixture surah 2
+// has that shape: 2:1 with 11 questions, then 11 page blocks with no explanation yet.
+test.describe("the side columns fit the screen (ADR 0032)", () => {
+  const TEXT_SIZES = ["100%", "200%"];
+
+  /** Opens `path` afresh with the page's text at `size`, so nothing from the last round stays. */
+  async function openAtTextSize(page: Page, path: string, size: string) {
+    await page.goto(path);
+    await page.evaluate((textSize) => {
+      document.documentElement.style.fontSize = textSize;
+    }, size);
+    await afterFrames(page, 3);
+  }
+
+  /** Scrolls the page just far enough that the sticky `column` reaches its place at the top. */
+  async function scrollUntilStuck(page: Page, column: Locator) {
+    await column.evaluate((element) => {
+      const stickyTop = parseFloat(getComputedStyle(element).top);
+      scrollTo(0, element.getBoundingClientRect().top + scrollY - stickyTop);
+    });
+    await afterFrames(page, 3);
+  }
+
+  /** Checks that an element lies within the window's height. */
+  async function expectWithinWindowHeight(page: Page, element: Locator) {
+    const box = (await element.boundingBox())!;
+    expect(box.y).toBeGreaterThanOrEqual(0);
+    expect(box.y + box.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+  }
+
+  const verse21 = (page: Page) => page.getByRole("region", { name: "2:1", exact: true });
+
+  for (const [locale, messages] of [
+    ["en", en],
+    ["ko", ko],
+  ] as const) {
+    const feedbackName = `${messages.surah.feedback.button} ${messages.surah.feedback.newTab}`;
+    const showAll = messages.qa.showAll.replace("{count}", "11");
+    const pageBlock = (page: number, range: string) =>
+      messages.surah.pageLabel.replace("{page}", String(page)).replace("{range}", range);
+
+    test.describe("on a laptop", () => {
+      test.use({ viewport: { width: 1280, height: 800 } });
+
+      test(`the questions panel keeps the ask box, every question and the feedback button in reach (${locale})`, async ({
+        page,
+      }) => {
+        await openLoggedIn(page, `/${locale}/surah/2`);
+        for (const size of TEXT_SIZES) {
+          await openAtTextSize(page, `/${locale}/surah/2`, size);
+          const column = page.getByRole("complementary");
+          const panel = column.getByRole("region", { name: messages.qa.title });
+          const askBox = column.getByLabel(messages.qa.askLabel);
+          const feedback = column.getByRole("link", { name: feedbackName });
+          const questions = column.getByRole("list", { name: messages.qa.questionsLabel });
+
+          // Once the page has scrolled past the top bar, the whole column is in the window.
+          await scrollUntilStuck(page, column);
+          await expect(
+            panel.getByText(messages.qa.readingNow.replace("{range}", "2:1")),
+          ).toBeVisible();
+          await expectWithinWindowHeight(page, column);
+          await expect(askBox).toBeInViewport();
+          await expect(feedback).toBeInViewport();
+
+          // The ask box comes first, then the first three questions.
+          expect((await askBox.boundingBox())!.y).toBeLessThan((await questions.boundingBox())!.y);
+          await expect(questions.getByRole("button")).toHaveCount(3);
+          await column.getByRole("button", { name: showAll }).click();
+          await expect(questions.getByRole("button")).toHaveCount(11);
+          // The focus goes to the first question the list was hiding.
+          await expect(questions.getByRole("button").nth(3)).toBeFocused();
+          await expect(column.getByRole("button", { name: showAll })).toHaveCount(0);
+
+          // The last question scrolls into view inside the panel; the ask box and the feedback
+          // button stay where they are.
+          const last = questions.getByRole("button").last();
+          await last.scrollIntoViewIfNeeded();
+          await expect(last).toBeInViewport();
+          await expect(askBox).toBeInViewport();
+          await expect(feedback).toBeInViewport();
+          await expectWithinWindowHeight(page, column);
+          await expect(
+            panel.getByText(messages.qa.readingNow.replace("{range}", "2:1")),
+          ).toBeVisible();
+
+          // A block with no explanation yet says so, and its verses can be asked about.
+          await page
+            .getByRole("navigation", { name: messages.surah.readingSections })
+            .getByRole("link", { name: new RegExp(`^${pageBlock(4, "2:3")}`) })
+            .click();
+          await expect(panel.getByText(messages.qa.unexplained)).toBeVisible();
+          await expect(askBox).toBeEnabled();
+          await expect(askBox).toBeInViewport();
+          await expect(
+            column.getByText(messages.qa.ask.about.replace("{range}", "2:3")),
+          ).toBeVisible();
+          await expect(questions).toHaveCount(0);
+        }
+      });
+
+      test(`the section list scrolls on its own and shows the block being read (${locale})`, async ({
+        page,
+      }) => {
+        await openLoggedIn(page, `/${locale}/surah/2`);
+        for (const size of TEXT_SIZES) {
+          await openAtTextSize(page, `/${locale}/surah/2`, size);
+          const nav = page.getByRole("navigation", { name: messages.surah.readingSections });
+          const list = nav.getByRole("list");
+          const links = nav.getByRole("link");
+
+          await scrollUntilStuck(page, nav.locator("xpath=.."));
+          await expectWithinWindowHeight(page, nav);
+          // The 12 blocks are more than the window holds, so the list scrolls.
+          expect(
+            await list.evaluate((element) => element.scrollHeight > element.clientHeight),
+          ).toBe(true);
+
+          // At the end of the surah the last block is marked, and the list has followed it.
+          await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+          const lastLink = links.last();
+          await expect(lastLink).toHaveAttribute("aria-current", "location");
+          await expect(lastLink).toHaveText(new RegExp(`^${pageBlock(13, "2:12")}`));
+          await expect(lastLink).toBeInViewport();
+
+          // Back at the top, the first block is marked and shown again.
+          await page.evaluate(() => scrollTo(0, 0));
+          await expect(links.first()).toHaveAttribute("aria-current", "location");
+          await expect(links.first()).toBeInViewport();
+        }
+      });
+    });
+
+    test.describe("on a phone", () => {
+      test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+      test(`each block has the ask box first, and every question and the feedback button can be reached (${locale})`, async ({
+        page,
+      }) => {
+        await openLoggedIn(page, `/${locale}/surah/2`);
+        for (const size of TEXT_SIZES) {
+          await openAtTextSize(page, `/${locale}/surah/2`, size);
+          const block = verse21(page);
+          const askBox = block.getByLabel(messages.qa.askLabel);
+          const questions = block.getByRole("list", { name: messages.qa.questionsLabel });
+
+          await askBox.scrollIntoViewIfNeeded();
+          await expect(askBox).toBeInViewport();
+          expect((await askBox.boundingBox())!.y).toBeLessThan((await questions.boundingBox())!.y);
+          await expect(questions.getByRole("button")).toHaveCount(3);
+          await block.getByRole("button", { name: showAll }).tap();
+          await expect(questions.getByRole("button")).toHaveCount(11);
+          const last = questions.getByRole("button").last();
+          await last.scrollIntoViewIfNeeded();
+          await expect(last).toBeInViewport();
+
+          // A block with no explanation yet has the ask box too.
+          const unexplained = page.getByRole("region", { name: pageBlock(3, "2:2"), exact: true });
+          const blockAsk = unexplained.getByLabel(messages.qa.askLabel);
+          await blockAsk.scrollIntoViewIfNeeded();
+          await expect(blockAsk).toBeInViewport();
+          await expect(blockAsk).toBeEnabled();
+          await expect(
+            unexplained.getByText(messages.qa.ask.about.replace("{range}", "2:2")),
+          ).toBeVisible();
+
+          const feedback = page.getByRole("link", { name: feedbackName });
+          await feedback.scrollIntoViewIfNeeded();
+          await expect(feedback).toBeInViewport();
+        }
+      });
+    });
+  }
 });

@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import type { FixedQuestion, Passage } from "@/lib/domain/content";
-import { questionPassageIds, questionsBySection, questionsForSection } from "./qa";
+import {
+  QUESTIONS_SHOWN,
+  questionPassageIds,
+  questionsBySection,
+  questionsForSection,
+  shownQuestions,
+} from "./qa";
 
 // Placeholder text only: real questions and answers are written and validated by the owner.
 
@@ -107,5 +113,19 @@ describe("questionPassageIds", () => {
     expect(
       questionPassageIds([question("a", 1, 1, ["p1", "p2"]), question("b", 1, 1, ["p2"])]),
     ).toEqual(["p1", "p2"]);
+  });
+});
+
+describe("shownQuestions", () => {
+  const list = (count: number) => Array.from({ length: count }, (_, i) => `q${i + 1}`);
+
+  it("shows a short list whole", () => {
+    expect(shownQuestions(list(2), false)).toEqual(["q1", "q2"]);
+    expect(shownQuestions(list(QUESTIONS_SHOWN), false)).toEqual(list(QUESTIONS_SHOWN));
+  });
+
+  it("shows the first three of a long list until the reader asks for all", () => {
+    expect(shownQuestions(list(11), false)).toEqual(["q1", "q2", "q3"]);
+    expect(shownQuestions(list(11), true)).toEqual(list(11));
   });
 });

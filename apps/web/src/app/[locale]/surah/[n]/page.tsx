@@ -91,16 +91,22 @@ async function SurahContent({ params }: Pick<SurahPageProps, "params">) {
           />
         }
         aside={
-          <div className="flex flex-col gap-4">
+          // Fits the window under the column's sticky top (top-6, and as much below), so the
+          // panel scrolls inside it and the feedback button stays in view (ADR 0032).
+          <div className="flex max-h-[calc(100dvh-3rem)] flex-col gap-4">
             <QaPanel
               variant="panel"
-              sectionLabels={Object.fromEntries(sections.map((s) => [s.position, s.label]))}
-              sectionSpans={Object.fromEntries(
-                sections.map((s) => [s.position, blockSpan(s.verses)]),
+              sections={Object.fromEntries(
+                sections.map((s) => [
+                  s.position,
+                  { label: s.label, span: blockSpan(s.verses), explained: Boolean(s.explanation) },
+                ]),
               )}
               questions={view.questions}
             />
-            <FeedbackButton url={feedbackUrl} />
+            <div className="shrink-0">
+              <FeedbackButton url={feedbackUrl} />
+            </div>
           </div>
         }
       >

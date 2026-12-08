@@ -73,6 +73,9 @@ const point = (label: string, citations: ItemEntry["citations"]): ItemEntry => (
 /** The name the fixture's quoting citations give. */
 export const FIXTURE_NARRATOR = "[Fixture narrator]";
 
+/** How many fixed questions surah 2's first section has, like al-Baqara 2:1–5. */
+export const S2_QUESTION_COUNT = 11;
+
 /** fx-passage-1 links here; fx-passage-2 has no link. */
 export const FIXTURE_PASSAGE_URL = "https://example.com/fixture-book/1/10";
 
@@ -88,16 +91,31 @@ export const FIXTURE_PASSAGE_URL = "https://example.com/fixture-book/1/10";
  * Fixed questions: two about 1:1–2 (the first citing the linked passage, the second quoting through
  * the other), one about 1:4–5, and a draft about 1:3 (hidden).
  *
- * Surah 2 (3 verses) has no reading sections and no Korean name: its verses show in page blocks,
- * 2:1–2 on page 3 and 2:3 on page 4 (ADR 0025).
+ * Surah 2 (12 verses) has no Korean name, and the shape of al-Baqara's opening: one published
+ * reading section, 2:1, with 11 fixed questions (S2_QUESTION_COUNT), then verses with no
+ * explanation yet in page blocks (ADR 0025): 2:2 on page 3 and one verse a page from 2:3 (page 4)
+ * to 2:12 (page 13). Enough blocks that the section list overflows a laptop's window (ADR 0032).
  *
  * Surah 4 holds only verses 34 and 35 of its 176 (ADR 0022), in two reading sections: 4:34,
  * published with one meaning point, and 4:35, a draft.
  */
 export function fixtureBundle(): ContentBundle {
   const first = surahFiles(1, 5);
-  const second = surahFiles(2, 3);
+  const second = surahFiles(2, 12);
   second.surah = { names: { en: "[Fixture surah 2]", ko: null } };
+  const secondSection = explanation("fx-2-reading-1", "reading_section", "2:1", "2:1");
+  secondSection.parts = {
+    ...secondSection.parts,
+    background: [],
+    context: [point("meaning 2:1", ["fx-passage-1"])],
+  };
+  second.explanations = [secondSection];
+  second.readingSections = ["fx-2-reading-1"];
+  second.qa = Array.from({ length: S2_QUESTION_COUNT }, (_, i) => ({
+    ...question(`fx-2-qa-${i + 1}`, "2:1", "2:1", "published", ["fx-passage-1"]),
+    question: both(`s2 question ${i + 1}`),
+    answer: both(`s2 answer ${i + 1}`),
+  }));
 
   const full = explanation("fx-reading-1", "reading_section", "1:1", "1:2");
   full.parts = {
@@ -188,8 +206,9 @@ export function fixtureBundle(): ContentBundle {
   partial.readingSections = ["fx-4-reading-1", "fx-4-reading-2"];
 
   return {
-    // Pages start at 1:1, 1:3, 2:1 (page 3), 2:3 (page 4), then at verse 1 of each surah.
-    pages: testPages(["1:3", "2:3"]),
+    // Pages start at 1:1, 1:3, 2:1 (page 3), 2:3 (page 4), each verse to 2:12 (page 13), then at
+    // verse 1 of each surah.
+    pages: testPages(["1:3", ...Array.from({ length: 10 }, (_, i) => `2:${i + 3}`)]),
     metadata: testMetadata([first, second, partial]),
     surahs: [first, second, partial],
     sources: [
