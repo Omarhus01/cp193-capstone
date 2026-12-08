@@ -1,5 +1,10 @@
 import "server-only";
-import type { ProviderOutcome, ProviderTrace, ReaderQuestion } from "@/lib/domain/qa";
+import type {
+  ProviderOutcome,
+  ProviderTrace,
+  ReaderQuestion,
+  RetrievedPassage,
+} from "@/lib/domain/qa";
 import { parseReply } from "./answer";
 import { mergePassages, type AtharsClient } from "./athars";
 import type { ChatClient } from "./openrouter";
@@ -46,24 +51,44 @@ export function createRetrievalProvider({
         return { kind: "noPassages", trace };
       }
 
-      const reply = await chat.complete({
-        messages: buildAnswerMessages(question, passages, query.query),
-        temperature: 0.2,
-        maxTokens: 1500,
-        jsonSchema: { name: "answer", schema: ANSWER_SCHEMA },
-      });
-      if (!reply.ok) {
-        return { kind: reply.error, trace };
-      }
-      trace.model = reply.model;
-
-      const parsed = parseReply(reply.text);
-      if (parsed.kind !== "answer") {
-        return { kind: parsed.kind, trace };
-      }
-      return { kind: "draft", paragraphs: parsed.paragraphs, passages, trace };
+      return answerFromPassages({ chat, question, passages, searchQuery: query.query, trace });
     },
   };
+}
+
+/**
+ * The answer step: the model writes from the retrieved passages only, and its reply is parsed into
+ * a draft for the check step. The model comparison (scripts/compare-models.mts) calls it too, so
+ * every model is tried with the same prompt and parsing.
+ */
+export async function answerFromPassages({
+  chat,
+  question,
+  passages,
+  searchQuery,
+  trace,
+}: {
+  chat: ChatClient;
+  question: ReaderQuestion;
+  passages: RetrievedPassage[];
+  searchQuery: string;
+  trace: ProviderTrace;
+}): Promise<ProviderOutcome> {
+  const reply = await chat.complete({
+    messages: buildAnswerMessages(question, passages, searchQuery),
+    temperature: 0.2,
+    maxTokens: 1500,
+    jsonSchema: { name: "answer", schema: ANSWER_SCHEMA },
+  });
+  if (!reply.ok) {
+    return { kind: reply.error, trace };
+  }
+  const traced = { ...trace, model: reply.model };
+  const parsed = parseReply(reply.text);
+  if (parsed.kind !== "answer") {
+    return { kind: parsed.kind, trace: traced };
+  }
+  return { kind: "draft", paragraphs: parsed.paragraphs, passages, trace: traced };
 }
 
 /** Used when a key is missing: every question gets the "can't be reached" message. */

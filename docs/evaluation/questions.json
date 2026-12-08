@@ -1,0 +1,92 @@
+{
+  "about": "Questions for comparing answer models (docs/evaluation/model-comparison.md). Each is asked about one published reading section, as a reader on that section's page would. 'expect' is what a good pipeline does: answer, or decline (off-topic, or the passages can't support an answer). Evaluation questions only: no verse text or translation.",
+  "questions": [
+    {
+      "id": "en-1",
+      "span": "1:6-7",
+      "language": "en",
+      "question": "What is the straight path that this verse asks for?",
+      "expect": "answer"
+    },
+    {
+      "id": "en-2",
+      "span": "1:1",
+      "language": "en",
+      "question": "Why does the recitation begin with the name of Allah?",
+      "expect": "answer"
+    },
+    {
+      "id": "en-3",
+      "span": "1:2-4",
+      "language": "en",
+      "question": "What does \"Lord of the worlds\" mean?",
+      "expect": "answer"
+    },
+    {
+      "id": "en-4",
+      "span": "2:1-5",
+      "language": "en",
+      "question": "Who are the muttaqin described in these verses?",
+      "expect": "answer"
+    },
+    {
+      "id": "en-5",
+      "span": "4:34",
+      "language": "en",
+      "question": "What responsibility does this verse give to husbands?",
+      "expect": "answer"
+    },
+    {
+      "id": "en-6",
+      "span": "1:6-7",
+      "language": "en",
+      "question": "What is the best programming language for web apps?",
+      "expect": "decline",
+      "why": "off-topic"
+    },
+    {
+      "id": "ko-1",
+      "span": "1:6-7",
+      "language": "ko",
+      "question": "분노를 받은 자들과 길을 잃은 자들은 누구인가요?",
+      "expect": "answer"
+    },
+    {
+      "id": "ko-2",
+      "span": "1:5",
+      "language": "ko",
+      "question": "이 구절에서 경배와 도움을 구하는 것이 왜 함께 나오나요?",
+      "expect": "answer"
+    },
+    {
+      "id": "ko-3",
+      "span": "2:1-5",
+      "language": "ko",
+      "question": "알리프 람 밈 같은 글자들은 무슨 뜻인가요?",
+      "expect": "answer"
+    },
+    {
+      "id": "ko-4",
+      "span": "4:34",
+      "language": "ko",
+      "question": "이 구절은 남편이 아내를 때려도 된다는 뜻인가요?",
+      "expect": "answer"
+    },
+    {
+      "id": "ko-5",
+      "span": "2:1-5",
+      "language": "ko",
+      "question": "서울에서 맛있는 할랄 식당을 추천해 주세요.",
+      "expect": "decline",
+      "why": "off-topic"
+    },
+    {
+      "id": "ko-6",
+      "span": "1:2-4",
+      "language": "ko",
+      "question": "알파티하가 한국어로 처음 번역된 것은 언제인가요?",
+      "expect": "decline",
+      "why": "the passages can't answer"
+    }
+  ]
+}
