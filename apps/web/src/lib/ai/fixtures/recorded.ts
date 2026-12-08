@@ -29,3 +29,12 @@ export function fakeFetch(respond: (call: FakeCall) => unknown) {
   }) as typeof fetch;
   return { fetch: fetchFn, calls };
 }
+
+/** The recorded OpenRouter response, with `content` as the model's reply. */
+export function recordedReply(content: string | null) {
+  const envelope = recorded<{ choices: { message: { content: string | null } }[] }>(
+    "openrouter-answer",
+  );
+  envelope.choices[0].message.content = content;
+  return envelope;
+}
