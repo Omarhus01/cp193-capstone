@@ -2,10 +2,35 @@ import { describe, expect, it } from "vitest";
 import {
   authLinkNextPath,
   isProtectedPath,
+  isServerActionRequest,
   loginRedirectPath,
   logoutRedirectPath,
   safeNextPath,
+  surahPagePath,
 } from "./paths";
+
+describe("isServerActionRequest", () => {
+  const headers = (names: string[]) => ({ has: (name: string) => names.includes(name) });
+
+  it("is a POST with the Next-Action header", () => {
+    expect(isServerActionRequest("POST", headers(["next-action"]))).toBe(true);
+  });
+
+  it("is not a page request, or a POST without the header", () => {
+    expect(isServerActionRequest("GET", headers(["next-action"]))).toBe(false);
+    expect(isServerActionRequest("GET", headers([]))).toBe(false);
+    expect(isServerActionRequest("POST", headers([]))).toBe(false);
+  });
+});
+
+describe("surahPagePath", () => {
+  it("is the surah's page in the locale", () => {
+    expect(surahPagePath("ko", 4)).toBe("/ko/surah/4");
+    expect(loginRedirectPath("en", surahPagePath("en", 1))).toBe(
+      "/en/login?next=%2Fen%2Fsurah%2F1",
+    );
+  });
+});
 
 describe("isProtectedPath", () => {
   it("protects surah pages in every locale", () => {

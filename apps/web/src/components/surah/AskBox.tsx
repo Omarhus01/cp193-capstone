@@ -5,7 +5,8 @@ import { useActionState, useId } from "react";
 import { ask, type AskState } from "@/app/[locale]/qa-actions";
 import { ArabicText } from "@/components/text/ArabicText";
 import type { Locale } from "@/i18n/locale";
-import { spanLabel } from "@/lib/services/ask/span";
+import { parseSpan, spanLabel } from "@/lib/services/ask/span";
+import { surahPagePath } from "@/lib/services/auth/paths";
 import {
   QUESTION_MAX,
   QUESTION_MIN,
@@ -25,6 +26,9 @@ export function AskBox({ span, locale }: { span: string; locale: Locale }) {
   const t = useTranslations("qa");
   const inputId = useId();
   const [state, formAction, pending] = useActionState(ask, INITIAL);
+  // Where a reader whose session ended comes back to after logging in.
+  const surah = parseSpan(span)?.surah;
+  const next = surah ? surahPagePath(locale, surah) : `/${locale}`;
 
   return (
     <div className="mt-5">
@@ -44,6 +48,7 @@ export function AskBox({ span, locale }: { span: string; locale: Locale }) {
         />
         <input type="hidden" name="span" value={span} />
         <input type="hidden" name="locale" value={locale} />
+        <input type="hidden" name="next" value={next} />
         <div className="mt-2 flex items-center justify-between gap-3">
           <p className="text-xs text-ink-muted">{t("ask.about", { range: spanLabel(span) })}</p>
           <button
@@ -57,7 +62,9 @@ export function AskBox({ span, locale }: { span: string; locale: Locale }) {
       </form>
 
       <div aria-live="polite">
-        {state.result && !pending ? <AskOutcome state={state} result={state.result} /> : null}
+        {state.result && !pending ? (
+          <AskOutcome state={state} result={state.result} locale={locale} next={next} />
+        ) : null}
       </div>
 
       <p className="mt-3 text-xs text-ink-muted">{t("declineNote")}</p>
@@ -81,7 +88,17 @@ export function AskBox({ span, locale }: { span: string; locale: Locale }) {
 }
 
 /** The last question and what came of it. */
-function AskOutcome({ state, result }: { state: AskState; result: AskResult }) {
+function AskOutcome({
+  state,
+  result,
+  locale,
+  next,
+}: {
+  state: AskState;
+  result: AskResult;
+  locale: Locale;
+  next: string;
+}) {
   const t = useTranslations("qa.ask");
   if (result.kind === "invalid") {
     return (
@@ -101,7 +118,7 @@ function AskOutcome({ state, result }: { state: AskState; result: AskResult }) {
         <>
           <Answer paragraphs={result.paragraphs} />
           {/* A new answer starts a new report. */}
-          <ReportProblem key={result.logId} logId={result.logId} />
+          <ReportProblem key={result.logId} logId={result.logId} locale={locale} next={next} />
         </>
       ) : (
         <p className="mt-2 text-sm">{t(result.kind)}</p>

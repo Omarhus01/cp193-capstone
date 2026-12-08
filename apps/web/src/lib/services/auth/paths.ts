@@ -53,3 +53,21 @@ export function logoutRedirectPath(currentPath: unknown, locale: Locale): string
   const path = safeNextPath(currentPath, locale);
   return isProtectedPath(path.split("?")[0]) ? `/${locale}` : path;
 }
+
+/** A surah's page, which a logged-out reader returns to after logging in. */
+export function surahPagePath(locale: Locale, surah: number): string {
+  return `/${locale}/surah/${surah}`;
+}
+
+/**
+ * Whether a request calls a server action: Next.js posts it with the action's id in the
+ * `Next-Action` header. The proxy lets these through to the action, which checks the session
+ * itself and sends a logged-out reader to log in. A redirect from the proxy would answer the call
+ * with the login page's HTML, which the action call can't read.
+ */
+export function isServerActionRequest(
+  method: string,
+  headers: { has(name: string): boolean },
+): boolean {
+  return method === "POST" && headers.has("next-action");
+}

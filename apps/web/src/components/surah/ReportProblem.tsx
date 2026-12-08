@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useActionState, useId, useState } from "react";
 import { report, type ReportState } from "@/app/[locale]/qa-actions";
+import type { Locale } from "@/i18n/locale";
 import { REPORT_MAX, type ReportResult } from "@/lib/services/ask/types";
 
 const INITIAL: ReportState = { result: null };
@@ -11,7 +12,16 @@ const INITIAL: ReportState = { result: null };
  * "Report a problem" under a generated answer (ADR 0031): a short note, saved with the answer in
  * the private question log for the project team. Readers never see anyone's reports.
  */
-export function ReportProblem({ logId }: { logId: number }) {
+export function ReportProblem({
+  logId,
+  locale,
+  next,
+}: {
+  logId: number;
+  locale: Locale;
+  /** The page a reader whose session ended comes back to after logging in. */
+  next: string;
+}) {
   const t = useTranslations("qa.ask.report");
   const noteId = useId();
   const [open, setOpen] = useState(false);
@@ -50,6 +60,8 @@ export function ReportProblem({ logId }: { logId: number }) {
         className="w-full resize-y rounded-md border border-line bg-white px-3 py-2 text-sm"
       />
       <input type="hidden" name="logId" value={logId} />
+      <input type="hidden" name="locale" value={locale} />
+      <input type="hidden" name="next" value={next} />
       <p className="mt-1 text-xs text-ink-muted">{t("who")}</p>
       {state.result ? <ReportError result={state.result} /> : null}
       <div className="mt-2 flex gap-2">

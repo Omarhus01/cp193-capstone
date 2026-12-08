@@ -107,18 +107,26 @@ test.describe("a logged-in reader", () => {
     expect(await questionReports(user)).toEqual(["[Placeholder report]"]);
   });
 
-  test("can't report once logged out: the note isn't saved", async ({ page }) => {
+  test("is sent to log in when the session ended before reporting, and nothing is saved", async ({
+    page,
+  }) => {
     await openLoggedIn(page, user, "/en/surah/1");
     const answer = await askInPanel(page, "What do these verses say?");
     await answer.getByRole("button", { name: en.qa.ask.report.button }).click();
     await answer.getByLabel(en.qa.ask.report.label).fill("[Placeholder report]");
     await page.context().clearCookies();
     await answer.getByRole("button", { name: en.qa.ask.report.submit }).click();
-    // The surah page is for logged-in readers, and the proxy turns the request away. (The page
-    // then shows an error rather than "log in again": a known gap, reported in pull request #82.)
-    await expect(answer.getByRole("status")).toHaveCount(0);
-    await expect(page.getByText(en.qa.ask.report.saved)).toHaveCount(0);
+    await expect(page).toHaveURL(/\/en\/login\?next=%2Fen%2Fsurah%2F1$/);
     expect(await questionReports(user)).toEqual([]);
+  });
+
+  test("is sent to log in when the session ended before asking", async ({ page }) => {
+    await openLoggedIn(page, user, "/ko/surah/1");
+    await page.context().clearCookies();
+    const panel = page.getByRole("complementary");
+    await panel.getByLabel(ko.qa.askLabel).fill("이 구절은 무엇을 말하나요?");
+    await panel.getByRole("button", { name: ko.qa.ask.submit, exact: true }).click();
+    await expect(page).toHaveURL(/\/ko\/login\?next=%2Fko%2Fsurah%2F1$/);
   });
 
   test("on a Korean page, asks in Korean and sees Korean messages", async ({ page }) => {
