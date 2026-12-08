@@ -39,6 +39,12 @@ describe("isProtectedPath", () => {
     expect(isProtectedPath("/en/surah")).toBe(true);
   });
 
+  it("protects the Chat page and its conversations (ADR 0033)", () => {
+    expect(isProtectedPath("/en/chat")).toBe(true);
+    expect(isProtectedPath("/ko/chat/0b9f4a52-3c1e-4d8f-9a7b-2e6c5d4f3a21")).toBe(true);
+    expect(isProtectedPath("/en/chatter")).toBe(false);
+  });
+
   it("leaves public pages open", () => {
     expect(isProtectedPath("/en")).toBe(false);
     expect(isProtectedPath("/ko/login")).toBe(false);

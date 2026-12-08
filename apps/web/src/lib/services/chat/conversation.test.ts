@@ -80,12 +80,24 @@ describe("asking in a conversation", () => {
       locale: "en",
       question: " What is this about? ",
     });
-    expect(asked[0]).toEqual({ target: section, locale: "en", question: " What is this about? ", history: [] });
+    expect(asked[0]).toEqual({
+      target: section,
+      locale: "en",
+      question: " What is this about? ",
+      history: [],
+    });
     expect(createdWith).toEqual([
       { target: "section", surah: 2, span: "2:1-5", title: "What is this about?" },
     ]);
     expect(added[0][1]).toEqual([
-      { role: "user", text: "What is this about?", span: "2:1-5", sources: null, outcome: null, logId: null },
+      {
+        role: "user",
+        text: "What is this about?",
+        span: "2:1-5",
+        sources: null,
+        outcome: null,
+        logId: null,
+      },
       {
         role: "assistant",
         text: "Placeholder.",
@@ -125,13 +137,24 @@ describe("asking in a conversation", () => {
 
   it("sends a follow-up with the conversation's history, and widens its verses", async () => {
     const messages: SavedMessage[] = [
-      { id: 1, role: "user", text: "Earlier?", span: "2:1-5", sources: null, outcome: null, logId: null, createdAt: "" },
+      {
+        id: 1,
+        role: "user",
+        text: "Earlier?",
+        span: "2:1-5",
+        sources: null,
+        outcome: null,
+        logId: null,
+        createdAt: "",
+      },
       {
         id: 2,
         role: "assistant",
         text: "Earlier answer.",
         span: "2:1-5",
-        sources: { paragraphs: [{ segments: [{ kind: "text", text: "Earlier answer." }], sources: [] }] },
+        sources: {
+          paragraphs: [{ segments: [{ kind: "text", text: "Earlier answer." }], sources: [] }],
+        },
         outcome: "answered",
         logId: 5,
         createdAt: "",
@@ -183,11 +206,19 @@ describe("asking in a conversation", () => {
     expect(missing.asked).toEqual([]);
 
     expect(
-      await missing.chat({ conversationId: "1; drop", target: section, locale: "en", question: "Q?" }),
+      await missing.chat({
+        conversationId: "1; drop",
+        target: section,
+        locale: "en",
+        question: "Q?",
+      }),
     ).toEqual({ kind: "invalid", problem: "badRequest" });
 
     const other = setup({ conversation: sectionConversation });
-    for (const target of [{ kind: "section" as const, span: "3:1-5" }, { kind: "general" as const }]) {
+    for (const target of [
+      { kind: "section" as const, span: "3:1-5" },
+      { kind: "general" as const },
+    ]) {
       expect(
         await other.chat({ conversationId: ID, target, locale: "en", question: "Q?" }),
       ).toEqual({ kind: "invalid", problem: "badRequest" });

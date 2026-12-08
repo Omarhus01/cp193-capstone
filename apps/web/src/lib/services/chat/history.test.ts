@@ -1,12 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { SavedMessage } from "@/lib/domain/chat";
-import {
-  DECLINED_IN_HISTORY,
-  HISTORY_CHARS,
-  answerText,
-  historyFrom,
-  turnsFrom,
-} from "./history";
+import { DECLINED_IN_HISTORY, HISTORY_CHARS, answerText, historyFrom, turnsFrom } from "./history";
 import { parseSavedAnswer, savedAnswerOf } from "./saved-answer";
 
 const paragraphs = [
@@ -39,7 +33,9 @@ function message(role: SavedMessage["role"], text: string, extra: Partial<SavedM
 }
 
 const answered = (text: string) =>
-  message("assistant", text, { sources: savedAnswerOf([{ segments: [{ kind: "text", text }], sources: [] }]) });
+  message("assistant", text, {
+    sources: savedAnswerOf([{ segments: [{ kind: "text", text }], sources: [] }]),
+  });
 const declined = () => message("assistant", "", { outcome: "declined" });
 
 describe("answerText", () => {
@@ -109,13 +105,22 @@ describe("saved answers", () => {
   });
 
   it("refuses links that leave the site and sources that aren't web addresses", () => {
-    const badLink = [{ segments: [{ kind: "verse", ref: "2:3", surah: 2, ayah: 3, href: "https://x" }], sources: [] }];
+    const badLink = [
+      {
+        segments: [{ kind: "verse", ref: "2:3", surah: 2, ayah: 3, href: "https://x" }],
+        sources: [],
+      },
+    ];
     expect(parseSavedAnswer({ paragraphs: badLink })).toBeNull();
     const badSource = [
       {
         segments: [{ kind: "text", text: "x" }],
         sources: [
-          { number: 1, quoting: null, passage: { id: "p", source: { id: "s" }, url: "javascript:alert(1)" } },
+          {
+            number: 1,
+            quoting: null,
+            passage: { id: "p", source: { id: "s" }, url: "javascript:alert(1)" },
+          },
         ],
       },
     ];

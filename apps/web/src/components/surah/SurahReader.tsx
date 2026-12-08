@@ -95,8 +95,12 @@ export function SurahReader({
     if (sections.length === 0) {
       return;
     }
-    // Opening the page at a section's link counts as choosing it; the browser has already jumped.
-    const linked = sections.find((section) => `#${section.id}` === window.location.hash);
+    // Opening the page at a section's link, or at a verse's (an answer's verse link, ADR 0033),
+    // counts as choosing that section; the browser has already jumped.
+    const target = window.location.hash
+      ? document.getElementById(decodeURIComponent(window.location.hash.slice(1)))
+      : null;
+    const linked = sections.find((section) => section === target?.closest("[data-section]"));
     if (linked) {
       choice.current = { position: Number(linked.dataset.section), landedAt: window.scrollY };
     }

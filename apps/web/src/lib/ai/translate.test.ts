@@ -67,13 +67,21 @@ describe("readQuestion (ADR 0033)", () => {
     recordedReply(JSON.stringify({ english, verses }));
   const chatWith = (respond: () => unknown) => {
     const fake = fakeFetch(respond);
-    return { chat: createChatClient({ apiKey: "k", url: URL_, fetch: fake.fetch }), calls: fake.calls };
+    return {
+      chat: createChatClient({ apiKey: "k", url: URL_, fetch: fake.fetch }),
+      calls: fake.calls,
+    };
   };
 
   it("reads every question, keeps an English one as it is, and returns the verses it names", async () => {
     const { chat, calls } = chatWith(() => reply("[ignored rewrite]", ["2:255"]));
     expect(await readQuestion(chat, { text: "What is Ayat al-Kursi about?", history: [] })).toEqual(
-      { ok: true, searchQuery: "What is Ayat al-Kursi about?", translated: false, verses: ["2:255"] },
+      {
+        ok: true,
+        searchQuery: "What is Ayat al-Kursi about?",
+        translated: false,
+        verses: ["2:255"],
+      },
     );
     const body = calls[0].body as {
       messages: { role: string; content: string }[];

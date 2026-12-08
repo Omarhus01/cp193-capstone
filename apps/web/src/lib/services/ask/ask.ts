@@ -141,10 +141,7 @@ export function createAsk(deps: AskDependencies) {
       }
 
       const names = await deps.surahNames().catch(() => []);
-      const named = uniqueSpans([
-        ...findVerseRefs(question, names),
-        ...checkedVerses(read.verses),
-      ])
+      const named = uniqueSpans([...findVerseRefs(question, names), ...checkedVerses(read.verses)])
         .filter((span) => !section || !within(span, section))
         .slice(0, MAX_NAMED);
       const context = await verseContext(deps, section, named, language);
@@ -226,7 +223,9 @@ async function verseContext(
     }),
   );
   const ids = [
-    ...new Set(explained.flatMap((span) => citedPassageIds(contentOf.get(span.surah) ?? null, span))),
+    ...new Set(
+      explained.flatMap((span) => citedPassageIds(contentOf.get(span.surah) ?? null, span)),
+    ),
   ];
   // Without them the answer is still made, from the search's passages.
   const cited = ids.length > 0 ? await deps.passages(ids).catch(() => []) : [];
@@ -238,9 +237,7 @@ async function verseContext(
       approvedExplanation(contentOf.get(span.surah) ?? null, span, language),
     ),
     approvedPassages: explained
-      .flatMap((span) =>
-        approvedPassages(contentOf.get(span.surah) ?? null, span, language, cited),
-      )
+      .flatMap((span) => approvedPassages(contentOf.get(span.surah) ?? null, span, language, cited))
       .filter(({ passage }) => (seen.has(passage.id) ? false : (seen.add(passage.id), true))),
   };
 }

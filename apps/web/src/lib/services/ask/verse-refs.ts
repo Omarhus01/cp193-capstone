@@ -20,9 +20,15 @@ const NUMBER = String.raw`(\d{1,3})`;
 const DASH = String.raw`\s*[-–~]\s*`;
 
 /** 2:255, 2:255-257 */
-const COLON = new RegExp(String.raw`(?<![\d:])${NUMBER}\s*:\s*${NUMBER}(?:${DASH}${NUMBER})?(?![\d:])`, "g");
+const COLON = new RegExp(
+  String.raw`(?<![\d:])${NUMBER}\s*:\s*${NUMBER}(?:${DASH}${NUMBER})?(?![\d:])`,
+  "g",
+);
 /** 2장 255절, 2장 255-257절 */
-const KOREAN = new RegExp(String.raw`${NUMBER}\s*장\s*${NUMBER}(?:\s*절)?(?:${DASH}${NUMBER})?\s*절`, "g");
+const KOREAN = new RegExp(
+  String.raw`${NUMBER}\s*장\s*${NUMBER}(?:\s*절)?(?:${DASH}${NUMBER})?\s*절`,
+  "g",
+);
 /** surah 2 verse 255, sura 2, ayah 255-257 */
 const WORDS = new RegExp(
   String.raw`\bsurah?\s*${NUMBER}\s*,?\s*(?:verses?|ayahs?|ayat|aya)\s*${NUMBER}(?:${DASH}${NUMBER})?`,

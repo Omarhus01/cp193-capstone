@@ -17,6 +17,11 @@ export function SiteNav() {
             {t("surah")}
           </Link>
         </li>
+        <li>
+          <Link href="/chat" className="hover:text-brand">
+            {t("chat")}
+          </Link>
+        </li>
       </ul>
     </nav>
   );

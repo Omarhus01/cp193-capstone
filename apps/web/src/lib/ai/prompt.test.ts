@@ -166,9 +166,7 @@ describe("the answer rules", () => {
 
 describe("buildAnswerMessages", () => {
   it("gives the verses' Tanzil text, the question and the labelled passages", () => {
-    const [system, user] = buildAnswerMessages(
-      question,
-      [passage("a"), passage("b")]);
+    const [system, user] = buildAnswerMessages(question, [passage("a"), passage("b")]);
     expect(system).toEqual({ role: "system", content: answerRules("en") });
     expect(user.role).toBe("user");
     expect(user.content).toContain("Quran 1:6-7");
@@ -192,9 +190,9 @@ describe("buildAnswerMessages", () => {
   });
 
   it("puts the approved explanation after the question and before the passages", () => {
-    const [system, user] = buildAnswerMessages(
-      { ...question, explanation: approved },
-      [passage("a")]);
+    const [system, user] = buildAnswerMessages({ ...question, explanation: approved }, [
+      passage("a"),
+    ]);
     expect(system.content).toBe(answerRules("en", true));
     const text = user.content;
     const block = text.indexOf("Approved explanation of these verses");
@@ -213,13 +211,17 @@ describe("buildAnswerMessages", () => {
       language: "ko",
       explanation: [{ text: "[자리표시 의미]", english: "[Placeholder meaning.]", verse: null }],
     };
-    const [, user] = buildAnswerMessages({ ...korean, searchQuery: "The question" }, [passage("a")]);
+    const [, user] = buildAnswerMessages({ ...korean, searchQuery: "The question" }, [
+      passage("a"),
+    ]);
     expect(user.content).toContain("- [자리표시 의미]\n  In English: [Placeholder meaning.]");
   });
 
   it("adds the English used for the search when the question was translated", () => {
     const korean = { ...question, text: "질문", language: "ko" as const };
-    const [, user] = buildAnswerMessages({ ...korean, searchQuery: "The question" }, [passage("a")]);
+    const [, user] = buildAnswerMessages({ ...korean, searchQuery: "The question" }, [
+      passage("a"),
+    ]);
     expect(user.content).toContain("Reader's question: 질문\nIn English: The question");
   });
 
@@ -230,7 +232,8 @@ describe("buildAnswerMessages", () => {
         explanation: approved,
         approvedPassages: [approvedPassage("q1", "[Placeholder passage text.]")],
       },
-      [passage("a"), passage("b")]);
+      [passage("a"), passage("b")],
+    );
     expect(user.content).toContain(
       "[P1] الجامع لأحكام القرآن, al-Qurṭubī, volume 5, pages 168–170 (cited by the approved explanation)\n[Placeholder passage text.]",
     );
@@ -253,7 +256,9 @@ describe("conversations and other verses (ADR 0033)", () => {
   it("limits each paragraph's citations and asks for other verses by number", () => {
     const rules = answerRules("en");
     expect(rules).toContain("only the passages that paragraph actually uses, at most 4:");
-    expect(rules).toContain("11. When the passages or the approved explanation show that other verses");
+    expect(rules).toContain(
+      "11. When the passages or the approved explanation show that other verses",
+    );
     expect(rules).toContain("like (2:255) or (2:255-257)");
     expect(rules).toContain("12. The earlier messages of the conversation are background");
   });

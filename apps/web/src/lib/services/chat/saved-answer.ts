@@ -37,9 +37,7 @@ const source = z.object({
 });
 
 const savedAnswer = z.object({
-  paragraphs: z
-    .array(z.object({ segments: z.array(segment), sources: z.array(source) }))
-    .min(1),
+  paragraphs: z.array(z.object({ segments: z.array(segment), sources: z.array(source) })).min(1),
 });
 
 /** The answer's paragraphs, or null when the saved value isn't one. */

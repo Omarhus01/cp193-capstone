@@ -56,7 +56,9 @@ export function historyFrom(
       {
         role: "assistant" as const,
         content: cut(
-          turn.answer.kind === "answered" ? answerText(turn.answer.paragraphs) : DECLINED_IN_HISTORY,
+          turn.answer.kind === "answered"
+            ? answerText(turn.answer.paragraphs)
+            : DECLINED_IN_HISTORY,
         ),
       },
     ]);
@@ -68,7 +70,11 @@ export function answerText(paragraphs: readonly AnswerParagraphView[]): string {
     .map(({ segments }) =>
       segments
         .map((s) =>
-          s.kind === "text" ? s.text : s.kind === "quran" ? `﴿${s.textAr}﴾ (${s.ref})` : `(${s.ref})`,
+          s.kind === "text"
+            ? s.text
+            : s.kind === "quran"
+              ? `﴿${s.textAr}﴾ (${s.ref})`
+              : `(${s.ref})`,
         )
         .join(""),
     )

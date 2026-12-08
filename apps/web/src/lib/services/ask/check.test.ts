@@ -131,9 +131,7 @@ describe("checkDraft: citations and other verses (ADR 0033)", () => {
   });
 
   it("shows another verse the answer names as a verse segment", () => {
-    const result = check([
-      { text: "Placeholder, see (2:255) and [1:2-3].", cites: ["P1"] },
-    ]);
+    const result = check([{ text: "Placeholder, see (2:255) and [1:2-3].", cites: ["P1"] }]);
     expect(result.ok && result.paragraphs[0].segments).toEqual([
       { kind: "text", text: "Placeholder, see " },
       { kind: "verse", ref: "2:255", surah: 2, ayah: 255 },
@@ -144,7 +142,9 @@ describe("checkDraft: citations and other verses (ADR 0033)", () => {
   });
 
   it("doesn't take a quote's own verse number for another verse", () => {
-    const result = check([{ text: `Placeholder ﴿${plainSpelling(verse6)}﴾ (1:6).`, cites: ["P1"] }]);
+    const result = check([
+      { text: `Placeholder ﴿${plainSpelling(verse6)}﴾ (1:6).`, cites: ["P1"] },
+    ]);
     expect(result.ok && result.paragraphs[0].segments.map((s) => s.kind)).toEqual([
       "text",
       "quran",
