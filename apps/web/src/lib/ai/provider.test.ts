@@ -9,15 +9,22 @@ const ATHARS = "https://athars.test/gateway/sources";
 const OPENROUTER = "https://openrouter.test/api/v1/chat/completions";
 
 const question: ReaderQuestion = {
-  span: { surah: 1, from: 6, to: 7 },
+  spans: [{ surah: 1, from: 6, to: 7 }],
   verses: tanzilVerses(1).slice(5, 7),
   text: "What is the path asked for here?",
+  searchQuery: "What is the path asked for here?",
   language: "en",
   explanation: [],
   approvedPassages: [],
+  history: [],
 };
 
-type Body = { optimize?: boolean; query?: string; messages?: { content: string }[] };
+type Body = {
+  optimize?: boolean;
+  query?: string;
+  chat_history?: unknown;
+  messages?: { role: string; content: string }[];
+};
 
 /**
  * A provider whose searches answer from the recorded straight-path responses and whose model
@@ -89,17 +96,49 @@ describe("the retrieval provider", () => {
     expect(system.content).toContain("must not contradict the approved explanation");
   });
 
-  it("translates a Korean question before the search", async () => {
-    const korean = { ...question, text: "여기서 구하는 길은 무엇인가요?", language: "ko" as const };
-    const { provider, atharsCalls, chatCalls } = providerWith({
-      replies: ["What is the path asked for here?", answer],
+  it("reads a Korean question into English for the search, with the verses it names", async () => {
+    const { provider, chatCalls } = providerWith({
+      replies: [JSON.stringify({ english: "What does 2:255 say?", verses: ["2:255"] })],
     });
-    const outcome = await provider.answer(korean);
-    expect(chatCalls).toHaveLength(2);
-    expect((atharsCalls[0].body as Body).query).toBe(
+    const read = await provider.read({ text: "2:255는 무엇을 말하나요?", history: [] });
+    expect(read).toEqual({
+      ok: true,
+      searchQuery: "What does 2:255 say?",
+      translated: true,
+      verses: ["2:255"],
+    });
+    expect(chatCalls).toHaveLength(1);
+  });
+
+  it("sends the search the English it was given, and the history to the optimized search only", async () => {
+    const history = [
+      { role: "user" as const, content: "[Placeholder earlier question]" },
+      { role: "assistant" as const, content: "[Placeholder earlier answer]" },
+    ];
+    const { provider, atharsCalls, chatCalls } = providerWith({ replies: [answer] });
+    const outcome = await provider.answer({
+      ...question,
+      text: "여기서 구하는 길은 무엇인가요?",
+      searchQuery: "What is the path asked for here?",
+      language: "ko",
+      history,
+    });
+    const bodies = atharsCalls.map((c) => c.body as Body);
+    expect(bodies.map((b) => b.query)).toEqual([
       "Quran 1:6-7: What is the path asked for here?",
-    );
+      "Quran 1:6-7: What is the path asked for here?",
+    ]);
+    expect(bodies.find((b) => b.optimize)?.chat_history).toEqual(history);
+    expect(bodies.find((b) => !b.optimize)).not.toHaveProperty("chat_history");
     expect(outcome.trace.searchQuery).toBe("What is the path asked for here?");
+    const roles = (chatCalls[0].body as Body).messages!.map((m) => m.role);
+    expect(roles).toEqual(["system", "user", "assistant", "user"]);
+  });
+
+  it("searches a general question without a verse prefix", async () => {
+    const { provider, atharsCalls } = providerWith({ replies: [answer] });
+    await provider.answer({ ...question, spans: [], verses: [] });
+    expect((atharsCalls[0].body as Body).query).toBe(question.text);
   });
 
   it("passes on the model's decline", async () => {
@@ -185,5 +224,9 @@ describe("the retrieval provider", () => {
 describe("the provider without keys", () => {
   it("says the sources can't be reached", async () => {
     expect((await unconfiguredProvider.answer(question)).kind).toBe("unavailable");
+    expect(await unconfiguredProvider.read({ text: "q", history: [] })).toEqual({
+      ok: false,
+      error: "unavailable",
+    });
   });
 });

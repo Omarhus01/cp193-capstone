@@ -3,6 +3,7 @@ import type {
   ProviderOutcome,
   ProviderTrace,
   ReaderQuestion,
+  ReadQuestion,
   RetrievedPassage,
 } from "@/lib/domain/qa";
 import { parseReply } from "./answer";
@@ -10,16 +11,16 @@ import { mergePassages, type AtharsClient } from "./athars";
 import type { ChatClient } from "./openrouter";
 import { ANSWER_SCHEMA, buildAnswerMessages, spanLabel } from "./prompt";
 import type { RetrievalProvider } from "./retrieval";
-import { searchQueryFor } from "./translate";
+import { readQuestion } from "./translate";
 
-/**
- * The real provider (ADR 0030, 0031): the question in English if it was Korean, two Athars
- * searches, the kept passages, and the model's answer from them only, as a draft for the check
- * step.
- */
 /** The answer's token limit: the model's low-effort reasoning counts toward it (ADR 0031). */
 export const ANSWER_MAX_TOKENS = 4000;
 
+/**
+ * The real provider (ADR 0030, 0031, 0033): the read step (English for the search, the verses the
+ * question names), then two Athars searches with the conversation's last turns, the kept passages,
+ * and the model's answer from them only, as a draft for the check step.
+ */
 export function createRetrievalProvider({
   athars,
   chat,
@@ -28,22 +29,21 @@ export function createRetrievalProvider({
   chat: ChatClient;
 }): RetrievalProvider {
   return {
+    read: (question) => readQuestion(chat, question),
     async answer(question: ReaderQuestion): Promise<ProviderOutcome> {
       const trace: ProviderTrace = {
         model: null,
-        searchQuery: null,
+        searchQuery: question.searchQuery,
         searchMs: null,
         passageCount: 0,
       };
 
-      const query = await searchQueryFor(chat, question.text);
-      if (!query.ok) {
-        return { kind: query.error, trace };
-      }
-      trace.searchQuery = query.query;
-
       // The verses help the search find passages on them, not on the same words elsewhere.
-      const search = await athars.searchBoth(`Quran ${spanLabel(question.span)}: ${query.query}`);
+      const query =
+        question.spans.length > 0
+          ? `Quran ${question.spans.map(spanLabel).join(", ")}: ${question.searchQuery}`
+          : question.searchQuery;
+      const search = await athars.searchBoth(query, question.history);
       trace.searchMs = search.ms;
       if (!search.ok) {
         return { kind: search.error, trace };
@@ -56,7 +56,7 @@ export function createRetrievalProvider({
         return { kind: "noPassages", trace };
       }
 
-      return answerFromPassages({ chat, question, passages, searchQuery: query.query, trace });
+      return answerFromPassages({ chat, question, passages, trace });
     },
   };
 }
@@ -70,20 +70,18 @@ export async function answerFromPassages({
   chat,
   question,
   passages,
-  searchQuery,
   trace,
   maxTokens = ANSWER_MAX_TOKENS,
 }: {
   chat: ChatClient;
   question: ReaderQuestion;
   passages: RetrievedPassage[];
-  searchQuery: string;
   trace: ProviderTrace;
   /** The reply's token limit, reasoning included. */
   maxTokens?: number;
 }): Promise<ProviderOutcome> {
   const reply = await chat.complete({
-    messages: buildAnswerMessages(question, passages, searchQuery),
+    messages: buildAnswerMessages(question, passages),
     temperature: 0.2,
     maxTokens,
     jsonSchema: { name: "answer", schema: ANSWER_SCHEMA },
@@ -107,6 +105,9 @@ export async function answerFromPassages({
 
 /** Used when a key is missing: every question gets the "can't be reached" message. */
 export const unconfiguredProvider: RetrievalProvider = {
+  async read(): Promise<ReadQuestion> {
+    return { ok: false, error: "unavailable" };
+  },
   async answer() {
     return {
       kind: "unavailable",

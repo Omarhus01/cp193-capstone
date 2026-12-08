@@ -1,6 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 import type { Passage, SurahContent, VerseRef } from "@/lib/domain/content";
-import type { ProviderOutcome, ReaderQuestion, RetrievedPassage } from "@/lib/domain/qa";
+import type {
+  ProviderOutcome,
+  QuestionToRead,
+  ReaderQuestion,
+  ReadQuestion,
+  RetrievedPassage,
+} from "@/lib/domain/qa";
 import type { QuestionEnd, QuestionStart, StartResult } from "@/lib/data/question-log";
 
 // The real modules behind the defaults talk to Supabase and the providers; these tests pass their
@@ -12,6 +18,7 @@ vi.mock("@/lib/data/content", () => ({
   getSurahContent: vi.fn(),
   getPassages: vi.fn(),
 }));
+vi.mock("@/lib/services/surah-list", () => ({ loadSurahLinks: vi.fn() }));
 vi.mock("@/lib/data/question-log", () => ({
   beginQuestion: vi.fn(),
   finishQuestion: vi.fn(),
@@ -56,9 +63,16 @@ function setup({
   userId = "user-1" as string | null,
   surahContent = (async () => null) as (surah: number) => Promise<SurahContent | null>,
   passages = (async () => []) as (ids: readonly string[]) => Promise<Passage[]>,
+  read = (async (q: QuestionToRead) => ({
+    ok: true,
+    searchQuery: q.text,
+    translated: false,
+    verses: [],
+  })) as (q: QuestionToRead) => Promise<ReadQuestion>,
 } = {}) {
   const queue = [...outcomes];
   const asked: ReaderQuestion[] = [];
+  const reads: QuestionToRead[] = [];
   const begun: QuestionStart[] = [];
   const finished: [number, QuestionEnd][] = [];
   const loaded: VerseRef[][] = [];
@@ -66,6 +80,10 @@ function setup({
   const ask = createAsk({
     userId: async () => userId,
     provider: () => ({
+      async read(question) {
+        reads.push(question);
+        return read(question);
+      },
       async answer(question) {
         asked.push(question);
         const next = queue.shift();
@@ -82,6 +100,7 @@ function setup({
     },
     surahContent,
     passages,
+    surahNames: async () => [{ number: 1, names: ["الفاتحة", "Al-Fatiha", "알파티하"] }],
     // Each question gets the next row: 7, 8…
     begin: async (s) => {
       begun.push(s);
@@ -94,10 +113,15 @@ function setup({
     cache: createAnswerCache(),
     now: () => (time += 100),
   });
-  return { ask, asked, begun, finished, loaded };
+  return { ask, asked, begun, finished, loaded, reads };
 }
 
-const input = { span: "1:6-7", locale: "en", question: "  What is the path  here? " };
+const input = {
+  target: { kind: "section" as const, span: "1:6-7" },
+  locale: "en",
+  question: "  What is the path  here? ",
+  history: [],
+};
 
 describe("asking a question", () => {
   it("answers with chips, logs the question and gives the provider the span's Tanzil text", async () => {
@@ -118,10 +142,13 @@ describe("asking a question", () => {
       { span: "1:6-7", locale: "en", question: "What is the path here?", cached: false },
     ]);
     expect(asked[0]).toMatchObject({
-      span: { surah: 1, from: 6, to: 7 },
+      spans: [{ surah: 1, from: 6, to: 7 }],
       text: "What is the path here?",
+      searchQuery: "What is the path here?",
       language: "en",
+      history: [],
     });
+    expect(result.about).toBe("1:6-7");
     expect(asked[0].verses.map((v) => v.textAr)).toEqual([tanzil.get("1:6"), tanzil.get("1:7")]);
     expect(finished).toEqual([
       [
@@ -339,6 +366,7 @@ describe("asking a question", () => {
       kind: "quran",
       textAr: verse6.join(" "),
       ref: "1:6",
+      href: "/surah/1#verse-1-6",
     });
   });
 
@@ -354,7 +382,7 @@ describe("asking a question", () => {
     const { ask, asked, finished } = setup({
       outcomes: [draft("Placeholder about God."), draft("Placeholder about God.")],
     });
-    expect(await ask(input)).toEqual({ kind: "declined" });
+    expect(await ask(input)).toEqual({ kind: "declined", logId: 7, about: "1:6-7" });
     expect(finished[0][1]).toMatchObject({ outcome: "declined", reason: "bannedTerm" });
     await ask(input);
     expect(asked).toHaveLength(2);
@@ -363,9 +391,9 @@ describe("asking a question", () => {
   it("declines when the model or the search finds no support, and caches that", async () => {
     for (const kind of ["cannotAnswer", "noPassages"] as const) {
       const { ask, asked, finished } = setup({ outcomes: [{ kind, trace }] });
-      expect(await ask(input)).toEqual({ kind: "declined" });
+      expect(await ask(input)).toMatchObject({ kind: "declined", logId: 7 });
       expect(finished[0][1]).toMatchObject({ outcome: "declined", reason: kind });
-      expect(await ask(input)).toEqual({ kind: "declined" });
+      expect(await ask(input)).toMatchObject({ kind: "declined", logId: 8 });
       expect(asked).toHaveLength(1);
     }
   });
@@ -410,7 +438,7 @@ describe("asking a question", () => {
       kind: "invalid",
       problem: "tooLong",
     });
-    expect(await ask({ ...input, span: "1:7-1" })).toEqual({
+    expect(await ask({ ...input, target: { kind: "section", span: "1:7-1" } })).toEqual({
       kind: "invalid",
       problem: "badRequest",
     });
@@ -419,5 +447,173 @@ describe("asking a question", () => {
       problem: "badRequest",
     });
     expect(begun).toHaveLength(0);
+  });
+});
+
+describe("one engine for both places to ask (ADR 0033)", () => {
+  it("answers in the question's language, whatever the page's", async () => {
+    const { ask, asked, begun } = setup({
+      read: async () => ({
+        ok: true,
+        searchQuery: "[Placeholder translated question]",
+        translated: true,
+        verses: [],
+      }),
+    });
+    await ask({ ...input, locale: "en", question: "[자리표시] 이 길은 무엇인가요?" });
+    expect(asked[0]).toMatchObject({
+      language: "ko",
+      searchQuery: "[Placeholder translated question]",
+    });
+    // The page's language is still what the log records.
+    expect(begun[0].locale).toBe("en");
+
+    const english = setup();
+    await english.ask({ ...input, locale: "ko" });
+    expect(english.asked[0].language).toBe("en");
+  });
+
+  it("sends a follow-up's history to the read step and the provider, and never caches it", async () => {
+    const history = [
+      { role: "user" as const, content: "[Placeholder earlier question]" },
+      { role: "assistant" as const, content: "[Placeholder earlier answer]" },
+    ];
+    const { ask, asked, reads, begun } = setup({
+      outcomes: [draft("Placeholder paragraph."), draft("Placeholder paragraph.")],
+    });
+    await ask({ ...input, history });
+    await ask({ ...input, history });
+    expect(reads[0].history).toEqual(history);
+    expect(asked[0].history).toEqual(history);
+    expect(asked).toHaveLength(2);
+    expect(begun.map((b) => b.cached)).toEqual([false, false]);
+  });
+
+  it("answers a general question about verses it names, by number or by surah name", async () => {
+    const { ask, asked, begun } = setup();
+    const result = await ask({
+      ...input,
+      target: { kind: "general" },
+      question: "What do 1:2 and Al-Fatiha 5 say?",
+    });
+    expect(begun[0].span).toBe("general");
+    expect(asked[0].spans).toEqual([
+      { surah: 1, from: 2, to: 2 },
+      { surah: 1, from: 5, to: 5 },
+    ]);
+    expect(asked[0].verses.map((v) => v.ayah)).toEqual([2, 5]);
+    expect(result).toMatchObject({ kind: "answered", about: "1:2" });
+  });
+
+  it("uses the verses the read step's model found, when they exist", async () => {
+    const { ask, asked } = setup({
+      read: async (q) => ({
+        ok: true,
+        searchQuery: q.text,
+        translated: false,
+        verses: ["1:3", "1:99", "nonsense"],
+      }),
+    });
+    await ask({ ...input, target: { kind: "general" }, question: "[Placeholder named verse]" });
+    expect(asked[0].spans).toEqual([{ surah: 1, from: 3, to: 3 }]);
+  });
+
+  it("asks a general question with no verse without any", async () => {
+    const { ask, asked } = setup();
+    const result = await ask({ ...input, target: { kind: "general" } });
+    expect(asked[0].spans).toEqual([]);
+    expect(asked[0].verses).toEqual([]);
+    expect(result).toMatchObject({ kind: "answered", about: null });
+  });
+
+  it("doesn't add a named verse that is inside the section already", async () => {
+    const { ask, asked } = setup();
+    await ask({ ...input, question: "What does 1:6 mean?" });
+    expect(asked[0].spans).toEqual([{ surah: 1, from: 6, to: 7 }]);
+  });
+
+  it("gives a named verse its section's approved explanation", async () => {
+    const section = {
+      start: { surah: 1, ayah: 1, word: null },
+      end: { surah: 1, ayah: 4, word: null },
+    };
+    const content = {
+      readingSections: [
+        {
+          position: 1,
+          span: section,
+          explanation: {
+            id: "e",
+            kind: "reading_section",
+            span: section,
+            parts: {
+              wordMeanings: [],
+              background: [],
+              context: [{ text: { en: "[Placeholder point.]", ko: null }, citations: [] }],
+              relatedVerses: [],
+            },
+            contextLinks: [],
+            passageIds: [],
+          },
+        },
+      ],
+    } as unknown as SurahContent;
+    const { ask, asked } = setup({ surahContent: async () => content });
+    await ask({ ...input, target: { kind: "general" }, question: "What does 1:3 say?" });
+    expect(asked[0].explanation).toEqual([
+      { text: "[Placeholder point.]", english: null, verse: null },
+    ]);
+  });
+
+  it("links another verse the answer names when the site has it, and declines one that doesn't exist", async () => {
+    const { ask } = setup({ outcomes: [draft("Placeholder, see (1:2).")] });
+    const result = await ask(input);
+    expect(result.kind === "answered" && result.paragraphs[0].segments).toEqual([
+      { kind: "text", text: "Placeholder, see " },
+      { kind: "verse", ref: "1:2", surah: 1, ayah: 2, href: "/surah/1#verse-1-2" },
+      { kind: "text", text: "." },
+    ]);
+
+    // Surah 2 isn't in this test's Tanzil text: named, but not linked.
+    const offSite = setup({ outcomes: [draft("Placeholder, see (2:3).")] });
+    const unlinked = await offSite.ask(input);
+    expect(unlinked.kind === "answered" && unlinked.paragraphs[0].segments[1]).toEqual({
+      kind: "verse",
+      ref: "2:3",
+      surah: 2,
+      ayah: 3,
+    });
+
+    const bad = setup({ outcomes: [draft("Placeholder, see (1:99).")] });
+    expect((await bad.ask(input)).kind).toBe("declined");
+    expect(bad.finished[0][1]).toMatchObject({ reason: "badVerseRef" });
+  });
+
+  it("declines a paragraph citing more than four passages", async () => {
+    const { ask, finished } = setup({
+      outcomes: [
+        {
+          kind: "draft",
+          paragraphs: [{ text: "Placeholder.", cites: ["P1", "P2", "P3", "P4", "P5"] }],
+          approved: [],
+          passages: ["a", "b", "c", "d", "e"].map(retrieved),
+          trace,
+        },
+      ],
+    });
+    expect((await ask(input)).kind).toBe("declined");
+    expect(finished[0][1]).toMatchObject({ reason: "tooManyCitations" });
+  });
+
+  it("says the sources can't be reached when the read step fails", async () => {
+    const { ask, asked, finished } = setup({
+      read: async () => ({ ok: false, error: "unavailable" }),
+    });
+    expect(await ask(input)).toEqual({ kind: "unavailable" });
+    expect(asked).toHaveLength(0);
+    expect(finished[0][1]).toMatchObject({ outcome: "unavailable", reason: "unavailable" });
+
+    const busy = setup({ read: async () => ({ ok: false, error: "busy" }) });
+    expect(await busy.ask(input)).toEqual({ kind: "limited" });
   });
 });

@@ -53,6 +53,27 @@ export function quotedVerseKeys(texts: readonly string[]): string[] {
   return [...keys];
 }
 
+/** A verse named in brackets outside a quote: (2:255), (2:255-257), [2:255]. */
+const MENTION = /[([]\s*(\d{1,3})\s*:\s*(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?\s*[)\]]/g;
+
+export type VerseMention = { start: number; end: number; verses: VerseRange };
+
+/**
+ * The other verses a paragraph names, "(2:255)", outside its quotes (ADR 0033), in order. The verse
+ * numbers after quotes belong to the quotes and aren't counted.
+ */
+export function findVerseMentions(text: string): VerseMention[] {
+  const outsideQuotes = text.replace(QUOTE, (quote) => " ".repeat(quote.length));
+  return [...outsideQuotes.matchAll(MENTION)].map((m) => {
+    const from = Number(m[2]);
+    return {
+      start: m.index,
+      end: m.index + m[0].length,
+      verses: { surah: Number(m[1]), from, to: m[3] ? Number(m[3]) : from },
+    };
+  });
+}
+
 /** A ﴿ or ﴾ left once the well-formed quotes are taken out: a quote that skipped the check. */
 export function hasStrayQuoteMark(text: string): boolean {
   return /[﴿﴾]/.test(text.replace(QUOTE, " "));

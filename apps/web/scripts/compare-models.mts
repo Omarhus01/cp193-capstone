@@ -150,14 +150,16 @@ for (const question of earlierRun ? [] : questions) {
     textAr: tanzil.get(`${surah}:${ayah}`)!,
   }));
   const reader: ReaderQuestion = {
-    span,
+    spans: [span],
     verses,
     text: question.question,
+    searchQuery: question.question,
     language: question.language,
     explanation: approvedExplanation(contentOf(span.surah), span, question.language),
     // The comparison was run before the approved passages were given to the model; it keeps
     // them out so a rerun compares like with like.
     approvedPassages: [],
+    history: [],
   };
   const entry: Prepared = {
     question,
@@ -172,6 +174,7 @@ for (const question of earlierRun ? [] : questions) {
     entry.problem = `translation: ${query.error}`;
   } else {
     entry.searchQuery = query.query;
+    reader.searchQuery = query.query;
     const search = await athars.searchBoth(`Quran ${question.span}: ${query.query}`);
     atharsCalls += 2;
     entry.searchMs = search.ms;
@@ -225,7 +228,6 @@ for (const entry of prepared) {
               chat,
               question: entry.reader,
               passages: entry.passages,
-              searchQuery: entry.searchQuery!,
               trace,
               maxTokens: model.maxTokens,
             });

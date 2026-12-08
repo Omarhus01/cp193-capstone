@@ -119,3 +119,26 @@ function point(text: Localized, verse: string | null, language: AnswerLanguage):
 function plain(text: string): string {
   return text.replace(/\*{1,2}([^*]+)\*{1,2}/g, "$1").trim();
 }
+
+/**
+ * The span of the reading section whose published explanation covers this verse, so a question
+ * naming a verse gets that section's explanation and passages (ADR 0033). Null when no published
+ * explanation covers it.
+ */
+export function explainedSpanOf(
+  content: SurahContent | null,
+  surah: number,
+  ayah: number,
+): VerseSpan | null {
+  const explanation = content?.readingSections.find(
+    ({ explanation }) =>
+      explanation &&
+      explanation.span.start.surah === surah &&
+      explanation.span.end.surah === surah &&
+      explanation.span.start.ayah <= ayah &&
+      ayah <= explanation.span.end.ayah,
+  )?.explanation;
+  return explanation
+    ? { surah, from: explanation.span.start.ayah, to: explanation.span.end.ayah }
+    : null;
+}
