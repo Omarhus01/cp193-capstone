@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { PlayIcon } from "@/components/icons";
 import type { Locale } from "@/i18n/locale";
+import { blockSpan } from "@/lib/services/ask/span";
 import type { QuestionView } from "@/lib/services/qa";
 import type { SectionView } from "@/lib/services/reading/surah-view";
 import { ExplanationParts } from "./ExplanationParts";
@@ -72,7 +73,7 @@ export function ReadingSectionCard({ section, questions, locale }: ReadingSectio
       {/* On phones the questions sit under each section instead of in a side panel. */}
       {explanation || questions.length > 0 ? (
         <div className="mt-6 lg:hidden">
-          <QaPanel variant="inline" questions={questions} />
+          <QaPanel variant="inline" span={blockSpan(section.verses)} questions={questions} />
         </div>
       ) : null}
     </SectionFrame>

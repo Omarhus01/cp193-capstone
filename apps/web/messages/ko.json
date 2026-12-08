@@ -126,8 +126,25 @@
     "questionsLabel": "이 구간에 대한 질문",
     "noQuestions": "이 구간에 대한 질문은 아직 없습니다.",
     "askLabel": "직접 질문하기",
-    "askPlaceholder": "곧 제공",
-    "declineNote": "출처가 뒷받침하지 않는 질문에는 답하지 않고 그렇다고 알려 드립니다."
+    "askPlaceholder": "읽고 있는 구절에 대해 질문하세요",
+    "declineNote": "출처가 뒷받침하지 않는 질문에는 답하지 않고 그렇다고 알려 드립니다.",
+    "ask": {
+      "submit": "질문하기",
+      "pending": "출처를 찾는 중…",
+      "about": "{range} 구절에 대한 질문",
+      "answerLabel": "내 질문과 답변",
+      "youAsked": "{range} 구절에 대한 내 질문:",
+      "generated": "아래 출처를 바탕으로 AI 모델이 작성한 답변입니다. 해설처럼 검토를 거치지 않았으니 출처를 확인하세요.",
+      "declined": "찾아본 출처가 이 질문에 분명하게 답하지 않아 추측하지 않겠습니다. 다른 방식으로, 또는 이 구절에 대해 더 직접적으로 질문해 보세요.",
+      "limited": "지금 질문이 너무 많습니다. 잠시 후에 다시 시도하세요.",
+      "unavailable": "지금은 출처에 연결할 수 없습니다. 나중에 다시 시도하세요.",
+      "tooShort": "질문을 조금 더 길게 써 주세요.",
+      "tooLong": "질문은 {max}자 이내로 써 주세요.",
+      "notLoggedIn": "질문하려면 다시 로그인하세요.",
+      "badRequest": "이 질문을 보내지 못했습니다. 페이지를 새로 고친 뒤 다시 시도하세요.",
+      "credit": "출처 검색: <link>Athars</link> (Ali 제작).",
+      "privacy": "질문은 답변 개선을 위해 비공개로 저장됩니다."
+    }
   },
   "footer": {
     "quranText": "꾸란 아랍어 본문: <link>Tanzil Project (tanzil.net)</link>. 해설은 각 출처에 근거하며, 출처는 해설마다 표시됩니다."

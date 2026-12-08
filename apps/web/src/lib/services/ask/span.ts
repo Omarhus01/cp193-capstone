@@ -27,3 +27,15 @@ export function spanKey({ surah, from, to }: VerseSpan): string {
 export function spanVerses({ surah, from, to }: VerseSpan): VerseRef[] {
   return Array.from({ length: to - from + 1 }, (_, i) => ({ surah, ayah: from + i }));
 }
+
+/** The span of a block of the surah page, from its first verse to its last: "1:1-7". */
+export function blockSpan(verses: readonly VerseRef[]): string {
+  const first = verses[0];
+  const last = verses[verses.length - 1];
+  return first ? spanKey({ surah: first.surah, from: first.ayah, to: last.ayah }) : "";
+}
+
+/** A span as the page writes ranges: "1:1–7". */
+export function spanLabel(span: string): string {
+  return span.replace("-", "–");
+}

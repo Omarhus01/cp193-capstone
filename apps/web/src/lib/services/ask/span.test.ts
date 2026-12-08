@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseSpan, spanKey, spanVerses } from "./span";
+import { blockSpan, parseSpan, spanKey, spanLabel, spanVerses } from "./span";
 
 describe("parseSpan", () => {
   it("reads a range or a single verse", () => {
@@ -22,5 +22,19 @@ describe("spanKey and spanVerses", () => {
       { surah: 1, ayah: 6 },
       { surah: 1, ayah: 7 },
     ]);
+  });
+});
+
+describe("blockSpan and spanLabel", () => {
+  it("give a page block's span and write it as the page does", () => {
+    expect(
+      blockSpan([
+        { surah: 1, ayah: 1 },
+        { surah: 1, ayah: 2 },
+      ]),
+    ).toBe("1:1-2");
+    expect(blockSpan([{ surah: 2, ayah: 5 }])).toBe("2:5");
+    expect(blockSpan([])).toBe("");
+    expect(spanLabel("1:1-7")).toBe("1:1–7");
   });
 });
