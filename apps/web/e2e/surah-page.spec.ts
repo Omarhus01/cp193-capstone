@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import en from "../messages/en.json";
 import ko from "../messages/ko.json";
-import { FIXTURE_NARRATOR, FIXTURE_PASSAGE_URL, fixtureBundle } from "./fixtures/content";
+import { FIXTURE_NARRATOR, FIXTURE_PASSAGE_URL } from "./fixtures/content";
 import { expectNoBrokenLinks } from "./links";
 import { E2E_FEEDBACK_URL } from "../playwright.config";
 import {
@@ -11,13 +11,12 @@ import {
   assertLocalTestServer,
   LOCAL_SUPABASE_SKIP_REASON,
   localSupabaseEnabled,
-  restoreContent,
-  seedContent,
   type TestUser,
 } from "./local-supabase";
 
-// The surah page with fixture content (e2e/fixtures/content.ts) seeded into a local Supabase.
-// The tests share that database, so they run one at a time.
+// The surah page with fixture content (e2e/fixtures/content.ts) in a local Supabase. The content
+// is seeded once, before any page is opened, and content/ is put back after the run
+// (e2e/global-setup.ts, ADR 0028). The tests share that database, so they run one at a time.
 test.describe.configure({ mode: "serial" });
 
 let user: TestUser;
@@ -26,16 +25,12 @@ test.beforeAll(async () => {
   test.skip(!localSupabaseEnabled, LOCAL_SUPABASE_SKIP_REASON);
   // The tests log in through the app: its server must use the same local Supabase.
   await assertLocalTestServer(test.info().project.use.baseURL);
-  await seedContent(fixtureBundle());
   user = await createTestUser();
 });
 
 test.afterAll(async () => {
-  if (localSupabaseEnabled) {
-    restoreContent();
-    if (user) {
-      await deleteTestUser(user);
-    }
+  if (localSupabaseEnabled && user) {
+    await deleteTestUser(user);
   }
 });
 
@@ -49,6 +44,19 @@ async function openLoggedIn(page: Page, path: string) {
 }
 
 const section = (page: Page, label: string) => page.getByRole("region", { name: label });
+
+/** Waits until the browser has drawn `count` frames, so scroll handlers and their renders have run. */
+function afterFrames(page: Page, count: number) {
+  return page.evaluate(
+    (frames) =>
+      new Promise<void>((resolve) => {
+        const next = (left: number) =>
+          left === 0 ? resolve() : requestAnimationFrame(() => next(left - 1));
+        next(frames);
+      }),
+    count,
+  );
+}
 
 /** Checks that an element lies within the window's width, so nothing is cut off at the side. */
 async function expectInsideWindow(page: Page, element: Locator) {
@@ -158,6 +166,65 @@ test.describe("reading sections", () => {
   });
 });
 
+/**
+ * The verses whose number (﴿٤﴾) is not on the same line as the verse's last word, and those whose
+ * number runs past the window's side. Measured on the text itself, so the check doesn't depend on
+ * how the page groups the words.
+ */
+async function misplacedVerseNumbers(page: Page) {
+  return page.evaluate(() => {
+    const textRect = (node: Node) => {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      return range.getBoundingClientRect();
+    };
+    const misplaced: string[] = [];
+    for (const verse of document.querySelectorAll<HTMLElement>('[id^="verse-"]')) {
+      const texts: Text[] = [];
+      const walker = document.createTreeWalker(verse, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const node = walker.currentNode as Text;
+        if (node.data.trim() !== "") {
+          texts.push(node);
+        }
+      }
+      const at = texts.findIndex((node) => node.data.startsWith("﴿"));
+      const number = textRect(texts[at]);
+      const lastWord = textRect(texts[at - 1]);
+      if (Math.abs(number.top - lastWord.top) > lastWord.height / 2) {
+        misplaced.push(`${verse.id}: on another line`);
+      }
+      if (number.left < 0 || number.right > window.innerWidth) {
+        misplaced.push(`${verse.id}: past the window's side`);
+      }
+    }
+    return misplaced;
+  });
+}
+
+// Testers saw a verse's number wrap onto a line of its own (issue 30). Every width from a small
+// phone to a wide screen is tried, since where a line breaks depends on the exact width.
+test("a verse's number stays on the line of its last word, at any width and text size", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await openLoggedIn(page, "/en/surah/1");
+  for (const locale of ["en", "ko"] as const) {
+    await page.goto(`/${locale}/surah/1`);
+    for (const textSize of ["100%", "200%"]) {
+      await page.evaluate((size) => {
+        document.documentElement.style.fontSize = size;
+      }, textSize);
+      for (let width = 320; width <= 1440; width += 8) {
+        await page.setViewportSize({ width, height: 800 });
+        expect(await misplacedVerseNumbers(page), `${locale}, ${width} px, ${textSize}`).toEqual(
+          [],
+        );
+      }
+    }
+  }
+});
+
 test.describe("a surah holding only some of its verses", () => {
   test("shows only those verses, says how many, and moves between its sections", async ({
     page,
@@ -241,24 +308,11 @@ test.describe("verses with no explanation yet (ADR 0025)", () => {
 });
 
 test.describe("the home page's list of surahs", () => {
-  // Other spec files open the home page in parallel, maybe before the fixtures are seeded, and the
-  // server keeps published content cached; it refreshes an entry in the background once it is a
-  // minute old (ADR 0014). So the first test reloads until the list shows the fixtures.
-  test.describe.configure({ timeout: 150_000 });
-
-  /** The list on the home page in `locale`, once it shows the fixture surahs. */
+  /** The list on the home page in `locale`. */
   async function fixtureSurahList(page: Page, locale: "en" | "ko") {
     const messages = locale === "en" ? en : ko;
-    const list = page.getByRole("region", { name: messages.home.surahsTitle });
-    await expect(async () => {
-      await page.goto(`/${locale}`);
-      await expect(list.getByRole("link")).toHaveCount(3, { timeout: 1_000 });
-      await expect(list.getByRole("link").first()).toContainText(
-        locale === "en" ? "1. [Fixture surah 1]" : "1. [픽스처 수라 1]",
-        { timeout: 1_000 },
-      );
-    }).toPass({ timeout: 120_000, intervals: [2_000, 5_000] });
-    return list;
+    await page.goto(`/${locale}`);
+    return page.getByRole("region", { name: messages.home.surahsTitle });
   }
 
   test("lists every surah in the database, with the verses a partial one holds", async ({
@@ -298,28 +352,11 @@ const pager = (page: Page, where: "header" | "end" = "header") =>
     exact: true,
   });
 
-/**
- * Opens a fixture surah once the server's cached list of surahs holds the fixtures (1, 2 and 4):
- * the list may still be the one from before they were seeded (see the home page's list above).
- */
-async function openWithFixtureList(page: Page, path: string) {
-  await openLoggedIn(page, path);
-  await expect(async () => {
-    await page.goto(path.replace(/\/surah\/\d+$/, "/surah/2"));
-    await expect(
-      pager(page).getByRole("link", { name: new RegExp(`^${en.surah.pager.next}`) }),
-    ).toHaveAttribute("href", "/en/surah/4", { timeout: 1_000 });
-  }).toPass({ timeout: 120_000, intervals: [2_000, 5_000] });
-  await page.goto(path);
-}
-
 test.describe("moving between surahs (issue 6)", () => {
-  test.describe.configure({ timeout: 150_000 });
-
   test("the previous and next links follow the surahs on the site, skipping missing ones", async ({
     page,
   }) => {
-    await openWithFixtureList(page, "/en/surah/2");
+    await openLoggedIn(page, "/en/surah/2");
     for (const where of ["header", "end"] as const) {
       const links = pager(page, where).getByRole("link");
       await expect(links).toHaveCount(2);
@@ -343,7 +380,7 @@ test.describe("moving between surahs (issue 6)", () => {
   });
 
   test("the header's switcher finds a surah by number or name and opens it", async ({ page }) => {
-    await openWithFixtureList(page, "/en/surah/1");
+    await openLoggedIn(page, "/en/surah/1");
     const button = page.getByRole("button", { name: en.surah.switcher.open });
     await expect(button).toHaveAttribute("aria-expanded", "false");
     await button.click();
@@ -381,7 +418,7 @@ test.describe("moving between surahs (issue 6)", () => {
   });
 
   test("the switcher finds a surah by its Korean name on Korean pages", async ({ page }) => {
-    await openWithFixtureList(page, "/en/surah/1");
+    await openLoggedIn(page, "/en/surah/1");
     await page.goto("/ko/surah/1");
     await page.getByRole("button", { name: ko.surah.switcher.open }).click();
     await page
@@ -394,7 +431,7 @@ test.describe("moving between surahs (issue 6)", () => {
   });
 
   test("the switcher works from the keyboard alone", async ({ page }) => {
-    await openWithFixtureList(page, "/en/surah/1");
+    await openLoggedIn(page, "/en/surah/1");
     const button = page.getByRole("button", { name: en.surah.switcher.open });
 
     // Escape closes it and puts focus back on the button.
@@ -419,7 +456,7 @@ test.describe("moving between surahs (issue 6)", () => {
   });
 
   test("a press outside closes the switcher", async ({ page }) => {
-    await openWithFixtureList(page, "/en/surah/1");
+    await openLoggedIn(page, "/en/surah/1");
     await page.getByRole("button", { name: en.surah.switcher.open }).click();
     await expect(
       page.getByRole("searchbox", { name: en.surah.switcher.searchLabel }),
@@ -687,8 +724,7 @@ test.describe("on a phone", () => {
   test("the surah switcher and the previous and next links fit a narrow screen", async ({
     page,
   }) => {
-    test.setTimeout(150_000);
-    await openWithFixtureList(page, "/en/surah/2");
+    await openLoggedIn(page, "/en/surah/2");
     for (const width of [390, 320]) {
       await page.setViewportSize({ width, height: 800 });
       await expectInsideWindow(page, pager(page));
@@ -760,6 +796,43 @@ test("the questions panel follows the section in view", async ({ page }) => {
       name: /^1:4–5/,
     }),
   ).toHaveAttribute("aria-current", "location");
+});
+
+// A jump to a section near the end of a short page lands at the bottom, where the page marks the
+// last section. The section the reader picked now stays marked until they scroll (issue 64).
+test("a section picked from the list stays current until the reader scrolls", async ({ page }) => {
+  await openLoggedIn(page, "/en/surah/1");
+  const panel = page.getByRole("complementary");
+  const nav = page.getByRole("navigation", { name: en.surah.readingSections });
+
+  // A window tall enough that the page can't scroll 1:3 up to its top.
+  const { sectionTop, pageHeight } = await section(page, "1:3").evaluate((element) => ({
+    sectionTop: element.getBoundingClientRect().top + scrollY,
+    pageHeight: document.documentElement.scrollHeight,
+  }));
+  await page.setViewportSize({ width: 1280, height: Math.ceil(pageHeight - sectionTop) + 100 });
+
+  await nav.getByRole("link", { name: /^1:3/ }).click();
+  const atBottom = () =>
+    page.evaluate(
+      () => scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2,
+    );
+  expect(await atBottom()).toBe(true);
+  // The picked section shows at once; what matters is that it is still marked after the jump's
+  // scroll has been handled. So wait a few frames, then read the page once instead of polling,
+  // which would pass on the moment before the scroll handler runs.
+  await afterFrames(page, 5);
+  expect(await panel.getByText("Reading now: 1:3").isVisible()).toBe(true);
+  expect(await nav.getByRole("link", { name: /^1:3/ }).getAttribute("aria-current")).toBe(
+    "location",
+  );
+
+  // Once the reader scrolls, the section in view counts again: at the bottom, the last one.
+  await page.mouse.wheel(0, -200);
+  await expect.poll(atBottom).toBe(false);
+  await page.mouse.wheel(0, 400);
+  await expect.poll(atBottom).toBe(true);
+  await expect(panel.getByText("Reading now: 1:4–5")).toBeVisible();
 });
 
 test("the questions panel lists the section's questions and opens each answer with its sources", async ({

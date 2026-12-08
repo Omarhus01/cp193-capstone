@@ -23,7 +23,7 @@ The owner's Al-Fatiha draft (`docs/content-drafts/al-fatiha.md`) writes eight qu
   - The span covers whole verses of its own surah.
   - Banned terms (ADR 0008) are checked as in all content.
 - **Database:**
-  - New tables `qa_question`, `qa_question_citation` and `qa_question_review`, seeded by `seed_content`.
+  - New tables `qa_question`, `qa_question_citation` and `qa_question_review`, seeded by the content seed function.
   - Readers see only published questions and their citations.
   - The review history is private.
   - A passage becomes readable once a published question cites it.
@@ -44,6 +44,6 @@ The owner's Al-Fatiha draft (`docs/content-drafts/al-fatiha.md`) writes eight qu
 ## Consequences
 
 - The owner writes and reviews questions like explanations, and the seed loads them. No code change is needed to add one.
-- `seed_content` reads the `qa_*` payload keys as empty lists when they are missing, so a seed from code that predates this decision still runs. It leaves no questions in that case. Every other key is still required.
+- The seed function reads the `qa_*` payload keys as empty lists when they are missing, so a seed from code that predates this decision still runs. It leaves no questions in that case. Every other key is still required.
 - Issue #5's acceptance criteria about the mock serving prepared answers are replaced by this record. The mock and its "decline without citations" rule remain for #10.
 - When the RAG service arrives, the panel shows two kinds of answer: stored answers to fixed questions, and generated answers to typed ones. The UI should keep them visibly distinct.

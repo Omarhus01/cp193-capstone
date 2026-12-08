@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import en from "../messages/en.json";
 import ko from "../messages/ko.json";
 
@@ -40,6 +40,71 @@ test.describe("on a phone", () => {
       "false",
     );
   });
+});
+
+// Testers saw the top bar run past a phone's edge with the text size turned up (issue 68). The
+// page's text is enlarged here as in the surah page's phone checks; widths go from the smallest
+// phone to a laptop.
+test.describe("with large text", () => {
+  /** Fails if anything sticks out past the window's sides, so the page would scroll sideways. */
+  async function expectInsideWindow(page: Page, element: Locator) {
+    const box = (await element.boundingBox())!;
+    const width = page.viewportSize()!.width;
+    expect(box.x, await element.evaluate((e) => e.outerHTML.slice(0, 80))).toBeGreaterThanOrEqual(
+      0,
+    );
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+  }
+
+  async function expectVisibleInsideWindow(page: Page, scope: Locator) {
+    for (const control of await scope.locator("a, button, input").all()) {
+      if (await control.isVisible()) {
+        await expectInsideWindow(page, control);
+      }
+    }
+  }
+
+  for (const [locale, messages] of [
+    ["en", en],
+    ["ko", ko],
+  ] as const) {
+    test(`the top bar fits the screen in ${locale}`, async ({ page }) => {
+      await page.goto(`/${locale}`);
+      const banner = page.getByRole("banner");
+      // The log-in links stream in after the page's shell.
+      await expect(
+        banner.getByRole("link", { name: messages.auth.login, exact: true }).first(),
+      ).toBeAttached();
+
+      for (const textSize of ["150%", "200%"]) {
+        await page.evaluate((size) => {
+          document.documentElement.style.fontSize = size;
+        }, textSize);
+        for (const width of [320, 360, 390, 768, 1024, 1280]) {
+          await test.step(`${width} pixels wide, text at ${textSize}`, async () => {
+            await page.setViewportSize({ width, height: 800 });
+            expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+            await expectInsideWindow(
+              page,
+              banner.getByRole("link", { name: messages.header.logo }),
+            );
+            await expectVisibleInsideWindow(page, banner);
+
+            // Where the controls are folded into the menu, the menu opens inside the screen too.
+            const menuButton = banner.getByRole("button", { name: messages.header.menu });
+            if (await menuButton.isVisible()) {
+              await menuButton.click();
+              const login = banner.getByRole("link", { name: messages.auth.login, exact: true });
+              await expect(login).toBeVisible();
+              await expectVisibleInsideWindow(page, banner);
+              await page.keyboard.press("Escape");
+              await expect(login).toBeHidden();
+            }
+          });
+        }
+      }
+    });
+  }
 });
 
 test("every page credits Tanzil for the Quran text", async ({ page }) => {

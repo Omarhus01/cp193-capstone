@@ -162,7 +162,7 @@ $env:E2E_EMAIL="you@example.com"; $env:E2E_PASSWORD="..."; npm run test:e2e   # 
 
 Logging out only ends the current browser's session, so these tests can share one account and run in parallel. A run doesn't log the account out anywhere else.
 
-The tests in `e2e/surah-page.spec.ts` need content. They seed fixtures into a local Supabase in Docker, log in with an account they create there, and put `content/` back afterwards. They are skipped unless `E2E_LOCAL_SUPABASE=1` and the Supabase URL is local. Set the local URL and keys in the shell, so the test server uses the local database instead of `.env.local`:
+The tests in `e2e/surah-page.spec.ts` need content. The run seeds fixtures into a local Supabase in Docker once, before any test opens a page, and puts `content/` back afterwards (`e2e/global-setup.ts`). The tests log in with an account they create there. Such a run always starts its own test server, so stop any server left on port 3100 first. They are skipped unless `E2E_LOCAL_SUPABASE=1` and the Supabase URL is local. Set the local URL and keys in the shell, so the test server uses the local database instead of `.env.local`:
 
 ```bash
 npx supabase start

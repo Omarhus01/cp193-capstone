@@ -29,7 +29,7 @@ export function LanguageSwitcher() {
                 lang={locale}
                 aria-label={t(`languages.${locale}`)}
                 aria-current={isCurrent ? "page" : undefined}
-                className={`block rounded-md px-3 py-1 ${
+                className={`block rounded-md px-3 py-1 whitespace-nowrap ${
                   isCurrent
                     ? "bg-white font-semibold text-ink shadow-sm"
                     : "text-ink-muted hover:text-ink"

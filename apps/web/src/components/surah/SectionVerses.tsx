@@ -7,6 +7,7 @@ import { useDismiss } from "@/components/use-dismiss";
 import {
   toArabicDigits,
   wordKey,
+  type VerseToken,
   type VerseView,
   type WordDetail,
 } from "@/lib/services/reading/surah-view";
@@ -98,49 +99,63 @@ export function SectionVerses({ verses, words }: SectionVersesProps) {
     window.clearTimeout(hoverTimer.current);
   }
 
+  /** A verse's word or pause mark: a button when the word has a published meaning. */
+  function renderToken(verse: VerseView, token: VerseToken) {
+    const key =
+      token.kind === "word"
+        ? wordKey({ surah: verse.surah, ayah: verse.ayah, word: token.position })
+        : null;
+    if (!key || !words[key]) {
+      return token.textAr;
+    }
+    const isOpen = open?.key === key;
+    return (
+      <button
+        ref={(element) => {
+          if (element) {
+            wordButtons.current.set(key, element);
+          } else {
+            wordButtons.current.delete(key);
+          }
+        }}
+        type="button"
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
+        aria-controls={isOpen ? popoverId : undefined}
+        onClick={() => onWordClick(key)}
+        onPointerEnter={(event) => onWordEnter(event, key)}
+        onPointerLeave={onHoverLeave}
+        className={`cursor-pointer rounded underline decoration-brand decoration-dotted decoration-2 underline-offset-[0.6em] hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-brand ${
+          isOpen ? "bg-brand-soft" : ""
+        }`}
+      >
+        {token.textAr}
+      </button>
+    );
+  }
+
   return (
     <div ref={container} className="mt-4">
       <ArabicText size="lg">
         {verses.map((verse) => (
           <span key={verse.ayah} id={verse.anchor} className="scroll-mt-24">
-            {verse.tokens.map((token, i) => {
-              const key =
-                token.kind === "word"
-                  ? wordKey({ surah: verse.surah, ayah: verse.ayah, word: token.position })
-                  : null;
-              const isOpen = key !== null && open?.key === key;
-              return (
-                <Fragment key={i}>
-                  {i > 0 ? " " : null}
-                  {key && words[key] ? (
-                    <button
-                      ref={(element) => {
-                        if (element) {
-                          wordButtons.current.set(key, element);
-                        } else {
-                          wordButtons.current.delete(key);
-                        }
-                      }}
-                      type="button"
-                      aria-haspopup="dialog"
-                      aria-expanded={isOpen}
-                      aria-controls={isOpen ? popoverId : undefined}
-                      onClick={() => onWordClick(key)}
-                      onPointerEnter={(event) => onWordEnter(event, key)}
-                      onPointerLeave={onHoverLeave}
-                      className={`cursor-pointer rounded underline decoration-brand decoration-dotted decoration-2 underline-offset-[0.6em] hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-brand ${
-                        isOpen ? "bg-brand-soft" : ""
-                      }`}
-                    >
-                      {token.textAr}
-                    </button>
-                  ) : (
-                    token.textAr
-                  )}
-                </Fragment>
-              );
-            })}{" "}
-            <VerseNumber ayah={verse.ayah} label={t("verseNumber", { number: verse.ayah })} />{" "}
+            {verse.tokens.map((token, i) => (
+              <Fragment key={i}>
+                {i > 0 ? " " : null}
+                {i < verse.tokens.length - 1 ? (
+                  renderToken(verse, token)
+                ) : (
+                  // The verse's last word and its number never part across lines (issue 30).
+                  <span className="whitespace-nowrap">
+                    {renderToken(verse, token)}{" "}
+                    <VerseNumber
+                      ayah={verse.ayah}
+                      label={t("verseNumber", { number: verse.ayah })}
+                    />
+                  </span>
+                )}
+              </Fragment>
+            ))}{" "}
           </span>
         ))}
       </ArabicText>

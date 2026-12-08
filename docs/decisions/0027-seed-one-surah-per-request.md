@@ -6,7 +6,7 @@
 
 ## Context
 
-The seed ([0011](0011-content-in-git-seeded-into-supabase.md)) sent all of `content/` in one request to the `seed_content` database function, which synced everything in one transaction. After the whole Quran was imported ([0025](0025-every-verse-shows-grouped-by-mushaf-page.md)), that request carried about 6.5 MB: 114 surahs, 6,236 verses and about 77,000 words. The hosted database cancelled it ("canceling statement due to statement timeout"). It limits how long one statement may run; a local Supabase sets 8 seconds on the role the API connects with. The seed only went through after the service role's timeout was raised to 180 seconds for one run, which can't be part of every release.
+The seed ([0011](0011-content-in-git-seeded-into-supabase.md)) sent all of `content/` in one request to a single seed database function, which synced everything in one transaction. After the whole Quran was imported ([0025](0025-every-verse-shows-grouped-by-mushaf-page.md)), that request carried about 6.5 MB: 114 surahs, 6,236 verses and about 77,000 words. The hosted database cancelled it ("canceling statement due to statement timeout"). It limits how long one statement may run; a local Supabase sets 8 seconds on the role the API connects with. The seed only went through after the service role's timeout was raised to 180 seconds for one run, which can't be part of every release.
 
 0011 already expected this: "the whole Quran with its words may need seeding surah by surah".
 
@@ -23,7 +23,7 @@ The seed ([0011](0011-content-in-git-seeded-into-supabase.md)) sent all of `cont
 - **Seeding only some surahs:** `npm run content:seed -- 2 4` sends the text and content of surahs 2 and 4, plus the shared data. The finish step then keeps every other surah as it is. The whole of `content/` is still validated first, so the review steps apply as before.
 - **Removed sources and passages wait for the finish step.** A passage that left the content is deleted only once nothing cites it. A surah not seeded in this run therefore never loses a citation.
 - The plan of requests is built by pure code (`lib/services/content/payload.ts`, `toSeedPlan`) and run by `lib/services/content/seed-run.ts`. The request itself is passed in, so services don't import Supabase. The seed script, the local database tests and the end-to-end fixtures all use the same path.
-- `seed_content` stays in the database until this change is on `main`, because a migration must keep working with the code already there. A later migration drops it (#70).
+- The old one-request seed function stayed in the database until this change was on `main`, because a migration must keep working with the code already there. `supabase/migrations/20261207120000_drop_seed_content.sql` then dropped it (#70).
 
 ## Alternatives
 
@@ -37,4 +37,4 @@ The seed ([0011](0011-content-in-git-seeded-into-supabase.md)) sent all of `cont
 - Locally, a full seed of the whole Quran takes about 4 seconds over 230 requests. The slowest single request takes under 0.3 seconds. On the hosted database each request adds network time, so a full seed takes longer overall, but no request comes near the limit.
 - A seed can now leave the database partly updated: the surahs before a failure are new, the rest old. Each surah is consistent on its own, and running the seed again finishes the job.
 - An unused verse range is deleted as soon as nothing points to it, even on a partial seed. Before, it was deleted when it wasn't in the payload. A span exists only for the rows that use it, so the two rules give the same result.
-- Changes to the content tables now touch four functions instead of one, and each refuses a payload with a missing key, as `seed_content` did.
+- Changes to the content tables now touch four functions instead of one, and each refuses a payload with a missing key, as the old one-request function did.

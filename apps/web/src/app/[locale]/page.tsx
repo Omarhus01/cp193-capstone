@@ -8,7 +8,9 @@ export default function HomePage() {
   const t = useTranslations("home");
   return (
     <section className="flex max-w-2xl flex-col gap-6">
-      <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
+      <h1 className="text-3xl font-semibold tracking-tight break-words hyphens-auto">
+        {t("title")}
+      </h1>
       <p className="text-lg leading-8 text-zinc-700">{t("intro")}</p>
       <div className="flex flex-wrap items-center gap-4">
         <Link

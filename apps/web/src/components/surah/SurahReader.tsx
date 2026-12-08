@@ -13,6 +13,11 @@ import {
   type SetStateAction,
 } from "react";
 import type { Locale } from "@/i18n/locale";
+import {
+  currentSectionAt,
+  scrolledAway,
+  type Choice,
+} from "@/lib/services/reading/current-section";
 import { preferenceCookie, type ReadingPreferences } from "@/lib/services/reading/preferences";
 
 /** The word whose popover is open. `pinned` once clicked, tapped or focused (not just hovered). */
@@ -24,7 +29,8 @@ type Reader = {
   setPreference: (key: keyof ReadingPreferences, value: boolean) => void;
   /** The position of the reading section the reader is at. */
   currentSection: number;
-  setCurrentSection: (position: number) => void;
+  /** The reader picked a section to jump to: it stays current until they scroll. */
+  chooseSection: (position: number) => void;
   /** One word popover is open at a time, across the page. */
   openWord: OpenWord | null;
   setOpenWord: Dispatch<SetStateAction<OpenWord | null>>;
@@ -63,29 +69,58 @@ export function SurahReader({
   const [currentSection, setCurrentSection] = useState(firstSection);
   const [openWord, setOpenWord] = useState<OpenWord | null>(null);
   const wrapper = useRef<HTMLDivElement>(null);
+  const choice = useRef<Choice | null>(null);
 
   const setPreference = useCallback((key: keyof ReadingPreferences, value: boolean) => {
     setPreferences((current) => ({ ...current, [key]: value }));
     document.cookie = preferenceCookie(key, value);
   }, []);
 
-  // The current section is the last one whose top has passed a line a quarter down the window,
-  // or the last section once the page is scrolled to the bottom.
+  const chooseSection = useCallback((position: number) => {
+    setCurrentSection(position);
+    choice.current = { position, landedAt: null };
+    // The jump comes right after this (the link's own action, or scrollIntoView). Its scroll is
+    // handled in a later animation frame than this one, which records where the jump landed, so
+    // the jump itself doesn't count as the reader scrolling away.
+    requestAnimationFrame(() => {
+      if (choice.current?.position === position) {
+        choice.current.landedAt = window.scrollY;
+      }
+    });
+  }, []);
+
+  // Follows the section in view as the reader scrolls (lib/services/reading/current-section.ts).
   useEffect(() => {
     const sections = [...(wrapper.current?.querySelectorAll<HTMLElement>("[data-section]") ?? [])];
     if (sections.length === 0) {
       return;
     }
+    // Opening the page at a section's link counts as choosing it; the browser has already jumped.
+    const linked = sections.find((section) => `#${section.id}` === window.location.hash);
+    if (linked) {
+      choice.current = { position: Number(linked.dataset.section), landedAt: window.scrollY };
+    }
     let frame = 0;
     function update() {
       frame = 0;
-      const line = window.innerHeight / 4;
+      if (choice.current && scrolledAway(choice.current, window.scrollY)) {
+        choice.current = null;
+      }
       const atBottom =
         window.scrollY > 0 &&
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-      const passed = sections.filter((section) => section.getBoundingClientRect().top <= line);
-      const current = atBottom ? sections.at(-1) : (passed.at(-1) ?? sections[0]);
-      setCurrentSection(Number(current?.dataset.section));
+      const position = currentSectionAt({
+        sections: sections.map((section) => ({
+          position: Number(section.dataset.section),
+          top: section.getBoundingClientRect().top,
+        })),
+        windowHeight: window.innerHeight,
+        atBottom,
+        choice: choice.current,
+      });
+      if (position !== undefined) {
+        setCurrentSection(position);
+      }
     }
     function schedule() {
       frame ||= requestAnimationFrame(update);
@@ -106,11 +141,11 @@ export function SurahReader({
       preferences,
       setPreference,
       currentSection,
-      setCurrentSection,
+      chooseSection,
       openWord,
       setOpenWord,
     }),
-    [locale, preferences, setPreference, currentSection, openWord],
+    [locale, preferences, setPreference, currentSection, chooseSection, openWord],
   );
 
   return (

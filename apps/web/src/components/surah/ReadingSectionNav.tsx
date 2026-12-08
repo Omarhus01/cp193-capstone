@@ -18,7 +18,7 @@ export type SectionNavItem = Pick<
  */
 export function ReadingSectionNav({ sections }: { sections: SectionNavItem[] }) {
   const t = useTranslations("surah");
-  const { currentSection, setCurrentSection } = useReader();
+  const { currentSection, chooseSection } = useReader();
   const selectId = useId();
   const labelOf = (section: SectionNavItem) =>
     section.kind === "page" && section.page
@@ -29,7 +29,7 @@ export function ReadingSectionNav({ sections }: { sections: SectionNavItem[] }) 
   function onSelect(event: ChangeEvent<HTMLSelectElement>) {
     const section = sections.find((s) => s.position === Number(event.target.value));
     if (section) {
-      setCurrentSection(section.position);
+      chooseSection(section.position);
       document.getElementById(section.anchor)?.scrollIntoView();
       history.replaceState(null, "", `#${section.anchor}`);
     }
@@ -47,7 +47,7 @@ export function ReadingSectionNav({ sections }: { sections: SectionNavItem[] }) 
                 <a
                   href={`#${section.anchor}`}
                   aria-current={current ? "location" : undefined}
-                  onClick={() => setCurrentSection(section.position)}
+                  onClick={() => chooseSection(section.position)}
                   className={`block rounded-lg border-l-4 px-3 py-2 ${
                     current ? "border-brand bg-brand-soft" : "border-transparent hover:bg-white"
                   }`}

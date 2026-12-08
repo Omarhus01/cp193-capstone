@@ -39,9 +39,9 @@ export function MobileMenu({ openLabel, closeLabel, children }: MobileMenuProps)
         aria-controls={panelId}
         aria-label={open ? closeLabel : openLabel}
         onClick={() => setOpen((value) => !value)}
-        className="rounded-md p-2 text-ink hover:bg-page"
+        className="rounded-md p-[8px] text-ink hover:bg-page"
       >
-        {open ? <CloseIcon className="size-6" /> : <MenuIcon className="size-6" />}
+        {open ? <CloseIcon className="size-[24px]" /> : <MenuIcon className="size-[24px]" />}
       </button>
       {/* Kept in the page while closed, so the session-dependent parts don't load again. */}
       <div
