@@ -1,6 +1,6 @@
 # 0019. Chat as the home page in Sprint 2
 
-- Status: Proposed
+- Status: Superseded by [0033](0033-one-chat-engine-two-targets-saved-per-reader.md)
 - Date: 2026-11-05
 - Issue: #43 (Sprint 1 documentation)
 

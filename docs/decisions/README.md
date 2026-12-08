@@ -24,7 +24,7 @@ Records are not rewritten when a decision changes. Add a new record and set the 
 | [0016](0016-tester-preview.md) | Tester preview: a service-role tester list, RLS policies, and an uncached draft path | Superseded by #35 |
 | [0017](0017-vercel-hosting-and-release-order.md) | Hosting on Vercel; database first, then code | Accepted |
 | [0018](0018-fixed-qa-as-stored-content.md) | Fixed Q&A is stored, reviewed content, not a mock AI answer | Accepted |
-| [0019](0019-chat-as-the-home-page.md) | Chat as the home page in Sprint 2 | Proposed |
+| [0019](0019-chat-as-the-home-page.md) | Chat as the home page in Sprint 2 | Superseded by 0033 |
 | [0020](0020-stored-explanations-and-generated-chat-answers.md) | Explanations are stored and reviewed; chat answers are generated live with their sources | Accepted |
 | [0021](0021-athars-search-and-shamela-links.md) | Athars as the search over tafsir books, with Shamela links built from its results | Accepted |
 | [0022](0022-partial-surahs.md) | A surah can publish only some of its verses | Accepted |
@@ -38,6 +38,7 @@ Records are not rewritten when a decision changes. Add a new record and set the 
 | [0030](0030-ai-runs-inside-the-nextjs-app.md) | The question-answering code runs inside the Next.js app | Accepted |
 | [0031](0031-how-typed-questions-are-answered-and-checked.md) | How readers' own questions are answered, checked, limited and logged | Accepted |
 | [0032](0032-side-columns-fit-the-screen.md) | The side columns fit the screen, and every block can be asked about | Accepted |
+| [0033](0033-one-chat-engine-two-targets-saved-per-reader.md) | One chat for readers' own questions: one engine, two places to ask, saved for each reader | Accepted |
 
 ## Template
 
