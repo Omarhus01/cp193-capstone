@@ -5,11 +5,15 @@
 //
 // - POST /athars answers with the recorded Athars responses (src/lib/ai/fixtures/), whose book
 //   text is already replaced with placeholders.
-// - POST /openrouter translates a question with a placeholder, or answers with a placeholder
-//   paragraph that quotes the fixture verse 1:1 (made-up letters, e2e/fixtures/content.ts) and
-//   cites P1 and the last passage it was given: on a section with an approved explanation, one of
-//   the explanation's own passages and one of the search's. A question containing [decline] gets the model's decline; one containing
-//   [mismatch] gets a quote that doesn't match the verse, which the check step declines.
+// - POST /openrouter reads a question (ADR 0033): a placeholder English for a Korean one, and the
+//   fixture verse 2:3 as a verse it names when it contains [named]. Or it answers with a
+//   placeholder paragraph that quotes the fixture verse 1:1 (made-up letters,
+//   e2e/fixtures/content.ts) and cites P1 and the last passage it was given: on a section with an
+//   approved explanation, one of the explanation's own passages and one of the search's. The
+//   paragraph is in Korean when the rules ask for Korean, says which verses it was given and how
+//   many earlier answers came with the question ("[history: 1]"), and names verse 2:3 when the
+//   question contains [other-verse]. A question containing [decline] gets the model's decline; one
+//   containing [mismatch] gets a quote that doesn't match the verse, which the check step declines.
 //
 // Run alone: node e2e/mock-ai-server.mjs [port]
 import { readFileSync } from "node:fs";
@@ -26,29 +30,51 @@ function athars(body) {
   return fixture(`athars-qawwam-${body.optimize ? "optimized" : "plain"}`);
 }
 
+const HANGUL = /[가-힯]/;
+
+/** The read step: the question in English, and the verses it names. */
+function read(question) {
+  return JSON.stringify({
+    english: HANGUL.test(question) ? "[Placeholder translated question]" : question,
+    verses: question.includes("[named]") ? ["2:3"] : [],
+  });
+}
+
+function answer(body) {
+  const [system] = body.messages;
+  const user = body.messages[body.messages.length - 1];
+  const question = /Reader's question: (.*)/.exec(user.content)?.[1] ?? "";
+  if (question.includes("[decline]")) {
+    return JSON.stringify({ answerable: false, paragraphs: [] });
+  }
+  const quote = question.includes("[mismatch]") ? "ابت خدذ" : FIXTURE_QUOTE;
+  const labels = [...user.content.matchAll(/^\[P(\d+)\]/gm)].map((m) => Number(m[1]));
+  const last = `P${Math.max(2, ...labels)}`;
+  const korean = system.content.includes("Write the answer in Korean");
+  const verses = /^Verses: (?:Quran )?(.*?)(?: \(Tanzil text\))?$/m.exec(user.content)?.[1] ?? "";
+  const history = body.messages.filter((m) => m.role === "assistant").length;
+  const other = question.includes("[other-verse]") ? " See also (2:3)." : "";
+  const opening = korean ? "[자리표시 답변]" : "[Placeholder answer]";
+  return JSON.stringify({
+    answerable: true,
+    paragraphs: [
+      {
+        text: `${opening} ﴿${quote}﴾ (1:1) [verses: ${verses}] [history: ${history}]${other} [placeholder end]`,
+        passages: ["P1", last],
+      },
+    ],
+  });
+}
+
 function openRouter(body) {
-  const [system, user] = body.messages;
+  const [system] = body.messages;
   let content;
-  if (system.content.includes("Translate")) {
+  if (body.response_format?.json_schema?.name === "read") {
+    content = read(body.messages[body.messages.length - 1].content);
+  } else if (system.content.includes("Translate")) {
     content = "[Placeholder translated question]";
   } else {
-    const question = /Reader's question: (.*)/.exec(user.content)?.[1] ?? "";
-    if (question.includes("[decline]")) {
-      content = JSON.stringify({ answerable: false, paragraphs: [] });
-    } else {
-      const quote = question.includes("[mismatch]") ? "ابت خدذ" : FIXTURE_QUOTE;
-      const labels = [...user.content.matchAll(/^\[P(\d+)\]/gm)].map((m) => Number(m[1]));
-      const last = `P${Math.max(2, ...labels)}`;
-      content = JSON.stringify({
-        answerable: true,
-        paragraphs: [
-          {
-            text: `[Placeholder answer] ﴿${quote}﴾ (1:1) [placeholder end]`,
-            passages: ["P1", last],
-          },
-        ],
-      });
-    }
+    content = answer(body);
   }
   const envelope = fixture("openrouter-answer");
   envelope.choices[0].message.content = content;

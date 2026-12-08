@@ -84,6 +84,32 @@ export async function clearQuestionLog() {
   }
 }
 
+/**
+ * Moves every question in the log back by a day and a minute, out of the limits' windows, so tests
+ * asking many questions in parallel don't reach the site-wide limit of 9 a minute. Unlike
+ * clearQuestionLog, the rows stay, so a test in another worker can still report on its answer.
+ */
+export async function ageQuestionLog() {
+  const client = serviceClient("age the question log");
+  const { data, error } = await client.from("question_log").select("id, created_at");
+  if (error) {
+    throw new Error(`Couldn't read the question log: ${error.message}`);
+  }
+  const DAY_AND_A_MINUTE = (24 * 60 + 1) * 60_000;
+  const recent = (data ?? []).filter(
+    (row) => Date.now() - Date.parse(row.created_at) < DAY_AND_A_MINUTE,
+  );
+  await Promise.all(
+    recent.map(async (row) => {
+      const created_at = new Date(Date.parse(row.created_at) - DAY_AND_A_MINUTE).toISOString();
+      const update = await client.from("question_log").update({ created_at }).eq("id", row.id);
+      if (update.error) {
+        throw new Error(`Couldn't age the question log: ${update.error.message}`);
+      }
+    }),
+  );
+}
+
 export type TestUser = { id: string; email: string; password: string };
 
 /** A confirmed account for the tests, created through the admin API. */
