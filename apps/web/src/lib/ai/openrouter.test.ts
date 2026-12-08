@@ -26,6 +26,25 @@ describe("the OpenRouter chat client", () => {
     });
   });
 
+  it("sends no reasoning setting when asked, for models that refuse to turn it off", async () => {
+    const { fetch, calls } = fakeFetch(() => recordedReply("hi"));
+    await createChatClient({
+      apiKey: "k",
+      url: URL_,
+      fetch,
+      model: "other/model",
+      reasoning: "unset",
+    }).complete(request);
+    expect(calls[0].body).not.toHaveProperty("reasoning");
+
+    await createChatClient({ apiKey: "k", url: URL_, fetch, reasoning: "low" }).complete(request);
+    expect(calls[1].body).toMatchObject({ reasoning: { effort: "low" } });
+    expect(calls[0].body).toMatchObject({
+      model: "other/model",
+      provider: { require_parameters: true },
+    });
+  });
+
   it("asks for JSON matching a schema when one is given", async () => {
     const { fetch, calls } = fakeFetch(() => recordedReply("{}"));
     const schema = { type: "object", properties: {} };

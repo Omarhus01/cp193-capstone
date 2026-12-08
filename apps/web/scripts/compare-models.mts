@@ -1,7 +1,10 @@
 // Compares answer models on the question set in docs/evaluation/questions.json, through the real
 // pipeline (docs/evaluation/model-comparison.md):
 //
-//   npm run eval:compare-models -- <output folder outside the repository>
+//   npm run eval:compare-models -- <output folder outside the repository> [<earlier answers.json>]
+//
+// With an earlier run's answers.json, its search queries and passages are reused and Athars isn't
+// called again, so every model answers from exactly the same passages.
 //
 // Each question is translated (Korean) and searched once, and every model answers from the same
 // passages with the site's prompt, parsing and check. Searches are spaced so Athars sees fewer
@@ -34,18 +37,30 @@ import {
   type ModelRun,
 } from "./model-comparison";
 
-/** The models compared, with OpenRouter's prices on 2026-12-07 (US dollars per million tokens). */
+/**
+ * The models compared, with OpenRouter's prices on 2026-12-07 (US dollars per million tokens).
+ * OpenRouter refuses "reasoning off" for the other three. Qwen3 235B 2507 has no thinking mode, so
+ * it gets no reasoning setting. Command A Plus and Gemini 3.8 Flash can't turn reasoning off and,
+ * within the site's 1,500 tokens, used them all on it; they get low effort and 4,000 tokens.
+ */
 const MODELS = [
-  { id: ANSWER_MODEL, input: 0.08, output: 0.28 },
-  { id: "qwen/qwen3-235b-a22b-2507", input: 0.14, output: 0.8 },
-  { id: "cohere/command-a-plus", input: 0.3, output: 1.5 },
-  { id: "google/gemini-3.8-flash", input: 0.825, output: 4.125 },
-];
+  { id: ANSWER_MODEL, input: 0.08, output: 0.28, reasoning: "off", maxTokens: 1500 },
+  {
+    id: "qwen/qwen3-235b-a22b-2507",
+    input: 0.14,
+    output: 0.8,
+    reasoning: "unset",
+    maxTokens: 1500,
+  },
+  { id: "cohere/command-a-plus", input: 0.3, output: 1.5, reasoning: "low", maxTokens: 4000 },
+  { id: "google/gemini-3.8-flash", input: 0.825, output: 4.125, reasoning: "low", maxTokens: 4000 },
+] as const;
 
 const SEARCH_SPACING_MS = 8000;
 const REPO = path.resolve(CONTENT_DIR, "..");
 
 const outDir = process.argv[2] ? path.resolve(process.argv[2]) : null;
+const earlierRun = process.argv[3] ? path.resolve(process.argv[3]) : null;
 if (!outDir || !path.relative(REPO, outDir).startsWith("..")) {
   console.error("Give an output folder outside the repository.");
   process.exit(1);
@@ -108,10 +123,15 @@ type Prepared = {
   problem: string | null;
 };
 
-// 1. Translate and search each question once.
-const prepared: Prepared[] = [];
+// 1. Translate and search each question once, or reuse an earlier run's searches.
+const prepared: Prepared[] = earlierRun
+  ? (JSON.parse(readFileSync(earlierRun, "utf8")) as { prepared: Prepared[] }).prepared
+  : [];
+if (earlierRun && prepared.map((p) => p.question.id).join() !== questions.map((q) => q.id).join()) {
+  throw new Error("The earlier run used a different question set.");
+}
 let atharsCalls = 0;
-for (const question of questions) {
+for (const question of earlierRun ? [] : questions) {
   const started = Date.now();
   const span = parseSpan(question.span);
   if (!span) throw new Error(`Bad span in ${question.id}`);
@@ -175,6 +195,7 @@ for (const entry of prepared) {
         apiKey: config.openRouterKey!,
         url: config.openRouterUrl,
         model: model.id,
+        reasoning: model.reasoning,
         fetch: observedFetch(usage),
       });
       const started = Date.now();
@@ -194,6 +215,7 @@ for (const entry of prepared) {
               passages: entry.passages,
               searchQuery: entry.searchQuery!,
               trace,
+              maxTokens: model.maxTokens,
             });
       const ms = Date.now() - started;
       const check =
@@ -232,6 +254,7 @@ writeFileSync(
     {
       date: new Date().toISOString(),
       atharsCalls,
+      reusedSearchesFrom: earlierRun,
       models: MODELS,
       prepared,
       answers: [...answers],

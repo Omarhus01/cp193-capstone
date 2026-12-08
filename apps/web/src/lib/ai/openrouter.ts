@@ -26,13 +26,25 @@ const responseSchema = z.object({
   choices: z.array(z.object({ message: z.object({ content: z.string().nullable() }) })).min(1),
 });
 
-type ChatOptions = { apiKey: string; url: string; fetch?: typeof fetch; model?: string };
+type ChatOptions = {
+  apiKey: string;
+  url: string;
+  fetch?: typeof fetch;
+  model?: string;
+  /**
+   * "off" (the default) asks for no reasoning. For the model comparison: "unset" sends no reasoning
+   * setting (a model with no thinking mode refuses "off"), and "low" asks for low effort (models
+   * that can't turn reasoning off).
+   */
+  reasoning?: "off" | "unset" | "low";
+};
 
 export function createChatClient({
   apiKey,
   url,
   fetch: fetchFn = fetch,
   model = ANSWER_MODEL,
+  reasoning = "off",
 }: ChatOptions): ChatClient {
   return {
     async complete({ messages, temperature, maxTokens, jsonSchema }) {
@@ -47,7 +59,8 @@ export function createChatClient({
             temperature,
             max_tokens: maxTokens,
             // Qwen 3 thinks aloud by default; an answer needs no visible reasoning, only time.
-            reasoning: { enabled: false },
+            ...(reasoning === "off" ? { reasoning: { enabled: false } } : {}),
+            ...(reasoning === "low" ? { reasoning: { effort: "low" } } : {}),
             // Only providers that honour every parameter, so the JSON schema is enforced.
             provider: { require_parameters: true },
             ...(jsonSchema

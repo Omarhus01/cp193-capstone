@@ -67,17 +67,20 @@ export async function answerFromPassages({
   passages,
   searchQuery,
   trace,
+  maxTokens = 1500,
 }: {
   chat: ChatClient;
   question: ReaderQuestion;
   passages: RetrievedPassage[];
   searchQuery: string;
   trace: ProviderTrace;
+  /** The reply's token limit. Models that must reason need more room (the model comparison). */
+  maxTokens?: number;
 }): Promise<ProviderOutcome> {
   const reply = await chat.complete({
     messages: buildAnswerMessages(question, passages, searchQuery),
     temperature: 0.2,
-    maxTokens: 1500,
+    maxTokens,
     jsonSchema: { name: "answer", schema: ANSWER_SCHEMA },
   });
   if (!reply.ok) {
