@@ -55,7 +55,7 @@ apps/web/                 Next.js site (npm workspace)
   src/i18n/               next-intl routing, navigation, request config, locale helpers
   src/lib/services/       business logic: auth/ (paths, validation, accounts, requireUserId), surah, terminology,
                           qa (fixed questions per section), review (review steps and tracks), content/ (content file schema, loading, validation,
-                          seed payload), reading/ (surah page view, reading preferences), passages/ (finds a verse's pages
+                          seed payload), reading/ (surah page view, reading preferences, recitation), passages/ (finds a verse's pages
                           in tafsir books; pure, the scripts read the files), ask/ (the one engine for a reader's own
                           question: answer language, verses a question names, checks, verse links, source chips,
                           limits, cache, log), chat/ (saved conversations around it: history, turns, saving),
@@ -74,7 +74,7 @@ apps/web/                 Next.js site (npm workspace)
                           server actions
   src/app/auth/confirm/   email confirmation route (outside the locale prefix)
   src/components/         layout/ (top bar, phone menu, footer, PageLayout with sidebar and aside slots),
-                          surah/ (surah page: sections, word popover, toggles, Q&A panel), chat/ (the conversation: provider,
+                          surah/ (surah page: sections, word popover, toggles, recitation player, Q&A panel), chat/ (the conversation: provider,
                           ask box, turns, answer, Chat page list), auth/ (forms),
                           text/ArabicText
   e2e/fixtures/           content seeded by the surah page e2e tests (placeholder text only)
