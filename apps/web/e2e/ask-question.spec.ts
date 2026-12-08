@@ -111,6 +111,29 @@ test.describe("a logged-in reader", () => {
     expect(await questionReports(user)).toEqual(["[Placeholder report]"]);
   });
 
+  // Verses with no explanation yet are answered from the search alone (ADR 0032).
+  test("gets an answer about verses with no explanation yet", async ({ page }) => {
+    await openLoggedIn(page, user, "/en/surah/2");
+    await page
+      .getByRole("navigation", { name: en.surah.readingSections })
+      .getByRole("link", { name: /^Page 4 · 2:3/ })
+      .click();
+    const panel = page.getByRole("complementary");
+    await expect(panel.getByText(en.qa.unexplained)).toBeVisible();
+    await expect(panel.getByText(en.qa.ask.about.replace("{range}", "2:3"))).toBeVisible();
+
+    const answer = await askInPanel(page, "What do these verses say?");
+    await expect(answer.getByText(en.qa.ask.youAsked.replace("{range}", "2:3"))).toBeVisible();
+    await expect(answer.getByText(en.qa.ask.generated)).toBeVisible();
+    await expect(answer.getByText("[Placeholder answer]")).toBeVisible();
+    // No approved explanation, so both chips come from the search and open the book on Shamela.
+    const chips = answer.getByRole("link", { name: /^Source \d/ });
+    await expect(chips).toHaveCount(2);
+    for (const chip of await chips.all()) {
+      await expect(chip).toHaveAttribute("href", /^https:\/\/shamela\.ws\/book\/\d+\/\d+$/);
+    }
+  });
+
   test("is sent to log in when the session ended before reporting, and nothing is saved", async ({
     page,
   }) => {
