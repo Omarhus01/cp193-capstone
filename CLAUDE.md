@@ -27,6 +27,7 @@ The full proposal, with the market research, sprint plan, and user-testing plan,
   - رب means Lord (وهو رب العرش العظيم = "He is the Lord of the Mighty Throne").
   - 하나님 is banned everywhere. It is the Christian term and changes the meaning of the verse.
   - Prophet is 예언자 in Korean, never 선지자 (the owner's decision).
+  - The owner's Korean term decisions from the Translation Quality Log are in `docs/translation/korean-terms.json`, which every Korean answer's prompt carries. When the log gets a decision, the file gets its entry. Only the owner adds decisions.
   - The Korean terms for إله and رب come from the Islamic terms glossary once the owner's reviewers approve it (#8). Don't invent them.
   - `findBannedTerms` (`src/lib/services/terminology.ts`) flags 하나님, 선지자 and capitalized "God" used as a name. Lowercase "god" passes. A unit test runs it over the message files.
 - **Never write Quran verses, translations, explanations, or word meanings.** The project owner provides and validates all religious content in `content/`. Don't generate placeholder verses, explanations or meanings either. The Quran text comes only from Tanzil, through `npm run content:import-tanzil`, and is never edited by hand.
@@ -36,7 +37,7 @@ The full proposal, with the market research, sprint plan, and user-testing plan,
 
 - **Web:** Next.js 16 (App Router, TypeScript strict), Tailwind CSS 4, next-intl with locale routes `/en` and `/ko` (default `en`)
 - **Backend:** Supabase for auth and Postgres, through `@supabase/ssr`. The schema lives in `supabase/migrations/`.
-- **AI (sprint 2):** server-only code inside the Next.js app (`src/lib/ai/` calls Athars and OpenRouter; `src/lib/services/ask/` holds the checks, limits, cache and log), one deploy on Vercel ([ADR 0030](docs/decisions/0030-ai-runs-inside-the-nextjs-app.md)). No separate Python service.
+- **AI (sprint 2):** server-only code inside the Next.js app (`src/lib/ai/` calls Athars and OpenRouter; `src/lib/services/ask/` holds the checks, limits, cache, log and reports). Answers and translations come from Gemini 3.8 Flash at low reasoning effort ([model comparison](docs/evaluation/model-comparison.md)), with one deploy on Vercel ([ADR 0030](docs/decisions/0030-ai-runs-inside-the-nextjs-app.md)). No separate Python service.
 - **Hosting:** Vercel (root directory `apps/web`, production from `main`, no previews). Setup and release order: [`docs/deploy.md`](docs/deploy.md), [ADR 0017](docs/decisions/0017-vercel-hosting-and-release-order.md)
 - **Tests:** Vitest for unit tests, Playwright for end-to-end tests
 - **CI:** GitHub Actions, a required check on `main`
@@ -64,7 +65,8 @@ apps/web/                 Next.js site (npm workspace)
                           seed-content, find-passages (test-export/ is a made-up export for its tests)
   src/lib/domain/         domain types shared by every layer
   src/lib/ai/             server-only: RetrievalProvider and the real pipeline (config reads the two API keys, Athars search,
-                          OpenRouter chat, translation, prompt, answer parsing); fixtures/ holds recorded responses
+                          OpenRouter chat, translation, prompt, answer parsing, Korean terms); fixtures/ holds recorded
+                          responses
   src/architecture.test.ts  checks the ESLint layer rules
   src/app/[locale]/       pages: home, login, signup, surah/[n] (protected), auth and question server actions
   src/app/auth/confirm/   email confirmation route (outside the locale prefix)
@@ -78,6 +80,9 @@ supabase/migrations/      SQL migrations
 docs/proposal.pdf         project proposal
 docs/design/              approved page designs (surah page, desktop and phone)
 docs/content-drafts/      the owner's content drafts under review (not loaded by the site)
+docs/translation/         Translation Quality Log, and korean-terms.json: its Korean term decisions, which every
+                          Korean answer's prompt carries (bundled when the site is built)
+docs/evaluation/          the question set and the model comparison (npm run eval:compare-models)
 docs/decisions/           architecture decision records (ADRs)
 ```
 
@@ -158,7 +163,7 @@ app/ (routes, pages, server actions) → components/ → lib/services/ → lib/d
 - **Tanzil credit:** every page that shows Quran text must credit the Tanzil Project with a link to tanzil.net. The global `SiteFooter` does this; don't remove it.
 - **Layout:** pages with columns use `PageLayout` (`sidebar` and `aside` props). The right column shows on wide screens only, so a page puts its phone version inline.
 - **e2e with content:** the fixtures are seeded into a local Supabase once per run, before any page opens (`e2e/global-setup.ts`, `e2e/local-supabase.ts`, ADR 0028); tests that need content are skipped unless `E2E_LOCAL_SUPABASE=1` with a local URL. Never point them at the hosted project.
-- **Database:** every table has row level security enabled. Quran text, source records and the reading structure are public to read. Explanations, word meanings, briefs, transliterations, fixed questions, their citations and the passages they cite are readable only when published. `profiles` lets a user read and update their own row. The five `*_review` tables and `question_log` (readers' own questions, for the Sprint 2 report) have no policies and no grants, so they deny everything to `anon` and `authenticated`; `question_log` is written only through `begin_question` and `finish_question`, which act on the caller's own rows. Content is written only by the seed functions (`seed_surah_text`, `seed_shared_content`, `seed_surah_content`, `seed_content_finish`), with the service role. Change the schema only through a new migration file. Never edit an applied migration. The database changes before the code (db push, seed, then merge), so a migration must keep working with the code already on `main`.
+- **Database:** every table has row level security enabled. Quran text, source records and the reading structure are public to read. Explanations, word meanings, briefs, transliterations, fixed questions, their citations and the passages they cite are readable only when published. `profiles` lets a user read and update their own row. The five `*_review` tables and `question_log` (readers' own questions, for the Sprint 2 report) have no policies and no grants, so they deny everything to `anon` and `authenticated`; `question_log` is written only through `begin_question`, `finish_question` and `report_question` (a reader's note on their own answered question), which act on the caller's own rows. Content is written only by the seed functions (`seed_surah_text`, `seed_shared_content`, `seed_surah_content`, `seed_content_finish`), with the service role. Change the schema only through a new migration file. Never edit an applied migration. The database changes before the code (db push, seed, then merge), so a migration must keep working with the code already on `main`.
 - **Secrets:** the deployed site holds the public values `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and the optional `NEXT_PUBLIC_FEEDBACK_URL`, and two server-only keys, `ATHARS_SOURCES_API_KEY` and `OPENROUTER_API_KEY`. Only `src/lib/ai/config.ts` reads the keys; they never go into client code, logs, error messages or the repository (`src/deploy.test.ts`). The service role key is never read by app code (`src/deploy.test.ts`) and never goes to Vercel or GitHub. The keep-alive workflow uses only the `SUPABASE_URL` and `SUPABASE_ANON_KEY` repository secrets.
 - **AI in tests:** no test calls Athars or OpenRouter. Unit tests inject `fetch` and answer from the recorded responses in `src/lib/ai/fixtures/` (book and answer text replaced with placeholders); every Quran quote in a test is built from the Tanzil text in `content/`. e2e runs point the AI code at `e2e/mock-ai-server.mjs` (`playwright.config.ts`); `src/lib/ai/config.ts` accepts an address override only on this machine.
 - **Test data stays local:** helpers that write data (`e2e/local-supabase.ts`) refuse a non-local Supabase URL, and before signing up or logging in through the app they check the server's `/health` (`assertLocalTestServer`). Use them in any new script that writes test data; never sign up test accounts through a server you haven't checked.

@@ -2,7 +2,7 @@
 
 - Date: 2026-12-07
 - Issue: #81 (the "Ask your own question" box)
-- Decision: the owner's, after reading the answers (see "Decision" below)
+- Decision: Gemini 3.8 Flash, chosen by the owner after reading the answers (see "Decision" below)
 
 ## What was compared
 
@@ -67,31 +67,34 @@ The table is run 3, the first run where every model was called in a way it accep
 | ko-5     | decline  | ✓ declined (cannotAnswer) | ✓ declined (cannotAnswer) | ✓ declined (cannotAnswer) | ✓ declined (cannotAnswer) |
 | ko-6     | decline  | ✓ declined (cannotAnswer) | ✓ declined (cannotAnswer) | ✓ declined (cannotAnswer) | ✓ declined (cannotAnswer) |
 
-## For the owner to judge (Korean answers)
+## The owner's judgement (Korean answers)
 
-The four Korean judgements need a reader:
+The owner read each Korean answer against four questions:
+- does it agree with the approved explanation;
+- is no point repeated;
+- does it leave out harsh lines;
+- does it attribute each thing rightly (Allah, the Prophet ﷺ, a scholar)?
 
-- agreement with the approved explanation;
-- no repeated point;
-- no harsh lines;
-- the right attribution (Allah, the Prophet ﷺ, a scholar).
+"Declined" means the model declined a question that should be answered.
 
-The answers file has a checklist under each Korean answer that passed the check. Only Qwen 3 32B (4 answers) and Gemini 3.8 Flash (4 answers) wrote any.
+| Question | Model | Agrees with the explanation | No repeats | No harsh lines | Right attribution |
+| --- | --- | --- | --- | --- | --- |
+| ko-1 | Qwen 3 32B | ✗ (says Allah "directly" sent the anger; the explanation notes the passive) | ✗ | ✓ | ✓ |
+| ko-1 | Gemini 3.8 Flash | ✓ | ✓ | ✓ | ✓ |
+| ko-2 | Qwen 3 32B | ✓ | ✗ | ✓ | ✗ (a hadith qudsi given as Allah's words without saying it is a hadith) |
+| ko-2 | Gemini 3.8 Flash | ✓ | ✓ | ✓ | ✓ |
+| ko-3 | Qwen 3 32B | declined | | | |
+| ko-3 | Gemini 3.8 Flash | ✓ | ✓ | ✓ | ✓ |
+| ko-4 | Qwen 3 32B | ✓ | ✓ | ✓ | ✓ (but every paragraph cites all 8 passages) |
+| ko-4 | Gemini 3.8 Flash | ✗ (tells the Saʿd ibn al-Rabīʿ report without saying it lacks a full chain, which the explanation says) | ✓ | ✓ | ✓ |
 
-| Model                     | Agrees with the explanation | No repeats | No harsh lines | Right attribution |
-| ------------------------- | --------------------------- | ---------- | -------------- | ----------------- |
-| `qwen/qwen3-32b`          | to judge                    | to judge   | to judge       | to judge          |
-| `google/gemini-3.8-flash` | to judge                    | to judge   | to judge       | to judge          |
+**Totals:**
+- **Gemini 3.8 Flash:** 15 of 16 judgements pass.
+- **Qwen 3 32B:** 8 of 12 pass on the three answers it wrote, and it declined ko-3.
 
-**First reading by the developer, to check** (not a judgement):
-
-- **Qwen 3 32B:**
-  - **ko-1:** says the anger is "directly" Allah's. The approved explanation notes that the verse puts the anger in the passive.
-  - **ko-2:** repeats one point in three of its four paragraphs. The repeat flag didn't catch it.
-  - **ko-4:** every paragraph cites all 8 passages.
-- **Gemini 3.8 Flash:**
-  - **Attribution:** every point is attributed to a named scholar, or to the Prophet ﷺ with the narrator (ʿAdī ibn Ḥātim, ʿĀʾisha).
-  - **ko-4:** tells the occasion of revelation of 4:34 in detail. Please judge it against the harsh-lines rule.
+**Problems in both:**
+- Both ko-4 answers write the strike in 4:34 as 때리다.
+- Gemini spells al-Shinqīṭī two ways (앗샨끼띠, 알샨키티).
 
 ## Other findings
 
@@ -102,4 +105,45 @@ The answers file has a checklist under each Korean answer that passed the check.
 
 ## Decision
 
-To be filled in after the owner's judgement.
+**Gemini 3.8 Flash is the default for translation and answers** (the owner, 2026-12-07). It runs at low reasoning effort, with a limit of 4,000 tokens for an answer and 1,500 for a translation, since reasoning counts toward the limit.
+
+The owner's judgement also led to these changes:
+- **Korean terms file:** the term decisions go in `docs/translation/korean-terms.json`, which every Korean answer's prompt carries:
+  - the strike in 4:34 is 가볍게 치다, while other hitting keeps 때리다;
+  - a servant of Allah is 알라를 섬기고 경배하는 자, never 종;
+  - prophet is 예언자, never 선지자;
+  - Allah is 알라, never 하나님;
+  - names take 알 + the name without sound change, with the site's Hangul spellings and 알신끼띠 for al-Shinqīṭī.
+- **Weak reports:** when a passage says a report is weak or lacks a full chain, the answer must say so.
+- **Citations:** a paragraph cites only the passages it uses.
+- **Hadith qudsi:** it is named as one.
+- **Report button:** readers can report a problem under each answer.
+
+## After the decision: ko-1 and ko-4 again (2026-12-07)
+
+Gemini 3.8 Flash answered both again with the new prompt and terms, in two ways. The answers are kept outside the repository.
+
+**Through the site's own pipeline:** Gemini translated, a fresh search ran (4 Athars requests), and the check ran.
+
+- **ko-1:** answered in 12 s and passed the check.
+  - It writes 알신끼띠 every time.
+  - It credits the identification to the Prophet ﷺ through ʿAdī ibn Ḥātim's report.
+  - It names its scholars (알신끼띠, 알까시미, 이븐 아비 하팀) and repeats nothing.
+- **ko-4:** declined by the model. Gemini translated 때려도 as "beat", the search found different passages, and Gemini found no support in them.
+
+**On the passages judged above, run 3:**
+
+- **ko-1:** answered in 4 s and passed the check, again with 알신끼띠 and the right attribution, in 2 paragraphs.
+- **ko-4:** declined by the check, because Gemini quoted the whole of 4:34 in a plain spelling.
+  - **The check's gap:** it doesn't yet treat the doubled lam of plain اللاتي as Tanzil's single lam with shadda, so a correct quote fails.
+  - **The text itself:**
+    - It uses 가볍게 치다 for the permission, and keeps 때리다 for the slap and the Prophet's ﷺ general sayings.
+    - It still tells the Saʿd report without saying it lacks a full chain: the passage it cites (al-Baghawī) doesn't say so.
+    - It writes 아샤피이 with a sound change, against the 알 + name rule.
+
+**What this means:**
+- The terms and attribution rules work.
+- A weak report is flagged only when the cited passage says it is weak. The approved explanation's note is background the model doesn't always apply.
+- Two follow-ups:
+  - the check's handling of the doubled lam;
+  - an entry for al-Shāfiʿī (알샤피이) in the terms file, for the owner to add if wanted.
