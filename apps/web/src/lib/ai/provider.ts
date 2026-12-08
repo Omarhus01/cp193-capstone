@@ -17,6 +17,9 @@ import { searchQueryFor } from "./translate";
  * searches, the kept passages, and the model's answer from them only, as a draft for the check
  * step.
  */
+/** The answer's token limit: the model's low-effort reasoning counts toward it (ADR 0031). */
+export const ANSWER_MAX_TOKENS = 4000;
+
 export function createRetrievalProvider({
   athars,
   chat,
@@ -67,14 +70,14 @@ export async function answerFromPassages({
   passages,
   searchQuery,
   trace,
-  maxTokens = 1500,
+  maxTokens = ANSWER_MAX_TOKENS,
 }: {
   chat: ChatClient;
   question: ReaderQuestion;
   passages: RetrievedPassage[];
   searchQuery: string;
   trace: ProviderTrace;
-  /** The reply's token limit. Models that must reason need more room (the model comparison). */
+  /** The reply's token limit, reasoning included. */
   maxTokens?: number;
 }): Promise<ProviderOutcome> {
   const reply = await chat.complete({

@@ -18,7 +18,7 @@ import type { VerseText } from "@/lib/domain/content";
 import type { ProviderOutcome, ReaderQuestion, RetrievedPassage } from "@/lib/domain/qa";
 import { createAtharsClient, mergePassages } from "@/lib/ai/athars";
 import { readAiConfig } from "@/lib/ai/config";
-import { ANSWER_MODEL, createChatClient } from "@/lib/ai/openrouter";
+import { createChatClient } from "@/lib/ai/openrouter";
 import { answerFromPassages } from "@/lib/ai/provider";
 import { searchQueryFor } from "@/lib/ai/translate";
 import { checkDraft, type CheckResult } from "@/lib/services/ask/check";
@@ -44,7 +44,7 @@ import {
  * within the site's 1,500 tokens, used them all on it; they get low effort and 4,000 tokens.
  */
 const MODELS = [
-  { id: ANSWER_MODEL, input: 0.08, output: 0.28, reasoning: "off", maxTokens: 1500 },
+  { id: "qwen/qwen3-32b", input: 0.08, output: 0.28, reasoning: "off", maxTokens: 1500 },
   {
     id: "qwen/qwen3-235b-a22b-2507",
     input: 0.14,
@@ -111,7 +111,13 @@ function observedFetch(log: Usage[]): typeof fetch {
 }
 
 const athars = createAtharsClient({ apiKey: config.atharsKey, url: config.atharsUrl });
-const translator = createChatClient({ apiKey: config.openRouterKey, url: config.openRouterUrl });
+// The baseline translates, as in the comparison of 2026-12-07.
+const translator = createChatClient({
+  apiKey: config.openRouterKey,
+  url: config.openRouterUrl,
+  model: "qwen/qwen3-32b",
+  reasoning: "off",
+});
 const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
 type Prepared = {

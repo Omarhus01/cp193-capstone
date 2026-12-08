@@ -11,7 +11,7 @@ const request = {
 };
 
 describe("the OpenRouter chat client", () => {
-  it("asks Qwen 3 32B with the key, reasoning off and strict providers", async () => {
+  it("asks Gemini 3.8 Flash with the key, low reasoning effort and strict providers", async () => {
     const { fetch, calls } = fakeFetch(() => recordedReply("hi"));
     await createChatClient({ apiKey: "test-key", url: URL_, fetch }).complete(request);
     expect(calls[0].url).toBe(URL_);
@@ -21,9 +21,10 @@ describe("the OpenRouter chat client", () => {
       messages: request.messages,
       temperature: 0.2,
       max_tokens: 100,
-      reasoning: { enabled: false },
+      reasoning: { effort: "low" },
       provider: { require_parameters: true },
     });
+    expect(ANSWER_MODEL).toBe("google/gemini-3.8-flash");
   });
 
   it("sends no reasoning setting when asked, for models that refuse to turn it off", async () => {
@@ -37,8 +38,8 @@ describe("the OpenRouter chat client", () => {
     }).complete(request);
     expect(calls[0].body).not.toHaveProperty("reasoning");
 
-    await createChatClient({ apiKey: "k", url: URL_, fetch, reasoning: "low" }).complete(request);
-    expect(calls[1].body).toMatchObject({ reasoning: { effort: "low" } });
+    await createChatClient({ apiKey: "k", url: URL_, fetch, reasoning: "off" }).complete(request);
+    expect(calls[1].body).toMatchObject({ reasoning: { enabled: false } });
     expect(calls[0].body).toMatchObject({
       model: "other/model",
       provider: { require_parameters: true },

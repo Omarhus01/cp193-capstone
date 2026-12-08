@@ -4,6 +4,9 @@ import type { ChatClient } from "./openrouter";
 /** Hangul syllables and letters. */
 const HANGUL = /[ᄀ-ᇿ㄰-㆏가-힯]/;
 
+/** The translation's token limit, reasoning included. */
+export const TRANSLATION_MAX_TOKENS = 1500;
+
 export function containsHangul(text: string): boolean {
   return HANGUL.test(text);
 }
@@ -32,7 +35,8 @@ export async function searchQueryFor(chat: ChatClient, question: string): Promis
       { role: "user", content: question },
     ],
     temperature: 0,
-    maxTokens: 300,
+    // Room for the model's low-effort reasoning, which counts toward the limit, and the question.
+    maxTokens: TRANSLATION_MAX_TOKENS,
   });
   if (!result.ok) {
     return result;

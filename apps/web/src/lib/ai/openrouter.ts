@@ -1,8 +1,12 @@
 import "server-only";
 import { z } from "zod";
 
-/** The model that translates questions and writes answers: Qwen 3 32B, through OpenRouter. */
-export const ANSWER_MODEL = "qwen/qwen3-32b";
+/**
+ * The model that translates questions and writes answers: Gemini 3.8 Flash, through OpenRouter,
+ * chosen by the owner from the model comparison (docs/evaluation/model-comparison.md, ADR 0031).
+ * It can't turn reasoning off, so it reasons at low effort, and its replies get more tokens.
+ */
+export const ANSWER_MODEL = "google/gemini-3.8-flash";
 
 const CHAT_TIMEOUT_MS = 45_000;
 
@@ -32,9 +36,9 @@ type ChatOptions = {
   fetch?: typeof fetch;
   model?: string;
   /**
-   * "off" (the default) asks for no reasoning. For the model comparison: "unset" sends no reasoning
-   * setting (a model with no thinking mode refuses "off"), and "low" asks for low effort (models
-   * that can't turn reasoning off).
+   * "low" (the default) asks for low reasoning effort: Gemini 3.8 Flash can't turn reasoning off.
+   * For the model comparison: "off" asks for none (Qwen 3 32B), and "unset" sends no reasoning
+   * setting (a model with no thinking mode refuses "off").
    */
   reasoning?: "off" | "unset" | "low";
 };
@@ -44,7 +48,7 @@ export function createChatClient({
   url,
   fetch: fetchFn = fetch,
   model = ANSWER_MODEL,
-  reasoning = "off",
+  reasoning = "low",
 }: ChatOptions): ChatClient {
   return {
     async complete({ messages, temperature, maxTokens, jsonSchema }) {
@@ -58,7 +62,6 @@ export function createChatClient({
             messages,
             temperature,
             max_tokens: maxTokens,
-            // Qwen 3 thinks aloud by default; an answer needs no visible reasoning, only time.
             ...(reasoning === "off" ? { reasoning: { enabled: false } } : {}),
             ...(reasoning === "low" ? { reasoning: { effort: "low" } } : {}),
             // Only providers that honour every parameter, so the JSON schema is enforced.

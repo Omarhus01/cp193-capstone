@@ -9,7 +9,7 @@ export type { RetrievalProvider } from "./retrieval";
 export { ANSWER_MODEL } from "./openrouter";
 
 /**
- * The provider for questions a reader types (ADR 0030): Athars search and Qwen 3 32B on OpenRouter.
+ * The provider for questions a reader types (ADR 0030): Athars search and Gemini 3.8 Flash on OpenRouter.
  * The fixed questions and their answers are stored content and don't go through it
  * (lib/services/qa.ts, ADR 0018).
  */
