@@ -54,7 +54,7 @@ describe("the answer rules", () => {
     expect(rules).toContain("Leave out harsh or extreme lines");
     expect(rules).toContain("Do not mention that anything was left out");
     expect(rules).toContain('"answerable": false');
-    expect(rules).toContain("﴿…﴾ (1:6)");
+    expect(rules).toContain("﴿the Arabic words of the verse﴾ (1:6)");
   });
 });
 

@@ -56,7 +56,7 @@ export function answerRules(language: ReaderQuestion["language"]): string {
     '4. الله is a name: write "Allah" in English and 알라 in Korean. Never write "God" for Allah, and never write 하나님. إله means a god or deity (lowercase "god" in English). رب means Lord.',
     "5. After every mention of the Prophet Muhammad, write ﷺ.",
     "6. Leave out harsh or extreme lines from the passages. Do not mention that anything was left out.",
-    "7. Quote the Quran only in Arabic, between ﴿ and ﴾, followed by the verse number in brackets, for example ﴿…﴾ (1:6). Copy the words from the verse text given when you quote these verses. Write no other Arabic sentences; a single Arabic word is fine.",
+    "7. Quote the Quran only in Arabic, between ﴿ and ﴾, followed by the verse number in brackets, like this: ﴿the Arabic words of the verse﴾ (1:6), or (1:6-7) for a quote over two verses. Quote whole words, with nothing left out in the middle: no ellipsis. Copy the words from the verse text given when you quote these verses. Write no other Arabic sentences; a single Arabic word is fine.",
   ].join("\n");
 }
 
