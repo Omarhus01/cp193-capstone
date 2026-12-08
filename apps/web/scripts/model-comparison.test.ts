@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { ProviderOutcome } from "@/lib/domain/qa";
 import type { ExplanationsFile } from "@/lib/services/content/schema";
-import { approvedExplanation } from "@/lib/services/ask/explanation";
+import { approvedExplanation, citedPassageIds } from "@/lib/services/ask/explanation";
 import {
   bareSalawat,
   contentFromFile,
+  passagesFromFile,
   possibleRepeats,
   scoreAnswer,
   summarize,
@@ -130,6 +131,58 @@ describe("contentFromFile", () => {
       { text: "[related]", english: null, verse: "4:69" },
     ]);
     expect(approvedExplanation(content, { surah: 1, from: 5, to: 5 }, "en")).toEqual([]);
+  });
+
+  it("keeps each point's citations, so the cited passages can be found", () => {
+    const file = {
+      explanations: [
+        {
+          id: "e",
+          kind: "reading_section",
+          span: { from: "1:6", to: "1:7" },
+          parts: {
+            wordMeanings: [],
+            background: [],
+            context: [
+              { en: "[a]", ko: null, citations: ["p1", { passage: "p2", quoting: "[narrator]" }] },
+            ],
+            connectedVerses: [],
+          },
+          contextLinks: [],
+          status: "published",
+          history: [],
+        },
+      ],
+    } as unknown as ExplanationsFile;
+    expect(citedPassageIds(contentFromFile(file), { surah: 1, from: 6, to: 7 })).toEqual([
+      "p1",
+      "p2",
+    ]);
+  });
+});
+
+describe("passagesFromFile", () => {
+  it("gives each passage its source and its verse as a reference", () => {
+    const source = {
+      id: "book",
+      titleAr: null,
+      titleEn: "[Placeholder book]",
+      author: "[Placeholder author]",
+      edition: null,
+      type: "tafsir" as const,
+    };
+    const passage = {
+      id: "book-1",
+      volume: null,
+      page: null,
+      verse: "2:5",
+      textAr: null,
+      summary: { en: null, ko: null },
+      url: null,
+    };
+    expect(passagesFromFile({ $schema: "x", source, passages: [passage] })).toEqual([
+      { ...passage, source, verse: { surah: 2, ayah: 5 } },
+    ]);
   });
 });
 

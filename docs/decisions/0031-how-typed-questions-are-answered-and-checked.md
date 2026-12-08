@@ -30,7 +30,9 @@ Twelve live searches on 2026-12-07 showed:
    - the Tanzil text of the verses;
    - the question;
    - when the section has a published explanation, that explanation as approved background: the points the page shows (Meaning, Background, Related verses), in the page language, with the English after each point on Korean pages;
-   - the passages, labelled P1–P8 and cut to 2,000 characters each;
+   - the passages, each cut to 2,000 characters:
+     - first, when the section has a published explanation, the passages its points cite, labelled P1, P2…. Each one's text is its stored Arabic excerpt and summary, when it has them, and the approved points that cite it: the project's reviewed reading of that passage. Most passages in `content/sources/` store no text, so for many sections the points are all the model reads of them;
+     - then the search's passages, labelled after them;
    - for a Korean answer, every Korean term decision in `docs/translation/korean-terms.json`.
      - **Each entry:** the Arabic word, where it applies, the Korean to use, the Korean never to use, and why.
      - **Examples:** the strike in 4:34 is 가볍게 치다, a servant of Allah is 알라를 섬기고 경배하는 자, a prophet is 예언자, and the name spellings.
@@ -40,9 +42,9 @@ Twelve live searches on 2026-12-07 showed:
    - answer only from the passages, in the page language;
    - cite a passage for every paragraph, and only the passages that paragraph uses;
    - say who said each thing: the Quran is Allah's words; a hadith is the Prophet's ﷺ, with the narrator when the passage names one; a hadith qudsi is named as one; anything else is the scholar's. Never attribute a hadith or a scholar's words to Allah;
-   - when a passage says a report is weak or lacks a full chain, say so;
+   - when the approved explanation or a passage says a report is weak or lacks a full chain, say so;
    - make each point once, without repeating it across paragraphs;
-   - when it has the approved explanation: don't contradict it, and don't cite it (every statement still cites the passages, which are the reader's sources);
+   - when it has the approved explanation: don't contradict it (leaving out its note that a report is weak counts as contradicting it), and don't cite the explanation itself; its passages can be cited like the others;
    - follow the terms rule ([decision record: terms follow the Arabic word](0008-terms-follow-the-arabic-word.md)): Allah, never "God" or 하나님;
    - write ﷺ after the Prophet, always with his name or title before it;
    - quote the Quran only in Arabic, as ﴿…﴾ (s:v);
@@ -53,7 +55,7 @@ Twelve live searches on 2026-12-07 showed:
    - a citation isn't one of the passages retrieved;
    - `findBannedTerms` finds a banned term;
    - a Quran quote isn't a run of whole words of the verse it names, in the Tanzil text from `content/` (as seeded into the database).
-     - Quotes are compared on their consonants, so plain and Uthmani spellings agree.
+     - Quotes are compared on their consonants, so plain and Uthmani spellings agree. Tatweel is ignored, and a letter written twice in a row counts once, since plain spelling writes out a doubled letter (اللاتي, الليل) that Tanzil writes once with a shadda.
      - Two or more Arabic words outside quote marks must match a verse the same way.
      - A quote of a verse that isn't in the database can't be checked, so it is declined.
 6. **Show.**
@@ -93,10 +95,16 @@ Twelve live searches on 2026-12-07 showed:
 - **Every answer is checkable.** Every answer the reader sees cites retrieved passages that open on Shamela. Its Quran quotes are Tanzil's text, and it has passed the terms rule.
 - **Declines are safe but sometimes avoidable.** The checks decline rather than show a doubtful answer, so some good answers are declined. The log keeps each decline's reason, so the rate can be measured and the prompt or checks adjusted.
 - **What the checks can't see:** wrong claims that cite a real passage, a translation of a verse in the model's own words, and the choice of what counts as "harsh or extreme". The sources and the "not reviewed" label are the reader's protection there. The Sprint 2 user tests and the model comparison in #10 look at answer quality.
-- **The approved explanation steers, but doesn't source.** An answer about a section with a published explanation is meant to agree with what the owner wrote and reviewed, while its chips still point only to book passages. Nothing checks the agreement automatically: in a live run, a Korean answer still attributed to Allah what the approved explanation reports from the Prophet ﷺ. Sections without a published explanation are answered from the passages alone.
+- **The approved explanation steers, and its books are sources.**
+  - **Agreement:** an answer about a section with a published explanation is meant to agree with what the owner wrote and reviewed. Nothing checks this automatically: in a live run, a Korean answer still attributed to Allah what the approved explanation reports from the Prophet ﷺ.
+  - **Chips:** the passages the explanation cites are given to the model, so an answer can cite them, and their chips are the same source records the surah page shows.
+  - **The cost:** a cited passage stands for what the owner's points say of it, which the owner reviewed against the book, rather than for text the model read itself.
+  - **Sections without a published explanation** are answered from the search's passages alone.
+  - **Overlap:** a search result can be the same book as an approved passage, sometimes another edition, and then both appear as chips.
 - **Leaving out harsh lines means omitting without saying so.** Readers who open the sources may find lines the answer didn't mention. This record states the rule, so it is known to anyone reviewing the project.
 - **Cost of one question:** two Athars requests and one or two model requests. With Gemini 3.8 Flash that is about $9 per 1,000 questions, against about $1 with Qwen 3 32B. An answer took 2–7 seconds in the comparison, plus the search and the translation, so the surah page allows a server action 60 seconds.
 - **The terms file is read when the site is built.** `docs/translation/korean-terms.json` is outside the app's folder. Vercel builds with the files outside the root directory included, so a change to it reaches readers with the next deploy.
-- **A weak report is flagged when the cited passage says it is weak.** If only the approved explanation says so, the model doesn't always apply it: a rerun of the 4:34 question still told the Saʿd ibn al-Rabīʿ report without the note.
+- **Weak reports:** the rule now names the approved explanation as well as the passages. Before that change, a rerun of the 4:34 question told the Saʿd ibn al-Rabīʿ report without the note. The rerun after it didn't mention the report, so the rule is in the prompt but not yet seen working in an answer.
+- **An ended session:** if a reader's session ends while the page is open, sending a question or a report takes them to the login page, then back to the surah. The proxy lets form requests through to the server action, which checks the session itself.
 - **The limits depend on the database.** If the log can't be written, the question isn't sent to the search.
 - **Before merging:** the two migrations (the question log, then the reports) must be pushed to the hosted database (database first, then the code), and the two keys must be set in Vercel.

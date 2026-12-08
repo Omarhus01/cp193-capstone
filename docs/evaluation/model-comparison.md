@@ -144,6 +144,33 @@ Gemini 3.8 Flash answered both again with the new prompt and terms, in two ways.
 **What this means:**
 - The terms and attribution rules work.
 - A weak report is flagged only when the cited passage says it is weak. The approved explanation's note is background the model doesn't always apply.
-- Two follow-ups:
+- Two follow-ups, both since done (below):
   - the check's handling of the doubled lam;
-  - an entry for al-Shāfiʿī (알샤피이) in the terms file, for the owner to add if wanted.
+  - an entry for al-Shāfiʿī (알샤피이) in the terms file.
+
+## Follow-ups, and ko-1 and ko-4 once more (2026-12-07)
+
+**Changes after the owner read the rerun:**
+
+- **The approved explanation's own passages are given to the model,** before the search's, so an answer can cite them. Their chips are the surah page's source records.
+  - **What the model reads for each:** its stored excerpt and summary, and the approved points that cite it.
+  - **The scale:** 1:6–7 cites 5 passages; 4:34 cites 25.
+- **Weak reports:** when the approved explanation says a report is weak or lacks a full chain, the answer must say so too.
+- **Names:** 알샤피이 is in the terms file. Names with al- always start with 알, with no sound change.
+- **The quote check** ignores tatweel and counts a doubled letter once. Gemini's plain-spelling quote of 4:34 now passes.
+- **An ended session:** a reader whose session ended is sent to log in instead of seeing an error page.
+
+**Rerun:** both questions went through the full pipeline (Gemini translation, the search, the approved passages, the answer, the check). The answers are kept outside the repository.
+
+- **ko-1:** answered in 11 s and passed the check, from 5 approved passages and 8 searched ones.
+  - **Content:** it gives the identification as the Prophet's ﷺ, through ʿAdī ibn Ḥātim's report, and al-Shinqīṭī's explanation of the two traits.
+  - **Chips:** three of its four sources are the explanation's own books (Ibn ʿUthaymīn, Ibn Kathīr, al-Shinqīṭī).
+  - **Overlap:** the fourth is another edition of al-Shinqīṭī from the search.
+- **ko-4:** answered in 14 s and passed the check, from 25 approved passages and 8 searched ones. Its 4:34 quote is shown in Tanzil's words.
+  - **Content:**
+    - the steps of the verse are in order, and the husband stops at the lightest one that works;
+    - the strike is 가볍게 치다, with a siwāk, never injuring and never on the face;
+    - the Prophet ﷺ never struck a woman (ʿĀʾisha's report), and his sayings against hitting.
+  - **Chips:** seven of its eight sources are the explanation's own books.
+  - **The Saʿd ibn al-Rabīʿ report doesn't appear,** so the weak-chain rule wasn't exercised.
+  - **때리다:** it appears only for hitting in general: "doesn't mean hitting hard", and the Prophet's ﷺ never hitting. That is the owner's to judge against the 가볍게 치다 rule.

@@ -2,11 +2,16 @@
 // docs/evaluation/model-comparison.md): the question set, the approved explanation read from the
 // content files, and the automatic scores. The owner judges the rest by reading the answers.
 import { z } from "zod";
-import type { SurahContent } from "@/lib/domain/content";
+import type { Citation, Passage, SurahContent } from "@/lib/domain/content";
 import type { DraftParagraph, ProviderOutcome } from "@/lib/domain/qa";
 import type { CheckResult } from "@/lib/services/ask/check";
 import { findBannedTerms } from "@/lib/services/terminology";
-import type { ExplanationsFile } from "@/lib/services/content/schema";
+import {
+  readCitation,
+  type CitationEntry,
+  type ExplanationsFile,
+  type SourceFile,
+} from "@/lib/services/content/schema";
 import { parseSpan } from "@/lib/services/content/spans";
 
 export const questionSetSchema = z.object({
@@ -26,8 +31,8 @@ export type EvalQuestion = z.infer<typeof questionSetSchema>["questions"][number
 
 /**
  * The published reading sections of an explanations.json file, in the shape getSurahContent gives
- * them (only what approvedExplanation reads), so the comparison gives each model the same approved
- * explanation the site would.
+ * them (only what approvedExplanation and approvedPassages read), so a run gives the model the
+ * same approved explanation, and the same cited passages, the site would.
  */
 export function contentFromFile(file: ExplanationsFile): SurahContent {
   const sections = file.explanations
@@ -37,9 +42,17 @@ export function contentFromFile(file: ExplanationsFile): SurahContent {
       if (!span) {
         return [];
       }
-      const item = ({ en, ko }: { en: string | null; ko: string | null }) => ({
+      const item = ({
+        en,
+        ko,
+        citations,
+      }: {
+        en: string | null;
+        ko: string | null;
+        citations: CitationEntry[];
+      }) => ({
         text: { en, ko },
-        citations: [],
+        citations: citations.map(toCitation),
       });
       return [
         {
@@ -65,6 +78,23 @@ export function contentFromFile(file: ExplanationsFile): SurahContent {
       ];
     });
   return { readingSections: sections } as unknown as SurahContent;
+}
+
+function toCitation(entry: CitationEntry): Citation {
+  const { passage, quoting } = readCitation(entry);
+  return { passageId: passage, quoting };
+}
+
+/** A sources/<id>.json file's passages as the records getPassages returns. */
+export function passagesFromFile({ source, passages }: SourceFile): Passage[] {
+  return passages.map(({ verse, ...passage }) => {
+    const [surah, ayah] = verse ? verse.split(":").map(Number) : [];
+    return {
+      ...passage,
+      source: { ...source },
+      verse: verse ? { surah, ayah } : null,
+    };
+  });
 }
 
 /** What the reader would get. "failed": the model couldn't be reached or refused the request. */
