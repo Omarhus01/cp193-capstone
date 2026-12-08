@@ -7,6 +7,9 @@ import type { AuthErrorKey } from "./validation";
 /** The logged-in user's id, or null. For Server Components; render them inside <Suspense>. */
 export const getCurrentUserId = authData.getCurrentUserId;
 
+/** The logged-in user's id, or null. For Server Actions. */
+export const getActionUserId = authData.getActionUserId;
+
 /** Logs in. Returns the error to show, or null on success. */
 export async function logInWithPassword(credentials: Credentials): Promise<AuthErrorKey | null> {
   const result = await authData.signInWithPassword(credentials);

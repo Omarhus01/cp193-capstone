@@ -22,6 +22,16 @@ export async function getCurrentUserId(): Promise<string | null> {
   return data?.claims.sub ?? null;
 }
 
+/**
+ * Returns the logged-in user's id, or null, for a Server Action. The JWT is verified, as above;
+ * an action always runs for a real request, so there is no prerender to wait for.
+ */
+export async function getActionUserId(): Promise<string | null> {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  return data?.claims.sub ?? null;
+}
+
 /** Logs in with email and password. On failure, returns Supabase's error code. */
 export async function signInWithPassword(
   credentials: Credentials,
