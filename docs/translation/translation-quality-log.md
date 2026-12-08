@@ -112,7 +112,7 @@ One row per tester note on wording. This is the record of which translation read
 | Date | Verse | Arabic | Our Korean | Tester suggestion | Testers | Why | Decision |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Nov 2026 | Al-Fātiḥa, all | whole text | First draft | Rewrite in natural Korean order and wording | 1 | Read like English sentences | Done: second draft |
-| Nov 2026 | 4:34 | واضربوهنّ | 때리다 | 가볍게 치다 | 3 of 4 | Too strong for a strike that may not injure | Change to 가벼게 치다 (Omar, Nov 28) |
+| Nov 2026 | 4:34 | واضربوهنّ | 때리다 | 가볍게 치다 | 3 of 4 | Too strong for a strike that may not injure | Change to 가볍게 치다 (Omar, Nov 28) |
 | Nov 2026 | check the form | عبد | 종 | 섬기는 자 | 1 | 종 reads as slave | Change to 알라를 섬기고 경배하는 자 (Omar, Nov 28) |
 | Nov 2026 | Al-Fātiḥa, 4:34 | word pronunciation | Word Hangul differs from verse Hangul | Match the verse pronunciation | check the form | Confusing to read both | Decided Dec 7: five spellings follow the verse line (깟왐, 릴라히, 마알리크 / 말리크, 시라딸, 알함드); a word quoted on its own keeps its dictionary form |
 
