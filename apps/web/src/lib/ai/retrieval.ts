@@ -1,3 +1,4 @@
+import "server-only";
 import type { QaResult, Question } from "@/lib/domain/qa";
 
 /**

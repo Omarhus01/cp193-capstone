@@ -1,3 +1,4 @@
+import "server-only";
 import { createMockRetrievalProvider } from "./mock-retrieval";
 import type { RetrievalProvider } from "./retrieval";
 

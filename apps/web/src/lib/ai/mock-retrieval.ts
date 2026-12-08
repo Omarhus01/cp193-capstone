@@ -1,3 +1,4 @@
+import "server-only";
 import type { PreparedAnswer } from "@/lib/domain/qa";
 import type { RetrievalProvider } from "./retrieval";
 
