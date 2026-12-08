@@ -73,6 +73,9 @@ const point = (label: string, citations: ItemEntry["citations"]): ItemEntry => (
 /** The name the fixture's quoting citations give. */
 export const FIXTURE_NARRATOR = "[Fixture narrator]";
 
+/** Surah 63's English name: one word too wide for a phone with large text. */
+export const LONG_SURAH_NAME = "[Fixturesurahwithaverylongname]";
+
 /** How many fixed questions surah 2's first section has, like al-Baqara 2:1–5. */
 export const S2_QUESTION_COUNT = 11;
 
@@ -98,6 +101,10 @@ export const FIXTURE_PASSAGE_URL = "https://example.com/fixture-book/1/10";
  *
  * Surah 4 holds only verses 34 and 35 of its 176 (ADR 0022), in two reading sections: 4:34,
  * published with one meaning point, and 4:35, a draft.
+ *
+ * Surah 63 (3 verses, no explanations) has a long one-word English name and no Korean name, like
+ * al-Munaafiqoon, the widest row of the real home list: with large text on a phone it ran past the
+ * screen's edge (issue 85). The header's large-text check covers it in both languages.
  */
 export function fixtureBundle(): ContentBundle {
   const first = surahFiles(1, 5);
@@ -205,12 +212,15 @@ export function fixtureBundle(): ContentBundle {
   ];
   partial.readingSections = ["fx-4-reading-1", "fx-4-reading-2"];
 
+  const longName = surahFiles(63, 3);
+  longName.surah = { names: { en: LONG_SURAH_NAME, ko: null } };
+
   return {
     // Pages start at 1:1, 1:3, 2:1 (page 3), 2:3 (page 4), each verse to 2:12 (page 13), then at
     // verse 1 of each surah.
     pages: testPages(["1:3", ...Array.from({ length: 10 }, (_, i) => `2:${i + 3}`)]),
-    metadata: testMetadata([first, second, partial]),
-    surahs: [first, second, partial],
+    metadata: testMetadata([first, second, partial, longName]),
+    surahs: [first, second, partial, longName],
     sources: [
       {
         file: "sources/fx-source.json",
