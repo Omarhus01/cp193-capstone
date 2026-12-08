@@ -71,9 +71,10 @@ function setup({
       });
     },
     surahContent,
+    // Each question gets the next row: 7, 8…
     begin: async (s) => {
       begun.push(s);
-      return start;
+      return start.status === "ok" ? { status: "ok", id: start.id + begun.length - 1 } : start;
     },
     finish: async (id, end) => {
       finished.push([id, end]);
@@ -179,7 +180,9 @@ describe("asking a question", () => {
     const { ask, asked, begun, finished } = setup();
     const first = await ask(input);
     const second = await ask({ ...input, question: "what is the path here?" });
-    expect(second).toEqual(first);
+    // The same answer, reported on the second question's own row.
+    expect(first).toMatchObject({ kind: "answered", logId: 7 });
+    expect(second).toEqual({ ...first, logId: 8 });
     expect(asked).toHaveLength(1);
     expect(begun.map((b) => b.cached)).toEqual([false, true]);
     expect(finished[1][1].outcome).toBe("answered");

@@ -18,7 +18,7 @@ const noSession = { auth: { persistSession: false, autoRefreshToken: false } };
 // client of whichever reader the test is acting as.
 let current: SupabaseClient;
 vi.mock("@/lib/supabase/server", () => ({ createClient: async () => current }));
-const { beginQuestion, finishQuestion } = await import("./question-log");
+const { beginQuestion, finishQuestion, reportQuestion } = await import("./question-log");
 
 const PASSWORD = "local-test-password-1";
 
@@ -159,6 +159,51 @@ describe.skipIf(!enabled)("the question log (local Supabase)", () => {
       total_ms: 5300,
       passage_count: 8,
     });
+  });
+
+  it("saves a report only on the reader's own answered question, and readers can't read it", async () => {
+    const { client } = await reader();
+    const end = (outcome: "answered" | "declined") => ({
+      outcome,
+      reason: null,
+      model: "google/gemini-3.8-flash",
+      searchQuery: null,
+      searchMs: 1000,
+      totalMs: 4000,
+      passageCount: 8,
+    });
+    const answered = await ask(client);
+    const declined = await ask(client);
+    const answeredId = answered.status === "ok" ? answered.id : -1;
+    const declinedId = declined.status === "ok" ? declined.id : -1;
+    expect(await finishQuestion(answeredId, end("answered"))).toBe(true);
+    expect(await finishQuestion(declinedId, end("declined"))).toBe(true);
+
+    const other = await reader();
+    current = other.client;
+    expect(await reportQuestion(answeredId, "[Placeholder note.]")).toBe(false);
+
+    current = client;
+    expect(await reportQuestion(declinedId, "[Placeholder note.]")).toBe(false);
+    expect(await reportQuestion(answeredId, "x".repeat(1001))).toBe(false);
+    expect(await reportQuestion(answeredId, "[Placeholder note.]")).toBe(true);
+
+    const row = await service.from("question_log").select("*").eq("id", answeredId).single();
+    expect(row.data).toMatchObject({ report: "[Placeholder note.]" });
+    expect(row.data.reported_at).not.toBeNull();
+    const untouched = await service.from("question_log").select("*").eq("id", declinedId).single();
+    expect(untouched.data).toMatchObject({ report: null, reported_at: null });
+
+    for (const db of [client, other.client]) {
+      const read = await db.from("question_log").select("report");
+      expect(read.error).not.toBeNull();
+    }
+  });
+
+  it("refuses a report from an anonymous visitor", async () => {
+    const anon = createClient(url, anonKey, noSession);
+    const { error } = await anon.rpc("report_question", { p_id: 1, p_note: "[note]" });
+    expect(error).not.toBeNull();
   });
 
   it("refuses an outcome that isn't one", async () => {

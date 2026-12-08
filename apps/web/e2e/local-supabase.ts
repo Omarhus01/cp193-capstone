@@ -125,3 +125,16 @@ export async function createUnconfirmedUser(): Promise<{ user: TestUser; tokenHa
 export async function deleteTestUser(user: TestUser) {
   await serviceClient("delete a test user").auth.admin.deleteUser(user.id);
 }
+
+/** The reports a reader sent on their answered questions, read with the service role. */
+export async function questionReports(user: TestUser): Promise<string[]> {
+  const { data, error } = await serviceClient("read the question log")
+    .from("question_log")
+    .select("report")
+    .eq("user_id", user.id)
+    .not("report", "is", null);
+  if (error) {
+    throw new Error(`Couldn't read the question log: ${error.message}`);
+  }
+  return data.map((row) => row.report as string);
+}

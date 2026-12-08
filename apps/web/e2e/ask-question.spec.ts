@@ -7,6 +7,7 @@ import {
   deleteTestUser,
   LOCAL_SUPABASE_SKIP_REASON,
   localSupabaseEnabled,
+  questionReports,
   type TestUser,
 } from "./local-supabase";
 
@@ -93,6 +94,33 @@ test.describe("a logged-in reader", () => {
     await expect(mismatch.locator('[lang="ar"]')).toHaveCount(0);
   });
 
+  test("reports a problem with an answer, saved with that answer for the team", async ({
+    page,
+  }) => {
+    await openLoggedIn(page, user, "/en/surah/1");
+    const answer = await askInPanel(page, "What do these verses say?");
+    await answer.getByRole("button", { name: en.qa.ask.report.button }).click();
+    await expect(answer.getByText(en.qa.ask.report.who)).toBeVisible();
+    await answer.getByLabel(en.qa.ask.report.label).fill("[Placeholder report]");
+    await answer.getByRole("button", { name: en.qa.ask.report.submit }).click();
+    await expect(answer.getByRole("status")).toHaveText(en.qa.ask.report.saved);
+    expect(await questionReports(user)).toEqual(["[Placeholder report]"]);
+  });
+
+  test("can't report once logged out: the note isn't saved", async ({ page }) => {
+    await openLoggedIn(page, user, "/en/surah/1");
+    const answer = await askInPanel(page, "What do these verses say?");
+    await answer.getByRole("button", { name: en.qa.ask.report.button }).click();
+    await answer.getByLabel(en.qa.ask.report.label).fill("[Placeholder report]");
+    await page.context().clearCookies();
+    await answer.getByRole("button", { name: en.qa.ask.report.submit }).click();
+    // The surah page is for logged-in readers, and the proxy turns the request away. (The page
+    // then shows an error rather than "log in again": a known gap, reported in pull request #82.)
+    await expect(answer.getByRole("status")).toHaveCount(0);
+    await expect(page.getByText(en.qa.ask.report.saved)).toHaveCount(0);
+    expect(await questionReports(user)).toEqual([]);
+  });
+
   test("on a Korean page, asks in Korean and sees Korean messages", async ({ page }) => {
     await openLoggedIn(page, user, "/ko/surah/1");
     const panel = page.getByRole("complementary");
@@ -100,6 +128,7 @@ test.describe("a logged-in reader", () => {
     const answer = await askInPanel(page, "이 구절은 무엇을 말하나요?", ko);
     await expect(answer.getByText(ko.qa.ask.generated)).toBeVisible();
     await expect(answer.getByRole("link", { name: /^출처 \d/ })).toHaveCount(2);
+    await expect(answer.getByRole("button", { name: ko.qa.ask.report.button })).toBeVisible();
   });
 });
 

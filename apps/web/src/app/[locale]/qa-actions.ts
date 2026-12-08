@@ -1,7 +1,8 @@
 "use server";
 
 import { askQuestion } from "@/lib/services/ask/ask";
-import type { AskResult } from "@/lib/services/ask/types";
+import { reportAnswer } from "@/lib/services/ask/report";
+import type { AskResult, ReportResult } from "@/lib/services/ask/types";
 
 /** The ask box's state: the last question asked, the verses it was about, and its result. */
 export type AskState = { question: string; span: string; result: AskResult | null };
@@ -16,4 +17,19 @@ export async function ask(_previous: AskState, formData: FormData): Promise<AskS
   const locale = String(formData.get("locale") ?? "");
   const result = await askQuestion({ span, locale, question });
   return { question: question.trim(), span, result };
+}
+
+/** The report form's state: the result of the last report sent. */
+export type ReportState = { result: ReportResult | null };
+
+/**
+ * A reader's report of a problem with a generated answer (ADR 0031). reportAnswer checks that the
+ * reader is logged in and saves the note on the answer's row of the private question log.
+ */
+export async function report(_previous: ReportState, formData: FormData): Promise<ReportState> {
+  const result = await reportAnswer({
+    logId: String(formData.get("logId") ?? ""),
+    note: String(formData.get("note") ?? ""),
+  });
+  return { result };
 }

@@ -65,3 +65,13 @@ export async function finishQuestion(id: number, end: QuestionEnd): Promise<bool
   });
   return !error && data === true;
 }
+
+/**
+ * Saves a reader's note about a generated answer on its row. Returns false when nothing was saved:
+ * the row isn't the reader's, wasn't answered, or the database refused.
+ */
+export async function reportQuestion(id: number, note: string): Promise<boolean> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("report_question", { p_id: id, p_note: note });
+  return !error && data === true;
+}

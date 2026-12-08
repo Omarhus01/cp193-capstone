@@ -81,7 +81,10 @@ export function createAsk(deps: AskDependencies) {
 
     if (cached) {
       await finish(cached.end);
-      return cached.result;
+      // The answer is reported on this question's own row.
+      return cached.result.kind === "answered"
+        ? { ...cached.result, logId: start.id }
+        : cached.result;
     }
 
     try {
@@ -98,7 +101,7 @@ export function createAsk(deps: AskDependencies) {
       const outcome = await deps
         .provider()
         .answer({ span, verses, text: question, language, explanation });
-      const { result, end, cacheable } = await judge(outcome, verses, deps.verseTexts);
+      const { result, end, cacheable } = await judge(outcome, verses, deps.verseTexts, start.id);
       await finish(end);
       if (cacheable && (result.kind === "answered" || result.kind === "declined")) {
         deps.cache.set(key, { result, end });
@@ -127,6 +130,7 @@ async function judge(
   outcome: ProviderOutcome,
   verses: readonly VerseText[],
   verseTexts: AskDependencies["verseTexts"],
+  logId: number,
 ): Promise<{ result: AskResult; end: Omit<QuestionEnd, "totalMs">; cacheable: boolean }> {
   const { model, searchQuery, searchMs, passageCount } = outcome.trace;
   const logged = (outcome: QuestionEnd["outcome"], reason: string | null) => ({
@@ -183,6 +187,7 @@ async function judge(
         result: {
           kind: "answered",
           paragraphs: answerParagraphs(check.paragraphs, outcome.passages),
+          logId,
         },
         end: logged("answered", null),
         cacheable: true,

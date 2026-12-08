@@ -143,7 +143,22 @@
       "notLoggedIn": "Please log in again to ask a question.",
       "badRequest": "This question couldn't be sent. Please reload the page and try again.",
       "credit": "Sources found with <link>Athars</link>, built by Ali.",
-      "privacy": "Questions are saved privately to improve answers."
+      "privacy": "Questions are saved privately to improve answers.",
+      "report": {
+        "button": "Report a problem",
+        "label": "What is wrong with this answer?",
+        "placeholder": "For example: a wrong source, a mistake in the meaning, or a word that should not be used.",
+        "who": "Your note is saved with this answer for the project team. Other readers don't see it.",
+        "submit": "Send report",
+        "pending": "Sending…",
+        "cancel": "Cancel",
+        "saved": "Thank you. Your report was saved for the project team.",
+        "failed": "Your report couldn't be saved. Please try again later.",
+        "empty": "Please write what the problem is.",
+        "tooLong": "Please keep your note under {max} characters.",
+        "notLoggedIn": "Please log in again to send a report.",
+        "badRequest": "This report couldn't be sent. Please reload the page and try again."
+      }
     }
   },
   "footer": {

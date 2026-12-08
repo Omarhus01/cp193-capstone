@@ -14,10 +14,21 @@ export const QUESTION_MAX = 500;
  * gets one polite message.
  */
 export type AskResult =
-  | { kind: "answered"; paragraphs: AnswerParagraphView[] }
+  /** `logId`: the answer's row in the question log, which a report is saved on. */
+  | { kind: "answered"; paragraphs: AnswerParagraphView[]; logId: number }
   | { kind: "declined" }
   /** A limit was reached: "try again shortly". */
   | { kind: "limited" }
   /** The search or the model can't be reached. */
   | { kind: "unavailable" }
   | { kind: "invalid"; problem: "notLoggedIn" | "tooShort" | "tooLong" | "badRequest" };
+
+/** The longest note a reader may send when reporting a problem with an answer. */
+export const REPORT_MAX = 1000;
+
+/** What the reader sees after reporting a problem with an answer. */
+export type ReportResult =
+  | { kind: "saved" }
+  /** The note couldn't be saved: the database refused or can't be reached. */
+  | { kind: "failed" }
+  | { kind: "invalid"; problem: "notLoggedIn" | "empty" | "tooLong" | "badRequest" };

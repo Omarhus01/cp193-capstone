@@ -12,6 +12,7 @@ import {
   type AnswerParagraphView,
   type AskResult,
 } from "@/lib/services/ask/types";
+import { ReportProblem } from "./ReportProblem";
 import { SourceChips } from "./SourceLink";
 
 const INITIAL: AskState = { question: "", span: "", result: null };
@@ -97,7 +98,11 @@ function AskOutcome({ state, result }: { state: AskState; result: AskResult }) {
       <p className="text-xs text-ink-muted">{t("youAsked", { range: spanLabel(state.span) })}</p>
       <p className="mt-0.5 text-sm font-semibold">{state.question}</p>
       {result.kind === "answered" ? (
-        <Answer paragraphs={result.paragraphs} />
+        <>
+          <Answer paragraphs={result.paragraphs} />
+          {/* A new answer starts a new report. */}
+          <ReportProblem key={result.logId} logId={result.logId} />
+        </>
       ) : (
         <p className="mt-2 text-sm">{t(result.kind)}</p>
       )}
