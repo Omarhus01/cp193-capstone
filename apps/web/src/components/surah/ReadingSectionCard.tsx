@@ -1,10 +1,10 @@
 import { useTranslations } from "next-intl";
-import { PlayIcon } from "@/components/icons";
 import type { Locale } from "@/i18n/locale";
 import { blockSpan } from "@/lib/services/ask/span";
 import type { QuestionView } from "@/lib/services/qa";
 import type { SectionView } from "@/lib/services/reading/surah-view";
 import { ExplanationParts } from "./ExplanationParts";
+import { ListenButton, ListenError } from "./ListenButton";
 import { QaPanel } from "./QaPanel";
 import { SectionFrame } from "./SectionFrame";
 import { SectionVerses } from "./SectionVerses";
@@ -14,7 +14,8 @@ type ReadingSectionCardProps = { section: SectionView; questions: QuestionView[]
 /**
  * One block of the surah page. A reading section shows its verses, then its explanation or a note
  * that it is coming soon, and on phones its questions and the ask box. A page block holds verses no section covers
- * yet, from one page of the mushaf, with a one-line coming-soon note (ADR 0025).
+ * yet, from one page of the mushaf, with a one-line coming-soon note (ADR 0025). Either kind can be
+ * listened to, verse by verse (ADR 0034).
  */
 export function ReadingSectionCard({ section, questions, locale }: ReadingSectionCardProps) {
   const t = useTranslations("surah");
@@ -30,17 +31,11 @@ export function ReadingSectionCard({ section, questions, locale }: ReadingSectio
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <h2 className="text-sm font-semibold text-brand">{label}</h2>
         <div className="flex flex-wrap items-center gap-3 text-sm text-ink-muted">
-          {/* Recitation audio comes with its own issue. */}
-          <button
-            type="button"
-            disabled
-            title={t("listenComingSoon")}
-            className="flex cursor-not-allowed items-center gap-1 rounded-full border border-line px-3 py-1 text-brand opacity-70"
-          >
-            <PlayIcon className="size-3" />
-            {t("listen")}
-            <span className="sr-only">({t("listenComingSoon")})</span>
-          </button>
+          <ListenButton
+            section={section.position}
+            label={label}
+            verses={section.verses.map(({ surah, ayah }) => ({ surah, ayah }))}
+          />
           {sectionOf ? (
             <>
               <span className="hidden sm:inline">
@@ -53,6 +48,7 @@ export function ReadingSectionCard({ section, questions, locale }: ReadingSectio
           ) : null}
         </div>
       </div>
+      <ListenError section={section.position} />
 
       <SectionVerses verses={section.verses} words={section.words} />
 

@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { Fragment, useCallback, useEffect, useId, useRef, type PointerEvent } from "react";
 import { ArabicText } from "@/components/text/ArabicText";
 import { useDismiss } from "@/components/use-dismiss";
+import { currentVerse } from "@/lib/services/reading/recitation";
 import {
   toArabicDigits,
   wordKey,
@@ -11,6 +12,7 @@ import {
   type VerseView,
   type WordDetail,
 } from "@/lib/services/reading/surah-view";
+import { useRecitation } from "./RecitationPlayer";
 import { useReader } from "./SurahReader";
 import { WordPopover } from "./WordPopover";
 
@@ -28,7 +30,8 @@ const HOVER_CLOSE_MS = 250;
 /**
  * A section's verses in Arabic, each followed by its number, then their pronunciation. A word
  * with a meaning is a button with a dotted underline that opens its popover below the verses:
- * on hover with a mouse, or by click, tap, Enter or Space, which also moves focus into it.
+ * on hover with a mouse, or by click, tap, Enter or Space, which also moves focus into it. The verse
+ * being recited (or paused on) is shaded.
  */
 export function SectionVerses({ verses, words }: SectionVersesProps) {
   const t = useTranslations("surah");
@@ -38,6 +41,7 @@ export function SectionVerses({ verses, words }: SectionVersesProps) {
   const closeButton = useRef<HTMLButtonElement>(null);
   const hoverTimer = useRef<number | undefined>(undefined);
   const popoverId = useId();
+  const reciting = currentVerse(useRecitation().state);
 
   const open = openWord && words[openWord.key] ? openWord : null;
   const pronounced = verses.filter((verse) => verse.transliteration[locale]);
@@ -138,7 +142,14 @@ export function SectionVerses({ verses, words }: SectionVersesProps) {
     <div ref={container} className="mt-4">
       <ArabicText size="lg">
         {verses.map((verse) => (
-          <span key={verse.ayah} id={verse.anchor} className="scroll-mt-24">
+          <span
+            key={verse.ayah}
+            id={verse.anchor}
+            data-reciting={
+              reciting?.surah === verse.surah && reciting.ayah === verse.ayah ? true : undefined
+            }
+            className="scroll-mt-24 rounded transition-colors data-reciting:bg-brand-soft"
+          >
             {verse.tokens.map((token, i) => (
               <Fragment key={i}>
                 {i > 0 ? " " : null}
