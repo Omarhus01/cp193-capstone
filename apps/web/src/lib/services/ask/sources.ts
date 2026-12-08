@@ -1,5 +1,5 @@
 import type { Passage, SourceType } from "@/lib/domain/content";
-import type { RetrievedPassage } from "@/lib/domain/qa";
+import type { ApprovedPassage, RetrievedPassage } from "@/lib/domain/qa";
 import { westernDigits } from "@/lib/services/passages/arabic";
 import { sourceNumbering, type SourceView } from "@/lib/services/reading/surah-view";
 import { shamelaUrlOrNull } from "@/lib/services/shamela";
@@ -43,12 +43,17 @@ export function passageFromSearch(result: RetrievedPassage): Passage {
   };
 }
 
-/** The checked paragraphs with their chips, numbered by first appearance across the answer. */
+/**
+ * The checked paragraphs with their chips, numbered by first appearance across the answer. The
+ * passages run as the model's labels do: those the approved explanation cites, whose chips are
+ * their source records as on the surah page, then the search's.
+ */
 export function answerParagraphs(
   paragraphs: readonly CheckedParagraph[],
+  approved: readonly ApprovedPassage[],
   retrieved: readonly RetrievedPassage[],
 ): AnswerParagraphView[] {
-  const passages = retrieved.map(passageFromSearch);
+  const passages = [...approved.map(({ passage }) => passage), ...retrieved.map(passageFromSearch)];
   const number = sourceNumbering(new Map(passages.map((p) => [p.id, p])));
   return paragraphs.map(({ segments, passageIndexes }) => ({
     segments,

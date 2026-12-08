@@ -7,7 +7,8 @@
 //   text is already replaced with placeholders.
 // - POST /openrouter translates a question with a placeholder, or answers with a placeholder
 //   paragraph that quotes the fixture verse 1:1 (made-up letters, e2e/fixtures/content.ts) and
-//   cites P1 and P2. A question containing [decline] gets the model's decline; one containing
+//   cites P1 and the last passage it was given: on a section with an approved explanation, one of
+//   the explanation's own passages and one of the search's. A question containing [decline] gets the model's decline; one containing
 //   [mismatch] gets a quote that doesn't match the verse, which the check step declines.
 //
 // Run alone: node e2e/mock-ai-server.mjs [port]
@@ -36,12 +37,14 @@ function openRouter(body) {
       content = JSON.stringify({ answerable: false, paragraphs: [] });
     } else {
       const quote = question.includes("[mismatch]") ? "ابت خدذ" : FIXTURE_QUOTE;
+      const labels = [...user.content.matchAll(/^\[P(\d+)\]/gm)].map((m) => Number(m[1]));
+      const last = `P${Math.max(2, ...labels)}`;
       content = JSON.stringify({
         answerable: true,
         paragraphs: [
           {
             text: `[Placeholder answer] ﴿${quote}﴾ (1:1) [placeholder end]`,
-            passages: ["P1", "P2"],
+            passages: ["P1", last],
           },
         ],
       });

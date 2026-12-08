@@ -1,4 +1,5 @@
 import "server-only";
+import type { Passage } from "@/lib/domain/content";
 import type { ApprovedPoint, ReaderQuestion, RetrievedPassage, VerseSpan } from "@/lib/domain/qa";
 import { KOREAN_TERMS, termLine } from "./korean-terms";
 import type { ChatMessage } from "./openrouter";
@@ -65,7 +66,7 @@ export function answerRules(language: ReaderQuestion["language"], hasExplanation
     ...(hasExplanation
       ? [
           "11. The answer must not contradict the approved explanation. Leaving out its note that a report is weak or lacks a full chain counts as contradicting it.",
-          "12. The approved explanation is background, not a source: do not cite it. Every statement still needs the labels (P1, P2…) of the passages that support it, and only those.",
+          '12. Do not cite the approved explanation itself. The passages marked "cited by the approved explanation" are the books it rests on: cite them like the other passages, for what they support. Every statement still needs the labels (P1, P2…) of the passages that support it, and only those.',
         ]
       : []),
     ...(language === "ko"
@@ -81,7 +82,8 @@ export function answerRules(language: ReaderQuestion["language"], hasExplanation
 
 /**
  * The messages for the answer: the rules, then the verses, the question, the section's approved
- * explanation when it has one, and the passages.
+ * explanation when it has one, and the passages: first those the explanation cites, then the
+ * search's.
  */
 export function buildAnswerMessages(
   question: ReaderQuestion,
@@ -90,9 +92,13 @@ export function buildAnswerMessages(
 ): ChatMessage[] {
   const verses = question.verses.map((v) => `(${v.surah}:${v.ayah}) ${v.textAr}`).join("\n");
   const translated = searchQuery !== question.text ? `\nIn English: ${searchQuery}` : "";
-  const sources = passages.map(
-    (p, i) => `[${passageLabel(i)}] ${describe(p)}\n${excerpt(p.textAr)}`,
+  const approved = question.approvedPassages.map(
+    ({ passage, text }, i) => `[${passageLabel(i)}] ${describeApproved(passage)}\n${excerpt(text)}`,
   );
+  const searched = passages.map(
+    (p, i) => `[${passageLabel(approved.length + i)}] ${describe(p)}\n${excerpt(p.textAr)}`,
+  );
+  const sources = [...approved, ...searched];
   const user = [
     `Verses: Quran ${spanLabel(question.span)} (Tanzil text)`,
     verses,
@@ -122,6 +128,17 @@ function explanationBlock(points: readonly ApprovedPoint[]): string[] {
     }),
     "",
   ];
+}
+
+/** The source record as the surah page names it: book, author, volume and pages, or verse. */
+function describeApproved({ source, volume, page, verse }: Passage): string {
+  const where = [
+    volume ? `volume ${volume}` : null,
+    page ? `pages ${page}` : null,
+    verse ? `on ${verse.surah}:${verse.ayah}` : null,
+  ].filter(Boolean);
+  const book = source.titleAr ?? source.titleEn ?? "";
+  return `${[book, source.author, ...where].join(", ")} (cited by the approved explanation)`;
 }
 
 function describe(p: RetrievedPassage): string {

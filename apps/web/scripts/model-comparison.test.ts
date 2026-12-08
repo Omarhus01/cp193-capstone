@@ -24,6 +24,7 @@ const question = (expect: "answer" | "decline"): EvalQuestion => ({
 const draft = (...texts: string[]): ProviderOutcome => ({
   kind: "draft",
   paragraphs: texts.map((text) => ({ text, cites: ["P1"] })),
+  approved: [],
   passages: [],
   trace,
 });

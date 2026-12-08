@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { ReaderQuestion, RetrievedPassage } from "@/lib/domain/qa";
+import type { ApprovedPassage, ReaderQuestion, RetrievedPassage } from "@/lib/domain/qa";
 import { tanzilVerses } from "./fixtures/recorded";
 import { KOREAN_TERMS, termLine } from "./korean-terms";
 import {
@@ -18,7 +18,32 @@ const question: ReaderQuestion = {
   text: "What is the path asked for here?",
   language: "en",
   explanation: [],
+  approvedPassages: [],
 };
+
+/** A passage the approved explanation cites, as the surah page's source record. */
+function approvedPassage(id: string, text: string): ApprovedPassage {
+  return {
+    passage: {
+      id,
+      source: {
+        id: "qurtubi",
+        titleAr: "الجامع لأحكام القرآن",
+        titleEn: "Al-Jāmiʿ li-Aḥkām al-Qurʾān",
+        author: "al-Qurṭubī",
+        edition: null,
+        type: "tafsir",
+      },
+      volume: "5",
+      page: "168–170",
+      verse: null,
+      textAr: null,
+      summary: { en: null, ko: null },
+      url: null,
+    },
+    text,
+  };
+}
 
 const approved = [
   { text: "[Placeholder meaning.]", english: null, verse: null },
@@ -132,7 +157,7 @@ describe("the answer rules", () => {
     expect(answerRules("en", true)).toContain(
       "Leaving out its note that a report is weak or lacks a full chain counts as contradicting it.",
     );
-    expect(answerRules("en", true)).toContain("12. The approved explanation is background");
+    expect(answerRules("en", true)).toContain("12. Do not cite the approved explanation itself.");
     expect(answerRules("en", true)).toContain("Every statement still needs the labels");
   });
 });
@@ -198,6 +223,26 @@ describe("buildAnswerMessages", () => {
     const korean = { ...question, text: "질문", language: "ko" as const };
     const [, user] = buildAnswerMessages(korean, [passage("a")], "The question");
     expect(user.content).toContain("Reader's question: 질문\nIn English: The question");
+  });
+
+  it("labels the passages the approved explanation cites first, then the search's", () => {
+    const [system, user] = buildAnswerMessages(
+      {
+        ...question,
+        explanation: approved,
+        approvedPassages: [approvedPassage("q1", "[Placeholder passage text.]")],
+      },
+      [passage("a"), passage("b")],
+      question.text,
+    );
+    expect(user.content).toContain(
+      "[P1] الجامع لأحكام القرآن, al-Qurṭubī, volume 5, pages 168–170 (cited by the approved explanation)\n[Placeholder passage text.]",
+    );
+    expect(user.content).toContain("[P2] زاد المسير في علم التفسير");
+    expect(user.content).toContain("[P3] زاد المسير في علم التفسير");
+    expect(user.content).not.toContain("[P4]");
+    expect(user.content.indexOf("[P1]")).toBeGreaterThan(user.content.indexOf("Passages:"));
+    expect(system.content).toContain('The passages marked "cited by the approved explanation"');
   });
 
   it("cuts long passages", () => {

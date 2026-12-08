@@ -1,4 +1,4 @@
-import type { VerseText } from "./content";
+import type { Passage, VerseText } from "./content";
 
 /** The language of the page a question is asked on; the answer is written in it. */
 export type AnswerLanguage = "en" | "ko";
@@ -12,6 +12,13 @@ export type VerseSpan = { surah: number; from: number; to: number };
  */
 export type ApprovedPoint = { text: string; english: string | null; verse: string | null };
 
+/**
+ * A passage the section's published explanation cites, as the model reads it (ADR 0031): the
+ * source record the surah page shows, and its text for the model: the stored excerpt and summary,
+ * and the approved points that cite it.
+ */
+export type ApprovedPassage = { passage: Passage; text: string };
+
 /** A question a reader typed about a span, with the Tanzil text of the span's verses. */
 export type ReaderQuestion = {
   span: VerseSpan;
@@ -20,6 +27,8 @@ export type ReaderQuestion = {
   language: AnswerLanguage;
   /** The span's published explanation; empty when it has none. */
   explanation: ApprovedPoint[];
+  /** The passages that explanation cites, which the answer may cite too; empty when it has none. */
+  approvedPassages: ApprovedPassage[];
 };
 
 /**
@@ -61,10 +70,16 @@ export type ProviderTrace = {
 
 /**
  * What the provider made of a question. A draft is not yet an answer: lib/services/ask checks it
- * before a reader sees anything (ADR 0031). `passages[i]` is the passage labelled P{i+1}.
+ * before a reader sees anything (ADR 0031). The labels run over the approved passages first, then
+ * the search's: `approved[i]` is P{i+1}, and `passages[i]` is P{approved.length + i + 1}.
  */
 export type ProviderOutcome = { trace: ProviderTrace } & (
-  | { kind: "draft"; paragraphs: DraftParagraph[]; passages: RetrievedPassage[] }
+  | {
+      kind: "draft";
+      paragraphs: DraftParagraph[];
+      approved: ApprovedPassage[];
+      passages: RetrievedPassage[];
+    }
   /** The model said the passages don't support an answer. */
   | { kind: "cannotAnswer" }
   /** The search found no passage in the kept categories. */

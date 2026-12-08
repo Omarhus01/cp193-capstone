@@ -1,9 +1,9 @@
 import "server-only";
-import type { SurahContent, VerseRef, VerseText } from "@/lib/domain/content";
+import type { Passage, SurahContent, VerseRef, VerseText } from "@/lib/domain/content";
 import type { ProviderOutcome } from "@/lib/domain/qa";
 import { getRetrievalProvider, type RetrievalProvider } from "@/lib/ai";
 import { getActionUserId } from "@/lib/data/auth";
-import { getSurahContent, getVerseTexts } from "@/lib/data/content";
+import { getPassages, getSurahContent, getVerseTexts } from "@/lib/data/content";
 import {
   beginQuestion,
   finishQuestion,
@@ -13,7 +13,7 @@ import {
 } from "@/lib/data/question-log";
 import { createAnswerCache, cacheKey, normalizeQuestion, type AnswerCache } from "./cache";
 import { checkDraft } from "./check";
-import { approvedExplanation } from "./explanation";
+import { approvedExplanation, approvedPassages, citedPassageIds } from "./explanation";
 import { quotedVerseKeys } from "./quran-quote";
 import { answerParagraphs } from "./sources";
 import { parseSpan, spanKey, spanVerses } from "./span";
@@ -34,6 +34,8 @@ export type AskDependencies = {
   verseTexts: (refs: readonly VerseRef[]) => Promise<VerseText[]>;
   /** The surah's published content, for the section's approved explanation. */
   surahContent: (surah: number) => Promise<SurahContent | null>;
+  /** The published passages with these ids: those the approved explanation cites. */
+  passages: (ids: readonly string[]) => Promise<Passage[]>;
   begin: (start: QuestionStart) => Promise<StartResult>;
   finish: (id: number, end: QuestionEnd) => Promise<boolean>;
   cache: AnswerCache<CachedAnswer>;
@@ -98,9 +100,17 @@ export function createAsk(deps: AskDependencies) {
         return { kind: "invalid", problem: "badRequest" };
       }
       const explanation = approvedExplanation(content, span, language);
-      const outcome = await deps
-        .provider()
-        .answer({ span, verses, text: question, language, explanation });
+      const ids = citedPassageIds(content, span);
+      // Without them the answer is still made, from the search's passages.
+      const cited = ids.length > 0 ? await deps.passages(ids).catch(() => []) : [];
+      const outcome = await deps.provider().answer({
+        span,
+        verses,
+        text: question,
+        language,
+        explanation,
+        approvedPassages: approvedPassages(content, span, language, cited),
+      });
       const { result, end, cacheable } = await judge(outcome, verses, deps.verseTexts, start.id);
       await finish(end);
       if (cacheable && (result.kind === "answered" || result.kind === "declined")) {
@@ -172,7 +182,10 @@ async function judge(
         verseTexts,
       );
       const check = checkDraft(
-        { paragraphs: outcome.paragraphs, passageCount: outcome.passages.length },
+        {
+          paragraphs: outcome.paragraphs,
+          passageCount: outcome.approved.length + outcome.passages.length,
+        },
         tanzil,
       );
       if (!check.ok) {
@@ -186,7 +199,7 @@ async function judge(
       return {
         result: {
           kind: "answered",
-          paragraphs: answerParagraphs(check.paragraphs, outcome.passages),
+          paragraphs: answerParagraphs(check.paragraphs, outcome.approved, outcome.passages),
           logId,
         },
         end: logged("answered", null),
@@ -225,6 +238,7 @@ export const askQuestion = createAsk({
   provider: getRetrievalProvider,
   verseTexts: getVerseTexts,
   surahContent: getSurahContent,
+  passages: getPassages,
   begin: beginQuestion,
   finish: finishQuestion,
   cache: answerCache,

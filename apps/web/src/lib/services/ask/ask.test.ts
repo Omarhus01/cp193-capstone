@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { SurahContent, VerseRef } from "@/lib/domain/content";
+import type { Passage, SurahContent, VerseRef } from "@/lib/domain/content";
 import type { ProviderOutcome, ReaderQuestion, RetrievedPassage } from "@/lib/domain/qa";
 import type { QuestionEnd, QuestionStart, StartResult } from "@/lib/data/question-log";
 
@@ -7,8 +7,16 @@ import type { QuestionEnd, QuestionStart, StartResult } from "@/lib/data/questio
 // own dependencies to createAsk instead.
 vi.mock("@/lib/ai", () => ({ getRetrievalProvider: vi.fn() }));
 vi.mock("@/lib/data/auth", () => ({ getActionUserId: vi.fn() }));
-vi.mock("@/lib/data/content", () => ({ getVerseTexts: vi.fn(), getSurahContent: vi.fn() }));
-vi.mock("@/lib/data/question-log", () => ({ beginQuestion: vi.fn(), finishQuestion: vi.fn() }));
+vi.mock("@/lib/data/content", () => ({
+  getVerseTexts: vi.fn(),
+  getSurahContent: vi.fn(),
+  getPassages: vi.fn(),
+}));
+vi.mock("@/lib/data/question-log", () => ({
+  beginQuestion: vi.fn(),
+  finishQuestion: vi.fn(),
+  reportQuestion: vi.fn(),
+}));
 
 const { createAsk } = await import("./ask");
 const { createAnswerCache } = await import("./cache");
@@ -36,6 +44,7 @@ function retrieved(id: string): RetrievedPassage {
 const draft = (text: string, cites = ["P1"]): ProviderOutcome => ({
   kind: "draft",
   paragraphs: [{ text, cites }],
+  approved: [],
   passages: [retrieved("a"), retrieved("b")],
   trace,
 });
@@ -46,6 +55,7 @@ function setup({
   start = { status: "ok", id: 7 } as StartResult,
   userId = "user-1" as string | null,
   surahContent = (async () => null) as (surah: number) => Promise<SurahContent | null>,
+  passages = (async () => []) as (ids: readonly string[]) => Promise<Passage[]>,
 } = {}) {
   const queue = [...outcomes];
   const asked: ReaderQuestion[] = [];
@@ -71,6 +81,7 @@ function setup({
       });
     },
     surahContent,
+    passages,
     // Each question gets the next row: 7, 8…
     begin: async (s) => {
       begun.push(s);
@@ -174,6 +185,137 @@ describe("asking a question", () => {
     });
     expect((await failing.ask(input)).kind).toBe("answered");
     expect(failing.asked[0].explanation).toEqual([]);
+  });
+
+  it("gives the provider the passages the explanation cites, and shows them as on the surah page", async () => {
+    const section = {
+      start: { surah: 1, ayah: 6, word: null },
+      end: { surah: 1, ayah: 7, word: null },
+    };
+    const content = {
+      readingSections: [
+        {
+          position: 1,
+          span: section,
+          explanation: {
+            id: "e",
+            kind: "reading_section",
+            span: section,
+            parts: {
+              wordMeanings: [],
+              background: [],
+              context: [
+                {
+                  text: { en: "[Placeholder point.]", ko: null },
+                  citations: [{ passageId: "book-1-2", quoting: null }],
+                },
+              ],
+              relatedVerses: [],
+            },
+            contextLinks: [],
+            passageIds: [],
+          },
+        },
+      ],
+    } as unknown as SurahContent;
+    const cited: Passage = {
+      id: "book-1-2",
+      source: {
+        id: "book",
+        titleAr: null,
+        titleEn: "[Placeholder book]",
+        author: "[Placeholder author]",
+        edition: null,
+        type: "tafsir",
+      },
+      volume: "1",
+      page: "2",
+      verse: null,
+      textAr: null,
+      summary: { en: null, ko: null },
+      url: "https://shamela.ws/book/1/2",
+    };
+    const requested: string[][] = [];
+    const { ask, asked } = setup({
+      surahContent: async () => content,
+      passages: async (ids) => {
+        requested.push([...ids]);
+        return [cited];
+      },
+    });
+    await ask(input);
+    expect(requested).toEqual([["book-1-2"]]);
+    expect(asked[0].approvedPassages).toEqual([
+      {
+        passage: cited,
+        text: "Points of the approved explanation that cite this passage:\n- [Placeholder point.]",
+      },
+    ]);
+
+    // P1 is the approved passage, P2 the search's first.
+    const passing = setup({
+      outcomes: [
+        {
+          kind: "draft",
+          paragraphs: [{ text: "Placeholder paragraph.", cites: ["P1", "P2"] }],
+          approved: [{ passage: cited, text: "[Placeholder passage text.]" }],
+          passages: [retrieved("a"), retrieved("b")],
+          trace,
+        },
+      ],
+      surahContent: async () => content,
+      passages: async () => [cited],
+    });
+    const answered = await passing.ask(input);
+    expect(answered.kind).toBe("answered");
+    if (answered.kind !== "answered") return;
+    expect(answered.paragraphs[0].sources.map((s) => [s.number, s.passage])).toEqual([
+      [1, cited],
+      [2, expect.objectContaining({ id: "athars:a" })],
+    ]);
+  });
+
+  it("answers from the search alone when the cited passages can't be loaded", async () => {
+    const content = {
+      readingSections: [
+        {
+          position: 1,
+          span: {
+            start: { surah: 1, ayah: 6, word: null },
+            end: { surah: 1, ayah: 7, word: null },
+          },
+          explanation: {
+            id: "e",
+            kind: "reading_section",
+            span: {
+              start: { surah: 1, ayah: 6, word: null },
+              end: { surah: 1, ayah: 7, word: null },
+            },
+            parts: {
+              wordMeanings: [],
+              background: [],
+              context: [
+                {
+                  text: { en: "[Placeholder point.]", ko: null },
+                  citations: [{ passageId: "book-1-2", quoting: null }],
+                },
+              ],
+              relatedVerses: [],
+            },
+            contextLinks: [],
+            passageIds: [],
+          },
+        },
+      ],
+    } as unknown as SurahContent;
+    const { ask, asked } = setup({
+      surahContent: async () => content,
+      passages: async () => {
+        throw new Error("database down");
+      },
+    });
+    expect((await ask(input)).kind).toBe("answered");
+    expect(asked[0].approvedPassages).toEqual([]);
   });
 
   it("answers a repeated question from the cache, without the provider, and logs it as cached", async () => {

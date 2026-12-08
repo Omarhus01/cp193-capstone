@@ -14,6 +14,7 @@ const question: ReaderQuestion = {
   text: "What is the path asked for here?",
   language: "en",
   explanation: [],
+  approvedPassages: [],
 };
 
 type Body = { optimize?: boolean; query?: string; messages?: { content: string }[] };
@@ -111,6 +112,46 @@ describe("the retrieval provider", () => {
   it("calls a reply that isn't the asked-for JSON malformed", async () => {
     const { provider } = providerWith({ replies: ["Here is my answer in prose."] });
     expect((await provider.answer(question)).kind).toBe("malformed");
+  });
+
+  it("still asks the model when the search finds nothing but the approved explanation cites passages", async () => {
+    const { provider, chatCalls } = providerWith({
+      replies: [answer],
+      search: () => ({ sources: [] }),
+    });
+    const approved = {
+      passage: {
+        id: "placeholder-1-1",
+        source: {
+          id: "placeholder",
+          titleAr: null,
+          titleEn: "[Placeholder book]",
+          author: "[Placeholder author]",
+          edition: null,
+          type: "tafsir" as const,
+        },
+        volume: null,
+        page: "1",
+        verse: null,
+        textAr: null,
+        summary: { en: null, ko: null },
+        url: null,
+      },
+      text: "[Placeholder passage text.]",
+    };
+    const outcome = await provider.answer({
+      ...question,
+      explanation: [{ text: "[Placeholder point.]", english: null, verse: null }],
+      approvedPassages: [approved],
+    });
+    expect(outcome).toMatchObject({
+      kind: "draft",
+      approved: [approved],
+      passages: [],
+      trace: { passageCount: 1 },
+    });
+    const user = (chatCalls[0].body as Body).messages![1].content;
+    expect(user).toContain("[P1] [Placeholder book], [Placeholder author], pages 1");
   });
 
   it("declines to call the model when no passage is in a kept category", async () => {

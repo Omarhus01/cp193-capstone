@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { Passage } from "@/lib/domain/content";
 import type { RetrievedPassage } from "@/lib/domain/qa";
 import { passageLabel } from "@/lib/services/reading/surah-view";
 import { shamelaUrlOrNull } from "@/lib/services/shamela";
@@ -76,6 +77,37 @@ describe("passageFromSearch", () => {
 });
 
 describe("answerParagraphs", () => {
+  it("shows an approved passage as its own source record, as the surah page does", () => {
+    const record: Passage = {
+      id: "book-1-2",
+      source: {
+        id: "book",
+        titleAr: null,
+        titleEn: "[Placeholder book]",
+        author: "[Placeholder author]",
+        edition: null,
+        type: "tafsir",
+      },
+      volume: "1",
+      page: "2",
+      verse: null,
+      textAr: null,
+      summary: { en: null, ko: null },
+      url: "https://shamela.ws/book/1/2",
+    };
+    const text = [{ kind: "text" as const, text: "one" }];
+    const view = answerParagraphs(
+      // The model's labels: P1 is the approved passage, P2 the search's.
+      [{ segments: text, passageIndexes: [1, 0] }],
+      [{ passage: record, text: "[Placeholder passage text.]" }],
+      [result],
+    );
+    expect(view[0].sources).toEqual([
+      { number: 1, passage: passageFromSearch(result), quoting: null },
+      { number: 2, passage: record, quoting: null },
+    ]);
+  });
+
   it("numbers the chips by first appearance across the answer", () => {
     const passages = ["a", "b", "c"].map((id) => ({ ...result, id }));
     const text = (t: string) => [{ kind: "text" as const, text: t }];
@@ -84,6 +116,7 @@ describe("answerParagraphs", () => {
         { segments: text("one"), passageIndexes: [2, 0] },
         { segments: text("two"), passageIndexes: [0, 1] },
       ],
+      [],
       passages,
     );
     expect(view.map((p) => p.sources.map((s) => [s.number, s.passage.id]))).toEqual([

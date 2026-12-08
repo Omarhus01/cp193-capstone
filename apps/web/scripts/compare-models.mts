@@ -131,7 +131,10 @@ type Prepared = {
 
 // 1. Translate and search each question once, or reuse an earlier run's searches.
 const prepared: Prepared[] = earlierRun
-  ? (JSON.parse(readFileSync(earlierRun, "utf8")) as { prepared: Prepared[] }).prepared
+  ? (JSON.parse(readFileSync(earlierRun, "utf8")) as { prepared: Prepared[] }).prepared.map(
+      // Runs saved before the approved passages existed don't have the field.
+      (p) => ({ ...p, reader: { ...p.reader, approvedPassages: p.reader.approvedPassages ?? [] } }),
+    )
   : [];
 if (earlierRun && prepared.map((p) => p.question.id).join() !== questions.map((q) => q.id).join()) {
   throw new Error("The earlier run used a different question set.");
@@ -152,6 +155,9 @@ for (const question of earlierRun ? [] : questions) {
     text: question.question,
     language: question.language,
     explanation: approvedExplanation(contentOf(span.surah), span, question.language),
+    // The comparison was run before the approved passages were given to the model; it keeps
+    // them out so a rerun compares like with like.
+    approvedPassages: [],
   };
   const entry: Prepared = {
     question,

@@ -49,8 +49,10 @@ export function createRetrievalProvider({
         return { kind: search.error, trace };
       }
       const passages = mergePassages(search.optimized, search.plain);
-      trace.passageCount = passages.length;
-      if (passages.length === 0) {
+      // The passages the approved explanation cites count too: with them, the model can answer
+      // even when the search found nothing.
+      trace.passageCount = question.approvedPassages.length + passages.length;
+      if (trace.passageCount === 0) {
         return { kind: "noPassages", trace };
       }
 
@@ -60,8 +62,8 @@ export function createRetrievalProvider({
 }
 
 /**
- * The answer step: the model writes from the retrieved passages only, and its reply is parsed into
- * a draft for the check step. The model comparison (scripts/compare-models.mts) calls it too, so
+ * The answer step: the model writes from the passages only (those the approved explanation cites,
+ * then the retrieved ones), and its reply is parsed into a draft for the check step. The model comparison (scripts/compare-models.mts) calls it too, so
  * every model is tried with the same prompt and parsing.
  */
 export async function answerFromPassages({
@@ -94,7 +96,13 @@ export async function answerFromPassages({
   if (parsed.kind !== "answer") {
     return { kind: parsed.kind, trace: traced };
   }
-  return { kind: "draft", paragraphs: parsed.paragraphs, passages, trace: traced };
+  return {
+    kind: "draft",
+    paragraphs: parsed.paragraphs,
+    approved: question.approvedPassages,
+    passages,
+    trace: traced,
+  };
 }
 
 /** Used when a key is missing: every question gets the "can't be reached" message. */

@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import en from "../messages/en.json";
 import ko from "../messages/ko.json";
+import { FIXTURE_PASSAGE_URL } from "./fixtures/content";
 import {
   assertLocalTestServer,
   createTestUser,
@@ -13,7 +14,8 @@ import {
 
 // The ask box on the surah page (ADR 0031), with Athars and OpenRouter replaced by
 // e2e/mock-ai-server.mjs: its answers are placeholders that quote the fixture verse 1:1 (made-up
-// letters) and cite the first two passages of a recorded search. The logged-in tests need the local
+// letters) and cite the first and the last passage the model was given: on the fixture section of
+// 1:1–2, a passage its approved explanation cites and one of a recorded search. The logged-in tests need the local
 // Supabase with the fixture content (e2e/global-setup.ts), which also empties the question log.
 // They share the site-wide limit on questions, so they run one at a time.
 test.describe.configure({ mode: "serial" });
@@ -68,11 +70,13 @@ test.describe("a logged-in reader", () => {
     const quote = answer.locator('[lang="ar"]');
     await expect(quote).toHaveText("ابت ثجح");
     await expect(quote).toHaveAttribute("dir", "rtl");
-    // A chip per cited passage, opening the book on Shamela.
+    // A chip per cited passage: first one the section's approved explanation cites, shown as on
+    // the surah page, then one from the search, opening the book on Shamela.
     const chips = answer.getByRole("link", { name: /^Source \d/ });
     await expect(chips).toHaveCount(2);
-    await expect(chips.first()).toHaveAttribute("href", /^https:\/\/shamela\.ws\/book\/\d+\/\d+$/);
-    await expect(chips.first()).toHaveAttribute("target", "_blank");
+    await expect(chips.first()).toHaveAttribute("href", FIXTURE_PASSAGE_URL);
+    await expect(chips.nth(1)).toHaveAttribute("href", /^https:\/\/shamela\.ws\/book\/\d+\/\d+$/);
+    await expect(chips.nth(1)).toHaveAttribute("target", "_blank");
 
     await expect(panel.getByRole("link", { name: "Athars" })).toHaveAttribute(
       "href",
