@@ -1,9 +1,9 @@
 import "server-only";
-import type { VerseRef, VerseText } from "@/lib/domain/content";
+import type { SurahContent, VerseRef, VerseText } from "@/lib/domain/content";
 import type { ProviderOutcome } from "@/lib/domain/qa";
 import { getRetrievalProvider, type RetrievalProvider } from "@/lib/ai";
 import { getActionUserId } from "@/lib/data/auth";
-import { getVerseTexts } from "@/lib/data/content";
+import { getSurahContent, getVerseTexts } from "@/lib/data/content";
 import {
   beginQuestion,
   finishQuestion,
@@ -13,6 +13,7 @@ import {
 } from "@/lib/data/question-log";
 import { createAnswerCache, cacheKey, normalizeQuestion, type AnswerCache } from "./cache";
 import { checkDraft } from "./check";
+import { approvedExplanation } from "./explanation";
 import { quotedVerseKeys } from "./quran-quote";
 import { answerParagraphs } from "./sources";
 import { parseSpan, spanKey, spanVerses } from "./span";
@@ -31,6 +32,8 @@ export type AskDependencies = {
   userId: () => Promise<string | null>;
   provider: () => RetrievalProvider;
   verseTexts: (refs: readonly VerseRef[]) => Promise<VerseText[]>;
+  /** The surah's published content, for the section's approved explanation. */
+  surahContent: (surah: number) => Promise<SurahContent | null>;
   begin: (start: QuestionStart) => Promise<StartResult>;
   finish: (id: number, end: QuestionEnd) => Promise<boolean>;
   cache: AnswerCache<CachedAnswer>;
@@ -82,12 +85,19 @@ export function createAsk(deps: AskDependencies) {
     }
 
     try {
-      const verses = await deps.verseTexts(spanVerses(span));
+      const [verses, content] = await Promise.all([
+        deps.verseTexts(spanVerses(span)),
+        // Without the explanation the answer is still made, as for a section that has none.
+        deps.surahContent(span.surah).catch(() => null),
+      ]);
       if (verses.length === 0) {
         await finish(unavailableEnd("noVerses"));
         return { kind: "invalid", problem: "badRequest" };
       }
-      const outcome = await deps.provider().answer({ span, verses, text: question, language });
+      const explanation = approvedExplanation(content, span, language);
+      const outcome = await deps
+        .provider()
+        .answer({ span, verses, text: question, language, explanation });
       const { result, end, cacheable } = await judge(outcome, verses, deps.verseTexts);
       await finish(end);
       if (cacheable && (result.kind === "answered" || result.kind === "declined")) {
@@ -209,6 +219,7 @@ export const askQuestion = createAsk({
   userId: getActionUserId,
   provider: getRetrievalProvider,
   verseTexts: getVerseTexts,
+  surahContent: getSurahContent,
   begin: beginQuestion,
   finish: finishQuestion,
   cache: answerCache,

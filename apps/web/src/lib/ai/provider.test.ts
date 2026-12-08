@@ -13,6 +13,7 @@ const question: ReaderQuestion = {
   verses: tanzilVerses(1).slice(5, 7),
   text: "What is the path asked for here?",
   language: "en",
+  explanation: [],
 };
 
 type Body = { optimize?: boolean; query?: string; messages?: { content: string }[] };
@@ -72,6 +73,19 @@ describe("the retrieval provider", () => {
     expect(outcome.passages.map((p) => p.category)).not.toContain("العقيدة");
     const prompt = (chatCalls[0].body as Body).messages![1].content;
     expect(prompt).toContain("[P1] ");
+    expect(prompt).not.toContain("Approved explanation");
+  });
+
+  it("gives the model the section's approved explanation", async () => {
+    const { provider, chatCalls } = providerWith({ replies: [answer] });
+    await provider.answer({
+      ...question,
+      explanation: [{ text: "[Placeholder point.]", english: null, verse: null }],
+    });
+    const [system, user] = (chatCalls[0].body as Body).messages!;
+    expect(user.content).toContain("Approved explanation of these verses");
+    expect(user.content).toContain("- [Placeholder point.]");
+    expect(system.content).toContain("must not contradict the approved explanation");
   });
 
   it("translates a Korean question before the search", async () => {

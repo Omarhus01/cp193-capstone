@@ -6,12 +6,20 @@ export type AnswerLanguage = "en" | "ko";
 /** Whole verses of one surah that a question is about: the reading section in view (1:1–7). */
 export type VerseSpan = { surah: number; from: number; to: number };
 
+/**
+ * A point of the section's published explanation, given to the model as approved background: the
+ * page language's text, with the English on Korean pages, and the verse of a related-verse point.
+ */
+export type ApprovedPoint = { text: string; english: string | null; verse: string | null };
+
 /** A question a reader typed about a span, with the Tanzil text of the span's verses. */
 export type ReaderQuestion = {
   span: VerseSpan;
   verses: VerseText[];
   text: string;
   language: AnswerLanguage;
+  /** The span's published explanation; empty when it has none. */
+  explanation: ApprovedPoint[];
 };
 
 /**

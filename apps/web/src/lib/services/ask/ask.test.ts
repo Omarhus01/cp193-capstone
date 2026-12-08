@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { VerseRef } from "@/lib/domain/content";
+import type { SurahContent, VerseRef } from "@/lib/domain/content";
 import type { ProviderOutcome, ReaderQuestion, RetrievedPassage } from "@/lib/domain/qa";
 import type { QuestionEnd, QuestionStart, StartResult } from "@/lib/data/question-log";
 
@@ -7,7 +7,7 @@ import type { QuestionEnd, QuestionStart, StartResult } from "@/lib/data/questio
 // own dependencies to createAsk instead.
 vi.mock("@/lib/ai", () => ({ getRetrievalProvider: vi.fn() }));
 vi.mock("@/lib/data/auth", () => ({ getActionUserId: vi.fn() }));
-vi.mock("@/lib/data/content", () => ({ getVerseTexts: vi.fn() }));
+vi.mock("@/lib/data/content", () => ({ getVerseTexts: vi.fn(), getSurahContent: vi.fn() }));
 vi.mock("@/lib/data/question-log", () => ({ beginQuestion: vi.fn(), finishQuestion: vi.fn() }));
 
 const { createAsk } = await import("./ask");
@@ -45,6 +45,7 @@ function setup({
   outcomes = [draft("Placeholder paragraph.")],
   start = { status: "ok", id: 7 } as StartResult,
   userId = "user-1" as string | null,
+  surahContent = (async () => null) as (surah: number) => Promise<SurahContent | null>,
 } = {}) {
   const queue = [...outcomes];
   const asked: ReaderQuestion[] = [];
@@ -69,6 +70,7 @@ function setup({
         return textAr ? [{ surah, ayah, textAr }] : [];
       });
     },
+    surahContent,
     begin: async (s) => {
       begun.push(s);
       return start;
@@ -123,6 +125,54 @@ describe("asking a question", () => {
         },
       ],
     ]);
+  });
+
+  it("gives the provider the section's approved explanation, or none when it can't be loaded", async () => {
+    const section = (from: number, to: number) => ({
+      start: { surah: 1, ayah: from, word: null },
+      end: { surah: 1, ayah: to, word: null },
+    });
+    const content = {
+      readingSections: [
+        {
+          position: 1,
+          span: section(6, 7),
+          explanation: {
+            id: "e",
+            kind: "reading_section",
+            span: section(6, 7),
+            parts: {
+              wordMeanings: [],
+              background: [],
+              context: [{ text: { en: "[Placeholder point.]", ko: null }, citations: [] }],
+              relatedVerses: [],
+            },
+            contextLinks: [],
+            passageIds: [],
+          },
+        },
+      ],
+    } as unknown as SurahContent;
+    const requested: number[] = [];
+    const withContent = setup({
+      surahContent: async (surah) => {
+        requested.push(surah);
+        return content;
+      },
+    });
+    expect((await withContent.ask(input)).kind).toBe("answered");
+    expect(requested).toEqual([1]);
+    expect(withContent.asked[0].explanation).toEqual([
+      { text: "[Placeholder point.]", english: null, verse: null },
+    ]);
+
+    const failing = setup({
+      surahContent: async () => {
+        throw new Error("database down");
+      },
+    });
+    expect((await failing.ask(input)).kind).toBe("answered");
+    expect(failing.asked[0].explanation).toEqual([]);
   });
 
   it("answers a repeated question from the cache, without the provider, and logs it as cached", async () => {

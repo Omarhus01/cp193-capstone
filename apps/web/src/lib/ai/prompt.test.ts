@@ -16,7 +16,13 @@ const question: ReaderQuestion = {
   verses,
   text: "What is the path asked for here?",
   language: "en",
+  explanation: [],
 };
+
+const approved = [
+  { text: "[Placeholder meaning.]", english: null, verse: null },
+  { text: "[Placeholder related verse.]", english: null, verse: "4:69" },
+];
 
 function passage(id: string, textAr = "نص"): RetrievedPassage {
   return {
@@ -55,6 +61,16 @@ describe("the answer rules", () => {
     expect(rules).toContain("Do not mention that anything was left out");
     expect(rules).toContain('"answerable": false');
     expect(rules).toContain("﴿the Arabic words of the verse﴾ (1:6)");
+    expect(rules).toContain("do not repeat the same point in more than one paragraph");
+  });
+
+  it("add the explanation rules only when there is an approved explanation", () => {
+    expect(answerRules("en")).not.toContain("approved explanation");
+    expect(answerRules("en", true)).toContain(
+      "9. The answer must not contradict the approved explanation.",
+    );
+    expect(answerRules("en", true)).toContain("10. The approved explanation is background");
+    expect(answerRules("en", true)).toContain("Every statement still needs the labels");
   });
 });
 
@@ -77,6 +93,42 @@ describe("buildAnswerMessages", () => {
     );
     expect(user.content).toContain("[P2] ");
     expect(user.content).not.toContain("[P3]");
+  });
+
+  it("leaves out the explanation block and its rules when the section has none", () => {
+    const [system, user] = buildAnswerMessages(question, [passage("a")], question.text);
+    expect(system.content).toBe(answerRules("en", false));
+    expect(system.content).not.toContain("9.");
+    expect(user.content).not.toContain("Approved explanation");
+    expect(user.content).toContain(`Reader's question: ${question.text}\n\nPassages:`);
+  });
+
+  it("puts the approved explanation after the question and before the passages", () => {
+    const [system, user] = buildAnswerMessages(
+      { ...question, explanation: approved },
+      [passage("a")],
+      question.text,
+    );
+    expect(system.content).toBe(answerRules("en", true));
+    const text = user.content;
+    const block = text.indexOf("Approved explanation of these verses");
+    expect(block).toBeGreaterThan(text.indexOf("Reader's question:"));
+    expect(block).toBeLessThan(text.indexOf("Passages:"));
+    expect(text).toContain(
+      "- [Placeholder meaning.]\n- Related verse 4:69: [Placeholder related verse.]\n\nPassages:",
+    );
+    expect(text).not.toContain("In English:");
+  });
+
+  it("follows each Korean point with its English", () => {
+    const korean: ReaderQuestion = {
+      ...question,
+      text: "질문",
+      language: "ko",
+      explanation: [{ text: "[자리표시 의미]", english: "[Placeholder meaning.]", verse: null }],
+    };
+    const [, user] = buildAnswerMessages(korean, [passage("a")], "The question");
+    expect(user.content).toContain("- [자리표시 의미]\n  In English: [Placeholder meaning.]");
   });
 
   it("adds the English used for the search when the question was translated", () => {

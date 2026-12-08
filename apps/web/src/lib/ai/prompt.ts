@@ -1,5 +1,5 @@
 import "server-only";
-import type { ReaderQuestion, RetrievedPassage, VerseSpan } from "@/lib/domain/qa";
+import type { ApprovedPoint, ReaderQuestion, RetrievedPassage, VerseSpan } from "@/lib/domain/qa";
 import type { ChatMessage } from "./openrouter";
 
 /** How much of each passage the model reads. Some passages run to 18,000 characters. */
@@ -42,8 +42,9 @@ const LANGUAGE_NAME = { en: "English", ko: "Korean" } as const;
 /**
  * The rules the model writes by. They follow the project's content rules (CLAUDE.md, ADR 0008) and
  * the decline rule (ADR 0020); the check step enforces the ones that can be checked (ADR 0031).
+ * With the section's approved explanation, two more rules keep the answer consistent with it.
  */
-export function answerRules(language: ReaderQuestion["language"]): string {
+export function answerRules(language: ReaderQuestion["language"], hasExplanation = false): string {
   return [
     "You explain the Quran to learners who do not read Arabic.",
     "Answer the reader's question about the verses given, using only the passages given. Do not add anything from outside them.",
@@ -57,10 +58,20 @@ export function answerRules(language: ReaderQuestion["language"]): string {
     "5. After every mention of the Prophet Muhammad, write ﷺ.",
     "6. Leave out harsh or extreme lines from the passages. Do not mention that anything was left out.",
     "7. Quote the Quran only in Arabic, between ﴿ and ﴾, followed by the verse number in brackets, like this: ﴿the Arabic words of the verse﴾ (1:6), or (1:6-7) for a quote over two verses. Quote whole words, with nothing left out in the middle: no ellipsis. Copy the words from the verse text given when you quote these verses. Outside quote marks, write Arabic only as a single word, never a phrase.",
+    "8. Make each point once: do not repeat the same point in more than one paragraph.",
+    ...(hasExplanation
+      ? [
+          "9. The answer must not contradict the approved explanation.",
+          "10. The approved explanation is background, not a source: do not cite it. Every statement still needs the labels (P1, P2…) of the passages that support it, and only those.",
+        ]
+      : []),
   ].join("\n");
 }
 
-/** The messages for the answer: the rules, then the verses, the question and the passages. */
+/**
+ * The messages for the answer: the rules, then the verses, the question, the section's approved
+ * explanation when it has one, and the passages.
+ */
 export function buildAnswerMessages(
   question: ReaderQuestion,
   passages: readonly RetrievedPassage[],
@@ -77,12 +88,28 @@ export function buildAnswerMessages(
     "",
     `Reader's question: ${question.text}${translated}`,
     "",
+    ...explanationBlock(question.explanation),
     "Passages:",
     sources.join("\n\n"),
   ].join("\n");
   return [
-    { role: "system", content: answerRules(question.language) },
+    { role: "system", content: answerRules(question.language, question.explanation.length > 0) },
     { role: "user", content: user },
+  ];
+}
+
+/** The approved explanation's points, then a blank line; nothing when there is none. */
+function explanationBlock(points: readonly ApprovedPoint[]): string[] {
+  if (points.length === 0) {
+    return [];
+  }
+  return [
+    "Approved explanation of these verses (written and reviewed by the project; background, not a passage to cite):",
+    ...points.map(({ text, english, verse }) => {
+      const line = verse ? `- Related verse ${verse}: ${text}` : `- ${text}`;
+      return english ? `${line}\n  In English: ${english}` : line;
+    }),
+    "",
   ];
 }
 
