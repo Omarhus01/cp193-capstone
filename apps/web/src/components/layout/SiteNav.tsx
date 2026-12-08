@@ -5,7 +5,7 @@ export function SiteNav() {
   const t = useTranslations("header");
   return (
     <nav aria-label={t("navLabel")}>
-      <ul className="flex gap-5 text-sm text-ink-muted">
+      <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-muted">
         <li>
           <Link href="/" className="hover:text-brand">
             {t("home")}
