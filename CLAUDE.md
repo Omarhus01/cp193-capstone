@@ -35,7 +35,7 @@ The full proposal, with the market research, sprint plan, and user-testing plan,
 
 - **Web:** Next.js 16 (App Router, TypeScript strict), Tailwind CSS 4, next-intl with locale routes `/en` and `/ko` (default `en`)
 - **Backend:** Supabase for auth and Postgres, through `@supabase/ssr`. The schema lives in `supabase/migrations/`.
-- **AI (sprint 2):** a Python FastAPI service in `services/ai/` (created when #10 starts)
+- **AI (sprint 2):** server-only code inside the Next.js app (`src/lib/ai/` calls Athars and OpenRouter; `src/lib/services/ask/` holds the checks, limits, cache and log), one deploy on Vercel ([ADR 0030](docs/decisions/0030-ai-runs-inside-the-nextjs-app.md)). No separate Python service.
 - **Hosting:** Vercel (root directory `apps/web`, production from `main`, no previews). Setup and release order: [`docs/deploy.md`](docs/deploy.md), [ADR 0017](docs/decisions/0017-vercel-hosting-and-release-order.md)
 - **Tests:** Vitest for unit tests, Playwright for end-to-end tests
 - **CI:** GitHub Actions, a required check on `main`
@@ -54,19 +54,21 @@ apps/web/                 Next.js site (npm workspace)
   src/lib/services/       business logic: auth/ (paths, validation, accounts, requireUserId), surah, terminology,
                           qa (fixed questions per section), review (review steps and tracks), content/ (content file schema, loading, validation,
                           seed payload), reading/ (surah page view, reading preferences), passages/ (finds a verse's pages
-                          in tafsir books; pure, the scripts read the files)
-  src/lib/data/           all database access: auth, session, content (cached, published only), health; the only
+                          in tafsir books; pure, the scripts read the files), ask/ (a reader's own question: checks,
+                          source chips, limits, cache, log)
+  src/lib/data/           all database access: auth, session, content (cached, published only), health, question-log; the only
                           importers of lib/supabase
   src/lib/supabase/       server, proxy and public (cookie-less, for published content) client factories
   scripts/                content tooling run with tsx: import-tanzil, import-tanzil-metadata, write-content-schema,
                           seed-content, find-passages (test-export/ is a made-up export for its tests)
   src/lib/domain/         domain types shared by every layer
-  src/lib/ai/             RetrievalProvider interface and its mock
+  src/lib/ai/             server-only: RetrievalProvider and the real pipeline (config reads the two API keys, Athars search,
+                          OpenRouter chat, translation, prompt, answer parsing); fixtures/ holds recorded responses
   src/architecture.test.ts  checks the ESLint layer rules
-  src/app/[locale]/       pages: home, login, signup, surah/[n] (protected), auth server actions
+  src/app/[locale]/       pages: home, login, signup, surah/[n] (protected), auth and question server actions
   src/app/auth/confirm/   email confirmation route (outside the locale prefix)
   src/components/         layout/ (top bar, phone menu, footer, PageLayout with sidebar and aside slots),
-                          surah/ (surah page: sections, word popover, toggles, Q&A shell), auth/ (forms),
+                          surah/ (surah page: sections, word popover, toggles, Q&A panel and ask box), auth/ (forms),
                           text/ArabicText
   e2e/fixtures/           content seeded by the surah page e2e tests (placeholder text only)
 content/                  Quran text (Tanzil), explanations, word meanings, fixed Q&A, sources as JSON; see content/README.md
@@ -134,7 +136,7 @@ app/ (routes, pages, server actions) → components/ → lib/services/ → lib/d
 
 - **`lib/data`** holds all database access. It is the only code that imports `@/lib/supabase/*` or `@supabase/*`, and it returns plain results, not Supabase objects. `src/proxy.ts` is infrastructure and calls `lib/data/session` directly. The one exception outside `src` is `scripts/seed-content.mts`, which writes content with the service role key through the seed database functions, one surah per request ([ADR 0011](docs/decisions/0011-content-in-git-seeded-into-supabase.md), [ADR 0027](docs/decisions/0027-seed-one-surah-per-request.md)).
 - **`lib/services`** holds the business logic. Pages and components use it and never import `lib/data` or `lib/ai`. Components may import server actions from `app/`.
-- **`lib/ai`**: AI features go through interfaces here. `RetrievalProvider` answers typed questions with citations or declines. The mock declines everything for now, and the real provider (#10) plugs in later without page changes. Fixed questions are stored content, not AI answers (`lib/services/qa.ts`, [ADR 0018](docs/decisions/0018-fixed-qa-as-stored-content.md)).
+- **`lib/ai`**: server-only code that talks to the AI providers (every file starts with `import "server-only"`; it imports only `lib/domain`). `RetrievalProvider` turns a reader's question into a draft answer: translation of Korean questions, two Athars searches, the model's answer from those passages. It doesn't judge the draft: `lib/services/ask/` checks it (citations, Quran quotes against Tanzil, banned terms), applies the limits and cache, and logs the question ([ADR 0030](docs/decisions/0030-ai-runs-inside-the-nextjs-app.md), [ADR 0031](docs/decisions/0031-how-typed-questions-are-answered-and-checked.md)). Fixed questions are stored content, not AI answers (`lib/services/qa.ts`, [ADR 0018](docs/decisions/0018-fixed-qa-as-stored-content.md)).
 - **`lib/domain`**: domain types live here, in one place, and every layer may import them. It imports no other layer.
 - **Enforced:** `no-restricted-imports` blocks in `apps/web/eslint.config.mjs`, checked by `src/architecture.test.ts`. Use the `@/` alias for imports across layers.
 
@@ -154,8 +156,8 @@ app/ (routes, pages, server actions) → components/ → lib/services/ → lib/d
 - **Tanzil credit:** every page that shows Quran text must credit the Tanzil Project with a link to tanzil.net. The global `SiteFooter` does this; don't remove it.
 - **Layout:** pages with columns use `PageLayout` (`sidebar` and `aside` props). The right column shows on wide screens only, so a page puts its phone version inline.
 - **e2e with content:** the fixtures are seeded into a local Supabase once per run, before any page opens (`e2e/global-setup.ts`, `e2e/local-supabase.ts`, ADR 0028); tests that need content are skipped unless `E2E_LOCAL_SUPABASE=1` with a local URL. Never point them at the hosted project.
-- **Database:** every table has row level security enabled. Quran text, source records and the reading structure are public to read. Explanations, word meanings, briefs, transliterations, fixed questions, their citations and the passages they cite are readable only when published. `profiles` lets a user read and update their own row. The five `*_review` tables have no policies and no grants, so they deny everything to `anon` and `authenticated`. Content is written only by the seed functions (`seed_surah_text`, `seed_shared_content`, `seed_surah_content`, `seed_content_finish`), with the service role. Change the schema only through a new migration file. Never edit an applied migration. The database changes before the code (db push, seed, then merge), so a migration must keep working with the code already on `main`.
-- **Secrets:** the deployed site holds only public values: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and the optional `NEXT_PUBLIC_FEEDBACK_URL`. The service role key is never read by app code (`src/deploy.test.ts`) and never goes to Vercel or GitHub. The keep-alive workflow uses only the `SUPABASE_URL` and `SUPABASE_ANON_KEY` repository secrets.
+- **Database:** every table has row level security enabled. Quran text, source records and the reading structure are public to read. Explanations, word meanings, briefs, transliterations, fixed questions, their citations and the passages they cite are readable only when published. `profiles` lets a user read and update their own row. The five `*_review` tables and `question_log` (readers' own questions, for the Sprint 2 report) have no policies and no grants, so they deny everything to `anon` and `authenticated`; `question_log` is written only through `begin_question` and `finish_question`, which act on the caller's own rows. Content is written only by the seed functions (`seed_surah_text`, `seed_shared_content`, `seed_surah_content`, `seed_content_finish`), with the service role. Change the schema only through a new migration file. Never edit an applied migration. The database changes before the code (db push, seed, then merge), so a migration must keep working with the code already on `main`.
+- **Secrets:** the deployed site holds the public values `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and the optional `NEXT_PUBLIC_FEEDBACK_URL`, and two server-only keys, `ATHARS_SOURCES_API_KEY` and `OPENROUTER_API_KEY`. Only `src/lib/ai/config.ts` reads the keys; they never go into client code, logs, error messages or the repository (`src/deploy.test.ts`). The service role key is never read by app code (`src/deploy.test.ts`) and never goes to Vercel or GitHub. The keep-alive workflow uses only the `SUPABASE_URL` and `SUPABASE_ANON_KEY` repository secrets.
 - **Test data stays local:** helpers that write data (`e2e/local-supabase.ts`) refuse a non-local Supabase URL, and before signing up or logging in through the app they check the server's `/health` (`assertLocalTestServer`). Use them in any new script that writes test data; never sign up test accounts through a server you haven't checked.
 - **Code style:** keep components small and clearly named. Other people read this code. Put pure logic in `src/lib/services/`, with a colocated `*.test.ts`.
 

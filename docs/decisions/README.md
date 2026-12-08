@@ -35,6 +35,7 @@ Records are not rewritten when a decision changes. Add a new record and set the 
 | [0027](0027-seed-one-surah-per-request.md) | Seeding the content one surah per request | Accepted |
 | [0028](0028-e2e-fixtures-seeded-once-per-run.md) | End-to-end fixtures seeded once per run | Accepted |
 | [0029](0029-a-chosen-section-stays-current.md) | A chosen section stays current until the reader scrolls | Accepted |
+| [0030](0030-ai-runs-inside-the-nextjs-app.md) | The question-answering code runs inside the Next.js app | Accepted |
 
 ## Template
 
