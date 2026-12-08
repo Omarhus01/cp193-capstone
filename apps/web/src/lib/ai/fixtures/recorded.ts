@@ -38,3 +38,15 @@ export function recordedReply(content: string | null) {
   envelope.choices[0].message.content = content;
   return envelope;
 }
+
+/** The Tanzil text of a surah's verses, from content/ (the only Quran text the tests use). */
+export function tanzilVerses(surah: number): { surah: number; ayah: number; textAr: string }[] {
+  const file = new URL(
+    `../../../../../../content/surahs/${String(surah).padStart(3, "0")}/text.json`,
+    import.meta.url,
+  );
+  const { verses } = JSON.parse(readFileSync(file, "utf8")) as {
+    verses: { ayah: number; text: string }[];
+  };
+  return verses.map((v) => ({ surah, ayah: v.ayah, textAr: v.text }));
+}

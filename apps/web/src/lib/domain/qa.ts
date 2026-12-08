@@ -68,13 +68,3 @@ export type ProviderOutcome = { trace: ProviderTrace } & (
   /** The search or the model could not be reached, or failed. */
   | { kind: "unavailable" }
 );
-
-// The mock provider's types, removed with the mock once the real provider replaces it.
-/** A verse reference, "<surah>:<verse>" (e.g. "2:60"). */
-export type VerseKey = string;
-export type Question = { verseKey: VerseKey; text: string; fixedQuestionId?: string };
-export type Citation = { sourceId: string; title: string; locator: string };
-export type Answer = { text: string; citations: Citation[] };
-export type PreparedAnswer = { fixedQuestionId: string; answer: Answer };
-export type QaResult =
-  { kind: "answered"; answer: Answer } | { kind: "declined"; reason: "noSupportingSources" };
