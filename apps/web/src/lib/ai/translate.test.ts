@@ -65,7 +65,7 @@ describe("searchQueryFor", () => {
 describe("readQuestion (ADR 0033)", () => {
   const reply = (english: string, verses: string[] = []) =>
     recordedReply(JSON.stringify({ english, verses }));
-  const chatWith = (respond: () => Response) => {
+  const chatWith = (respond: () => unknown) => {
     const fake = fakeFetch(respond);
     return { chat: createChatClient({ apiKey: "k", url: URL_, fetch: fake.fetch }), calls: fake.calls };
   };
