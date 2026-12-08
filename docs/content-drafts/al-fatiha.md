@@ -23,7 +23,7 @@ These rules apply to every Korean text on the site.
 
 1. Write Korean from the meaning, not from the English sentence. Build each sentence the Korean way: topic first, details in the middle, verb at the end.
 2. Drop pronouns where Korean drops them. No repeated 그분/그분의, no "…이 그것입니다".
-3. No colon definitions in running text ("릴라흐: 그 모든…"). Write "**릴라흐**는 …라는 뜻입니다." Verse references in the related-verses lists keep the "27:30:" form.
+3. No colon definitions in running text ("릴라히: 그 모든…"). Write "**릴라히**는 …라는 뜻입니다." Verse references in the related-verses lists keep the "27:30:" form.
 4. No translated passives (…로 표현됩니다, …에 의해, …되어지다). Say who does what.
 5. Avoid English translationese: 필요로 하다, …으로부터, 가지다 for "have", 권리 for "right" when it means "deserves".
 6. 합니다체 throughout. Allah takes 께서 and honorific verbs: 알라께서는 …하십니다. The Prophet: 예언자 ﷺ께서는 …하셨습니다.
@@ -89,7 +89,7 @@ In a hadith qudsi, Allah divides it between Himself and His servant: the verses 
 **배경**
 
 - 무슬림은 먹거나 마시거나 짐승을 잡는 등 어떤 일을 시작하기 전에 바스말라를 말합니다. 예언자 ﷺ께서 한 소년에게 "알라의 이름을 말하고 오른손으로 먹어라"라고 가르치신 데서 비롯되었습니다.
-- 바스말라가 알파티하의 한 절인지에 대해서는 학자들의 의견이 나뉩니다. 흔히 쓰는 하프스 무스하프는 쿠파식 절 세기를 따라 바스말라를 1절로 셉니다. 말리크와 메디나 학자들은 절로 세지 않으며, 이븐 우사이민과 알꾸르뚜비도 이 견해를 따릅니다. 이들은 알라께서 알파티하를 "알함두 릴라"부터 나누시는 하디스를 근거로 듭니다. 다만 바스말라가 알나믈 수라 안에서 꾸란의 일부라는 데에는 모든 학자가 동의합니다.
+- 바스말라가 알파티하의 한 절인지에 대해서는 학자들의 의견이 나뉩니다. 흔히 쓰는 하프스 무스하프는 쿠파식 절 세기를 따라 바스말라를 1절로 셉니다. 말리크와 메디나 학자들은 절로 세지 않으며, 이븐 우사이민과 알꾸르뚜비도 이 견해를 따릅니다. 이들은 알라께서 알파티하를 "알함두 릴라히"부터 나누시는 하디스를 근거로 듭니다. 다만 바스말라가 알나믈 수라 안에서 꾸란의 일부라는 데에는 모든 학자가 동의합니다.
 
 **관련 구절**
 
@@ -133,12 +133,12 @@ In a hadith qudsi, Allah divides it between Himself and His servant: the verses 
 **의미**
 
 - **알함드**는 찬양받으시는 분을 사랑과 경외의 마음으로 완전하다고 기리는 것입니다. 사랑과 경외가 빠진 칭찬은 "마드흐"(칭송)에 불과합니다. 시인이 돈을 바라고 통치자를 추켜세우는 것이 그 예입니다. 앞에 붙은 "알"은 모든 종류의 찬양을 뜻합니다.
-- **릴라흐**는 그 모든 찬양이 알라께 속하고, 오직 알라만이 찬양받으실 자격이 있다는 뜻입니다.
+- **릴라히**는 그 모든 찬양이 알라께 속하고, 오직 알라만이 찬양받으실 자격이 있다는 뜻입니다.
 - **랍브**는 창조하고, 소유하고, 모든 일을 다스리는 세 가지를 모두 갖추신 분입니다. 알꾸르뚜비는 랍브를 "소유하신 분"으로 풀이합니다.
 - **알알라민**은 알라를 제외한 모든 존재를 가리킵니다. 하나하나가 자신을 창조하신 분을 알려 주는 표지(알람)이기 때문에 이렇게 부릅니다.
 - **3절**은 "모든 존재의 랍브" 바로 뒤에 나옵니다. 어떤 다스림인지 묻는다면, 붙잡아 벌하는 다스림이 아니라 자비로운 다스림이라고 답하는 셈입니다.
 - **4절**의 "야움 알딘"은 심판의 날입니다. 여기서 "딘"은 보상을 뜻하지만, 109:6처럼 다른 곳에서는 행위나 종교를 뜻하기도 합니다.
-- 4절은 "말리크"(Mālik, 소유하신 분)로도, "말릭"(Malik, 왕)으로도 읽으며, 두 낭송 모두 인정됩니다. 두 낭송을 함께 보면 알라의 다스림이 참된 다스림임을 알 수 있습니다. 실제로는 아무것도 다스리지 못하는 왕도 있고, 왕이 아니면서 무언가를 소유한 사람도 있지만, 알라께서는 소유하신 분이자 왕이십니다.
+- 4절은 "마알리크"(Mālik, 소유하신 분)로도, "말리크"(Malik, 왕)으로도 읽으며, 두 낭송 모두 인정됩니다. 두 낭송을 함께 보면 알라의 다스림이 참된 다스림임을 알 수 있습니다. 실제로는 아무것도 다스리지 못하는 왕도 있고, 왕이 아니면서 무언가를 소유한 사람도 있지만, 알라께서는 소유하신 분이자 왕이십니다.
 - 알라께서는 이 세상도 소유하시지만, 그 다스림은 심판의 날에 완전히 드러납니다. 그날 알라께서 "오늘 주권은 누구의 것인가?"라고 물으시고, "유일하시고 모든 것을 제압하시는 알라의 것이다"라고 답하십니다(40:16).
 
 **배경**
@@ -206,7 +206,7 @@ In a hadith qudsi, Allah divides it between Himself and His servant: the verses 
 
 *Ihdinaṣ-ṣirāṭal-mustaqīm (6) Ṣirāṭal-ladhīna anʿamta ʿalayhim ghayril-maghḍūbi ʿalayhim wa-laḍ-ḍāllīn (7)*
 
-한글 발음 (초안): 이흐디나스 시라땄 무스타낌 (6) 시라땄라지나 안암타 알라이힘 가이릴 마그두비 알라이힘 왈랏 달린 (7)
+한글 발음 (초안): 이흐디나스 시라딸 무스타낌 (6) 시라딸라지나 안암타 알라이힘 가이릴 마그두비 알라이힘 왈랏 달린 (7)
 
 ### English
 
