@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  findArabicRuns,
   findQuotes,
-  hasUncheckedArabic,
+  hasStrayQuoteMark,
   matchQuote,
+  matchUnmarked,
   quotedVerseKeys,
   skeleton,
   type QuranQuote,
@@ -93,19 +95,39 @@ describe("matchQuote", () => {
   });
 });
 
-describe("hasUncheckedArabic", () => {
+describe("hasStrayQuoteMark", () => {
   const three = plainSpelling(verse6.slice(0, 3));
 
-  it("passes text with checked quotes, a single Arabic word, or ﷺ", () => {
-    expect(hasUncheckedArabic(`Text ﴿${three}﴾ (1:6) more.`)).toBe(false);
-    expect(hasUncheckedArabic(`The word ${plainSpelling(verse6.slice(1, 2))} means…`)).toBe(false);
-    expect(hasUncheckedArabic("The Prophet ﷺ said")).toBe(false);
+  it("passes paired quotes with their verse number", () => {
+    expect(hasStrayQuoteMark(`Text ﴿${three}﴾ (1:6) more.`)).toBe(false);
+    expect(hasStrayQuoteMark("The Prophet ﷺ said")).toBe(false);
   });
 
-  it("flags three Arabic words outside quote marks, or a stray quote mark", () => {
-    expect(hasUncheckedArabic(`Text ${three} more.`)).toBe(true);
-    expect(hasUncheckedArabic(`Text ﴿${three}﴾ more.`)).toBe(true);
-    expect(hasUncheckedArabic("Text ﴾ more.")).toBe(true);
+  it("flags a quote without its verse number, or a lone mark", () => {
+    expect(hasStrayQuoteMark(`Text ﴿${three}﴾ more.`)).toBe(true);
+    expect(hasStrayQuoteMark("Text ﴾ more.")).toBe(true);
+  });
+});
+
+describe("findArabicRuns and matchUnmarked", () => {
+  it("find two or more Arabic words in a row, but not one word or ﷺ", () => {
+    const two = plainSpelling(verse6.slice(1, 3));
+    const one = plainSpelling(verse6.slice(1, 2));
+    const runs = findArabicRuns(`The path (${two}) and the word ${one}; the Prophet ﷺ.`);
+    expect(runs.map((r) => r.text)).toEqual([two]);
+  });
+
+  it("match unmarked words of a verse, giving Tanzil's words and the verse", () => {
+    const two = plainSpelling(verse6.slice(1, 3));
+    expect(matchUnmarked(two, tanzil)).toEqual({
+      textAr: verse6.slice(1, 3).join(" "),
+      verses: { surah: 1, from: 6, to: 6 },
+    });
+  });
+
+  it("match nothing for words that aren't in the verses", () => {
+    const changed = plainSpelling(verse6.slice(1, 3)).replace(/ق/, "ك");
+    expect(matchUnmarked(changed, tanzil)).toBeNull();
   });
 });
 

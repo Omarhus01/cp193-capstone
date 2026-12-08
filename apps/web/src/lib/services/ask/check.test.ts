@@ -81,15 +81,36 @@ describe("checkDraft", () => {
     );
   });
 
-  it("declines a quote that doesn't match Tanzil, or Arabic outside quote marks", () => {
+  it("shows unmarked words of a verse in Tanzil's words, and leaves a single Arabic word", () => {
+    const two = verse6.slice(1, 3);
+    const one = plainSpelling(verse6.slice(1, 2));
+    expect(
+      check([{ text: `Placeholder (${plainSpelling(two)}), the word ${one}.`, cites: ["P1"] }]),
+    ).toEqual({
+      ok: true,
+      paragraphs: [
+        {
+          segments: [
+            { kind: "text", text: "Placeholder (" },
+            { kind: "quran", textAr: two.join(" "), ref: "1:6" },
+            { kind: "text", text: `), the word ${one}.` },
+          ],
+          passageIndexes: [0],
+        },
+      ],
+    });
+  });
+
+  it("declines a quote that doesn't match Tanzil, or unmarked Arabic that matches no verse", () => {
     const changed = plainSpelling(verse6).replace(/ق/, "ك");
     expect(check([{ text: `Placeholder ﴿${changed}﴾ (1:6).`, cites: ["P1"] }])).toEqual({
       ok: false,
       reason: "quranMismatch",
     });
-    expect(
-      check([{ text: `Placeholder ${plainSpelling(verse6)} unmarked.`, cites: ["P1"] }]),
-    ).toEqual({ ok: false, reason: "quranMismatch" });
+    expect(check([{ text: `Placeholder ${changed} unmarked.`, cites: ["P1"] }])).toEqual({
+      ok: false,
+      reason: "quranMismatch",
+    });
     expect(
       check([{ text: `Placeholder ﴿${plainSpelling(verse6)}﴾ (2:6).`, cites: ["P1"] }]),
     ).toEqual({ ok: false, reason: "quranMismatch" });

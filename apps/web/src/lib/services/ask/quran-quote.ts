@@ -26,9 +26,6 @@ export type MatchedQuote = { textAr: string; verses: VerseRange };
 
 const QUOTE = /﴿([^﴿﴾]*)﴾\s*[([]\s*(\d{1,3})\s*:\s*(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?\s*[)\]]/g;
 
-/** Arabic letters, without the marks: the test for "an Arabic word". */
-const ARABIC_LETTER = /[ء-يٱ-ۓ]/;
-
 /** The quotes in a paragraph, in order. */
 export function findQuotes(text: string): QuranQuote[] {
   return [...text.matchAll(QUOTE)].map((m) => {
@@ -56,23 +53,43 @@ export function quotedVerseKeys(texts: readonly string[]): string[] {
   return [...keys];
 }
 
+/** A ﴿ or ﴾ left once the well-formed quotes are taken out: a quote that skipped the check. */
+export function hasStrayQuoteMark(text: string): boolean {
+  return /[﴿﴾]/.test(text.replace(QUOTE, " "));
+}
+
+/** Words in Arabic script (letters, marks, Arabic punctuation and digits), two or more in a row. */
+const ARABIC_RUN =
+  /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+(?:\s+[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+)+/g;
+
+export type ArabicRun = { start: number; end: number; text: string };
+
 /**
- * What is left of a paragraph once its well-formed quotes are taken out is checked too: a stray
- * ﴿ or ﴾, or three Arabic words in a row, may be a Quran quote that skipped the check.
+ * Two or more Arabic words in a row in text outside quote marks. They may be a Quran quote the
+ * model didn't mark, so each must match a verse's Tanzil text (matchUnmarked). A single Arabic
+ * word, a term, is left as it is.
  */
-export function hasUncheckedArabic(text: string): boolean {
-  const rest = text.replace(QUOTE, " ");
-  if (/[﴿﴾]/.test(rest)) {
-    return true;
-  }
-  let run = 0;
-  for (const token of rest.split(/\s+/)) {
-    run = ARABIC_LETTER.test(token) ? run + 1 : 0;
-    if (run >= 3) {
-      return true;
+export function findArabicRuns(text: string): ArabicRun[] {
+  return [...text.matchAll(ARABIC_RUN)].map((m) => ({
+    start: m.index,
+    end: m.index + m[0].length,
+    text: m[0],
+  }));
+}
+
+/** Unmarked Arabic as one of `tanzil`'s verses writes it, or null when it matches none. */
+export function matchUnmarked(text: string, tanzil: TanzilLookup): MatchedQuote | null {
+  for (const key of tanzil.keys()) {
+    const [surah, ayah] = key.split(":").map(Number);
+    const match = matchQuote(
+      { start: 0, end: 0, quoted: text, verses: { surah, from: ayah, to: ayah } },
+      tanzil,
+    );
+    if (match) {
+      return match;
     }
   }
-  return false;
+  return null;
 }
 
 /**

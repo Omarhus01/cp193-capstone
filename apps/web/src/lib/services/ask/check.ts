@@ -1,6 +1,14 @@
 import type { DraftParagraph } from "@/lib/domain/qa";
 import { findBannedTerms } from "@/lib/services/terminology";
-import { findQuotes, hasUncheckedArabic, matchQuote, type TanzilLookup } from "./quran-quote";
+import {
+  findArabicRuns,
+  findQuotes,
+  hasStrayQuoteMark,
+  matchQuote,
+  matchUnmarked,
+  type MatchedQuote,
+  type TanzilLookup,
+} from "./quran-quote";
 
 /** Why a draft was declined. Logged privately; the reader sees one polite message. */
 export type CheckFailure = "uncited" | "unknownCitation" | "bannedTerm" | "quranMismatch";
@@ -20,8 +28,9 @@ export type CheckResult =
  * - it has no paragraph, or a paragraph cites no passage (every claim needs a source);
  * - a paragraph cites a label that isn't one of the retrieved passages;
  * - findBannedTerms finds a banned term (ADR 0008);
- * - a Quran quote doesn't match the Tanzil text of the verse it names, or Arabic that may be a
- *   quote sits outside the quote marks.
+ * - a Quran quote doesn't match the Tanzil text of the verse it names, a quote mark is left
+ *   unpaired, or two or more Arabic words outside quote marks match no verse the answer is about
+ *   (they may be a quote the model didn't mark).
  */
 export function checkDraft(
   draft: { paragraphs: readonly DraftParagraph[]; passageCount: number },
@@ -59,31 +68,51 @@ function passageIndex(label: string, passageCount: number): number | null {
 
 /** The paragraph's segments with every quote in Tanzil's words, or null if one doesn't match. */
 function withTanzilQuotes(text: string, tanzil: TanzilLookup): AnswerSegment[] | null {
-  if (hasUncheckedArabic(text)) {
+  if (hasStrayQuoteMark(text)) {
     return null;
   }
   const segments: AnswerSegment[] = [];
   let at = 0;
   for (const quote of findQuotes(text)) {
     const match = matchQuote(quote, tanzil);
-    if (!match) {
+    if (!match || !pushText(segments, text.slice(at, quote.start), tanzil)) {
       return null;
     }
-    pushText(segments, text.slice(at, quote.start));
-    const { surah, from, to } = match.verses;
-    segments.push({
-      kind: "quran",
-      textAr: match.textAr,
-      ref: from === to ? `${surah}:${from}` : `${surah}:${from}–${to}`,
-    });
+    segments.push(quranSegment(match));
     at = quote.end;
   }
-  pushText(segments, text.slice(at));
-  return segments;
+  return pushText(segments, text.slice(at), tanzil) ? segments : null;
 }
 
-function pushText(segments: AnswerSegment[], text: string) {
+/**
+ * Adds a piece of the model's text. Unmarked Arabic of two or more words is shown in Tanzil's
+ * words when it matches one of the verses; when it matches none, the piece is refused (false).
+ */
+function pushText(segments: AnswerSegment[], text: string, tanzil: TanzilLookup): boolean {
+  let at = 0;
+  for (const run of findArabicRuns(text)) {
+    const match = matchUnmarked(run.text, tanzil);
+    if (!match) {
+      return false;
+    }
+    pushPlain(segments, text.slice(at, run.start));
+    segments.push(quranSegment(match));
+    at = run.end;
+  }
+  pushPlain(segments, text.slice(at));
+  return true;
+}
+
+function pushPlain(segments: AnswerSegment[], text: string) {
   if (text.trim() !== "") {
     segments.push({ kind: "text", text });
   }
+}
+
+function quranSegment({ textAr, verses: { surah, from, to } }: MatchedQuote): AnswerSegment {
+  return {
+    kind: "quran",
+    textAr,
+    ref: from === to ? `${surah}:${from}` : `${surah}:${from}–${to}`,
+  };
 }
