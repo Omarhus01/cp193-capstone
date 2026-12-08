@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import en from "../messages/en.json";
 import ko from "../messages/ko.json";
-import { FIXTURE_NARRATOR, FIXTURE_PASSAGE_URL } from "./fixtures/content";
+import { FIXTURE_NARRATOR, FIXTURE_PASSAGE_URL, LONG_SURAH_NAME } from "./fixtures/content";
 import { expectNoBrokenLinks } from "./links";
 import { E2E_FEEDBACK_URL } from "../playwright.config";
 import {
@@ -322,13 +322,15 @@ test.describe("the home page's list of surahs", () => {
     page,
   }) => {
     const links = (await fixtureSurahList(page, "en")).getByRole("link");
-    await expect(links).toHaveCount(3);
+    await expect(links).toHaveCount(4);
     await expect(links.nth(0)).toContainText("1. [Fixture surah 1]");
     await expect(links.nth(0)).toHaveAttribute("href", "/en/surah/1");
     await expect(links.nth(1)).toContainText("2. [Fixture surah 2]");
     await expect(links.nth(2)).toContainText("4. [Fixture surah 4] 4:34–35");
     await expect(links.nth(2)).toHaveAttribute("href", "/en/surah/4");
     await expect(links.nth(2).locator("[lang='ar']")).toHaveText("اختبار");
+    await expect(links.nth(3)).toContainText(`63. ${LONG_SURAH_NAME}`);
+    await expect(links.nth(3)).toHaveAttribute("href", "/en/surah/63");
   });
 
   test("names the surahs in Korean on Korean pages, else in English", async ({ page }) => {
@@ -369,16 +371,16 @@ test.describe("moving between surahs (issue 6)", () => {
       await expect(links.nth(1)).toHaveAttribute("href", "/en/surah/4");
     }
 
-    // The first surah has no previous one, and the last on the site no next one.
+    // The first surah has no previous one, and the last on the site (63) no next one.
     await page.goto("/en/surah/1");
     await expect(pager(page).getByRole("link")).toHaveCount(1);
     await pager(page)
       .getByRole("link", { name: new RegExp(`^${en.surah.pager.next}`) })
       .click();
     await expect(page).toHaveURL("/en/surah/2");
-    await page.goto("/en/surah/4");
+    await page.goto("/en/surah/63");
     await expect(pager(page).getByRole("link")).toHaveCount(1);
-    await expect(pager(page).getByRole("link")).toHaveAttribute("href", "/en/surah/2");
+    await expect(pager(page).getByRole("link")).toHaveAttribute("href", "/en/surah/4");
   });
 
   test("the header's switcher finds a surah by number or name and opens it", async ({ page }) => {
@@ -392,8 +394,8 @@ test.describe("moving between surahs (issue 6)", () => {
     await expect(search).toBeFocused();
     const panel = page.locator(`#${await button.getAttribute("aria-controls")}`);
     const results = panel.getByRole("link");
-    await expect(results).toHaveCount(3);
-    await expect(panel.getByText("3 surahs")).toBeVisible();
+    await expect(results).toHaveCount(4);
+    await expect(panel.getByText("4 surahs")).toBeVisible();
     // The page's own surah is marked.
     await expect(results.nth(0)).toHaveAttribute("aria-current", "page");
     await expect(results.nth(0)).toHaveText("1. [Fixture surah 1]اختبار");
@@ -405,7 +407,7 @@ test.describe("moving between surahs (issue 6)", () => {
     await expect(results).toHaveText(["2. [Fixture surah 2]اختبار"]);
     // The Arabic name, typed with a vowel mark the stored name doesn't have.
     await search.fill("اِختبار");
-    await expect(results).toHaveCount(3);
+    await expect(results).toHaveCount(4);
     await search.fill("zzz");
     await expect(results).toHaveCount(0);
     await expect(panel.getByText("No surah matches")).toBeVisible();
