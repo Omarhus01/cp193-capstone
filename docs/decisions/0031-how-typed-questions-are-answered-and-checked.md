@@ -29,11 +29,14 @@ Twelve live searches on 2026-12-07 showed:
 4. **Answer.** Qwen 3 32B on OpenRouter (reasoning off, structured output) gets:
    - the Tanzil text of the verses;
    - the question;
+   - when the section has a published explanation, that explanation as approved background: the points the page shows (Meaning, Background, Related verses), in the page language, with the English after each point on Korean pages;
    - the passages, labelled P1–P8 and cut to 2,000 characters each.
 
    It replies in JSON: whether the passages support an answer, and up to 4 paragraphs, each with the labels it relies on. Its rules:
    - answer only from the passages, in the page language;
    - cite a passage for every paragraph;
+   - make each point once, without repeating it across paragraphs;
+   - when it has the approved explanation: don't contradict it, and don't cite it (every statement still cites the passages, which are the reader's sources);
    - follow the terms rule ([decision record: terms follow the Arabic word](0008-terms-follow-the-arabic-word.md)): Allah, never "God" or 하나님;
    - write ﷺ after the Prophet;
    - quote the Quran only in Arabic, as ﴿…﴾ (s:v);
@@ -82,6 +85,7 @@ Twelve live searches on 2026-12-07 showed:
 - **Every answer is checkable.** Every answer the reader sees cites retrieved passages that open on Shamela. Its Quran quotes are Tanzil's text, and it has passed the terms rule.
 - **Declines are safe but sometimes avoidable.** The checks decline rather than show a doubtful answer, so some good answers are declined. The log keeps each decline's reason, so the rate can be measured and the prompt or checks adjusted.
 - **What the checks can't see:** wrong claims that cite a real passage, a translation of a verse in the model's own words, and the choice of what counts as "harsh or extreme". The sources and the "not reviewed" label are the reader's protection there. The Sprint 2 user tests and the model comparison in #10 look at answer quality.
+- **The approved explanation steers, but doesn't source.** An answer about a section with a published explanation is meant to agree with what the owner wrote and reviewed, while its chips still point only to book passages. Nothing checks the agreement automatically: in the first live run, a Korean answer still put the Prophet's ﷺ words in Allah's mouth. Sections without a published explanation are answered from the passages alone.
 - **Leaving out harsh lines means omitting without saying so.** Readers who open the sources may find lines the answer didn't mention. This record states the rule, so it is known to anyone reviewing the project.
 - **Cost of one question:** two Athars requests and one or two model requests. It takes 15–20 seconds, so the surah page allows a server action 60 seconds.
 - **The limits depend on the database.** If the log can't be written, the question isn't sent to the search.
