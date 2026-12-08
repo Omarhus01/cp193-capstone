@@ -158,11 +158,16 @@ test.describe("reading sections", () => {
     await expect(notImported.getByText(/^Source 2: /)).toHaveCount(1);
   });
 
-  test("keeps the Listen button disabled until audio arrives", async ({ page }) => {
+  test("gives every block a Listen button named for it, published or not", async ({ page }) => {
+    // Playing it is tested in e2e/recitation.spec.ts.
     await openLoggedIn(page, "/en/surah/1");
-    await expect(
-      section(page, "1:1–2").getByRole("button", { name: new RegExp(`^${en.surah.listen}`) }),
-    ).toBeDisabled();
+    for (const label of ["1:1–2", "1:3"]) {
+      const listen = section(page, label).getByRole("button", {
+        name: en.surah.listenTo.replace("{label}", label),
+      });
+      await expect(listen).toBeEnabled();
+      await expect(listen).toHaveText(en.surah.listen);
+    }
   });
 });
 
