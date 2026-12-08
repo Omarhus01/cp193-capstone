@@ -175,7 +175,7 @@ test.describe("a reader who asks too often", () => {
   test.beforeAll(async () => {
     test.skip(!localSupabaseEnabled, LOCAL_SUPABASE_SKIP_REASON);
     await assertLocalTestServer(test.info().project.use.baseURL);
-    user = await createTestUser();
+    user = await createTestUser({ testsLimits: true });
   });
 
   test.afterAll(async () => {

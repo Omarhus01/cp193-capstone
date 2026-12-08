@@ -34,7 +34,7 @@ async function openLoggedIn(page: Page, user: TestUser, path: string) {
 
 /** Asks in `scope`'s box (labelled `label`) and waits for the question's turn to show. */
 async function ask(scope: Locator, label: string, question: string, messages = en) {
-  await scope.getByLabel(label).fill(question);
+  await scope.getByRole("textbox", { name: label, exact: true }).fill(question);
   await scope.getByRole("button", { name: messages.qa.ask.submit, exact: true }).click();
   const turn = turnOf(scope, question, messages);
   await expect(turn).toBeVisible({ timeout: 20_000 });
