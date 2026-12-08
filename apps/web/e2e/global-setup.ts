@@ -2,6 +2,7 @@ import type { FullConfig } from "@playwright/test";
 import { fixtureBundle } from "./fixtures/content";
 import {
   assertLocalTestServer,
+  clearQuestionLog,
   localSupabaseEnabled,
   restoreContent,
   seedContent,
@@ -15,6 +16,8 @@ import {
  * already had pages open, the fixtures showed up late, and tests had to reload until they did.
  * Playwright starts the web server before this runs; its readiness check asks /health, which
  * reads no content, so nothing is cached before the fixtures are in.
+ *
+ * It also empties the question log, so the ask box's tests start under the site-wide limit.
  */
 export default async function globalSetup(config: FullConfig) {
   if (!localSupabaseEnabled) {
@@ -22,5 +25,6 @@ export default async function globalSetup(config: FullConfig) {
   }
   await assertLocalTestServer(config.projects[0].use.baseURL);
   await seedContent(fixtureBundle());
+  await clearQuestionLog();
   return () => restoreContent();
 }

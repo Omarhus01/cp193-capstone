@@ -70,6 +70,20 @@ export function restoreContent() {
   execSync("npx tsx scripts/seed-content.mts", { stdio: "ignore", env: process.env });
 }
 
+/**
+ * Empties the private question log, so runs close together don't reach the site-wide limit on
+ * questions (supabase/migrations/20261208120000_question_log.sql).
+ */
+export async function clearQuestionLog() {
+  const { error } = await serviceClient("clear the question log")
+    .from("question_log")
+    .delete()
+    .gte("id", 0);
+  if (error) {
+    throw new Error(`Couldn't clear the question log: ${error.message}`);
+  }
+}
+
 export type TestUser = { id: string; email: string; password: string };
 
 /** A confirmed account for the tests, created through the admin API. */

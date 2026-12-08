@@ -38,6 +38,17 @@ const localSupabaseRun = process.env.E2E_LOCAL_SUPABASE === "1";
 /** The feedback form address the e2e build uses, unless the shell sets another. */
 export const E2E_FEEDBACK_URL = "https://example.com/feedback";
 
+// The ask box's providers, Athars and OpenRouter, are replaced by e2e/mock-ai-server.mjs. Set in
+// the test server's environment, these override the real keys in .env.local, so no e2e run ever
+// calls the real services (src/lib/ai/config.ts accepts addresses on this machine only).
+const MOCK_AI_PORT = 3101;
+const mockAiEnv = {
+  ATHARS_API_URL: `http://127.0.0.1:${MOCK_AI_PORT}/athars`,
+  ATHARS_SOURCES_API_KEY: "e2e-placeholder-key",
+  OPENROUTER_API_URL: `http://127.0.0.1:${MOCK_AI_PORT}/openrouter`,
+  OPENROUTER_API_KEY: "e2e-placeholder-key",
+};
+
 export default defineConfig({
   testDir: "./e2e",
   globalSetup: "./e2e/global-setup.ts",
@@ -52,17 +63,26 @@ export default defineConfig({
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: deployedURL
     ? undefined
-    : {
-        command: `npm run build && npm run start -- --port ${PORT}`,
-        // /health reads no content, so the readiness check caches nothing before the fixtures.
-        url: `${baseURL}/health`,
-        timeout: 240_000,
-        reuseExistingServer: !process.env.CI && !localSupabaseRun,
-        env: {
-          ...placeholderSupabaseEnv,
-          // The surah page's feedback button links here (docs/deploy.md); a fixed address keeps the
-          // tests independent of the real form.
-          NEXT_PUBLIC_FEEDBACK_URL: process.env.NEXT_PUBLIC_FEEDBACK_URL ?? E2E_FEEDBACK_URL,
+    : [
+        {
+          command: `node e2e/mock-ai-server.mjs ${MOCK_AI_PORT}`,
+          url: `http://127.0.0.1:${MOCK_AI_PORT}/health`,
+          timeout: 20_000,
+          reuseExistingServer: !process.env.CI,
         },
-      },
+        {
+          command: `npm run build && npm run start -- --port ${PORT}`,
+          // /health reads no content, so the readiness check caches nothing before the fixtures.
+          url: `${baseURL}/health`,
+          timeout: 240_000,
+          reuseExistingServer: !process.env.CI && !localSupabaseRun,
+          env: {
+            ...placeholderSupabaseEnv,
+            ...mockAiEnv,
+            // The surah page's feedback button links here (docs/deploy.md); a fixed address keeps
+            // the tests independent of the real form.
+            NEXT_PUBLIC_FEEDBACK_URL: process.env.NEXT_PUBLIC_FEEDBACK_URL ?? E2E_FEEDBACK_URL,
+          },
+        },
+      ],
 });
