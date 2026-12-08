@@ -26,8 +26,9 @@ The full proposal, with the market research, sprint plan, and user-testing plan,
   - إله means god or deity, so "god" is correct (لا إله إلا الله = "there is no god but Allah").
   - رب means Lord (وهو رب العرش العظيم = "He is the Lord of the Mighty Throne").
   - 하나님 is banned everywhere. It is the Christian term and changes the meaning of the verse.
+  - Prophet is 예언자 in Korean, never 선지자 (the owner's decision).
   - The Korean terms for إله and رب come from the Islamic terms glossary once the owner's reviewers approve it (#8). Don't invent them.
-  - `findBannedTerms` (`src/lib/services/terminology.ts`) flags 하나님 and capitalized "God" used as a name. Lowercase "god" passes. A unit test runs it over the message files.
+  - `findBannedTerms` (`src/lib/services/terminology.ts`) flags 하나님, 선지자 and capitalized "God" used as a name. Lowercase "god" passes. A unit test runs it over the message files.
 - **Never write Quran verses, translations, explanations, or word meanings.** The project owner provides and validates all religious content in `content/`. Don't generate placeholder verses, explanations or meanings either. The Quran text comes only from Tanzil, through `npm run content:import-tanzil`, and is never edited by hand.
 - **Only published content reaches readers.** Explanations, word meanings, surah briefs and fixed questions go draft → en_approved → ko_drafted → ko_approved → published, one step at a time ([ADR 0011](docs/decisions/0011-content-in-git-seeded-into-supabase.md), `content/README.md`).
 

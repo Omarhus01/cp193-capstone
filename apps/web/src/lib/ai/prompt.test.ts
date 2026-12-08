@@ -62,14 +62,25 @@ describe("the answer rules", () => {
     expect(rules).toContain('"answerable": false');
     expect(rules).toContain("﴿the Arabic words of the verse﴾ (1:6)");
     expect(rules).toContain("do not repeat the same point in more than one paragraph");
+    expect(rules).toContain("In Korean, a prophet is 예언자, never 선지자.");
+    expect(rules).toContain("Always write his name or title before ﷺ");
+    expect(rules).toContain("never ﷺ on its own");
+  });
+
+  it("ask the model to say who said each thing, never putting a hadith or a scholar's words to Allah", () => {
+    const rules = answerRules("ko");
+    expect(rules).toContain("9. Say who said each thing.");
+    expect(rules).toContain("A verse of the Quran is Allah's words.");
+    expect(rules).toContain("name the narrator when the passage gives one");
+    expect(rules).toContain("Never attribute a hadith or a scholar's words to Allah.");
   });
 
   it("add the explanation rules only when there is an approved explanation", () => {
     expect(answerRules("en")).not.toContain("approved explanation");
     expect(answerRules("en", true)).toContain(
-      "9. The answer must not contradict the approved explanation.",
+      "10. The answer must not contradict the approved explanation.",
     );
-    expect(answerRules("en", true)).toContain("10. The approved explanation is background");
+    expect(answerRules("en", true)).toContain("11. The approved explanation is background");
     expect(answerRules("en", true)).toContain("Every statement still needs the labels");
   });
 });
@@ -98,7 +109,7 @@ describe("buildAnswerMessages", () => {
   it("leaves out the explanation block and its rules when the section has none", () => {
     const [system, user] = buildAnswerMessages(question, [passage("a")], question.text);
     expect(system.content).toBe(answerRules("en", false));
-    expect(system.content).not.toContain("9.");
+    expect(system.content).not.toContain("10.");
     expect(user.content).not.toContain("Approved explanation");
     expect(user.content).toContain(`Reader's question: ${question.text}\n\nPassages:`);
   });
