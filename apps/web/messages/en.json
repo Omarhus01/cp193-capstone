@@ -125,6 +125,8 @@
     "readingNow": "Reading now: {range}",
     "questionsLabel": "Questions about this section",
     "noQuestions": "No questions for this section yet.",
+    "showAll": "Show all {count} questions",
+    "unexplained": "The explanation of these verses is coming soon. You can still ask your own question about them above.",
     "askLabel": "Ask your own question",
     "askPlaceholder": "Ask about the verses you are reading",
     "declineNote": "If the sources don't support an answer, it says so instead of answering.",

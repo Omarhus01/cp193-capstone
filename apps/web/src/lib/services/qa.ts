@@ -60,6 +60,14 @@ export function questionsForSection(
   return bySection[position] ?? [];
 }
 
+/** How many of a section's questions show before the reader asks to see them all. */
+export const QUESTIONS_SHOWN = 3;
+
+/** The questions to list: the first few, or all of them once the reader asks for them. */
+export function shownQuestions<T>(questions: readonly T[], showAll: boolean): readonly T[] {
+  return showAll ? questions : questions.slice(0, QUESTIONS_SHOWN);
+}
+
 /** The passages the questions cite, each once. */
 export function questionPassageIds(questions: readonly FixedQuestion[]): string[] {
   return [...new Set(questions.flatMap((q) => q.citations.map((c) => c.passageId)))];

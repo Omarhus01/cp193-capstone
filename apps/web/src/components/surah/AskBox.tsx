@@ -18,56 +18,84 @@ import { SourceChips } from "./SourceLink";
 
 const INITIAL: AskState = { question: "", span: "", result: null };
 
-/**
- * The reader's own question about the verses in view (ADR 0031). The answer is generated from the
- * sources, not reviewed, so it is labelled and shown apart from the prepared answers (ADR 0018).
- */
-export function AskBox({ span, locale }: { span: string; locale: Locale }) {
-  const t = useTranslations("qa");
-  const inputId = useId();
+// The reader's own question about the verses in view (ADR 0031). The answer is generated from the
+// sources, not reviewed, so it is labelled and shown apart from the prepared answers (ADR 0018).
+// The form, the answer and the notes are separate parts, so the questions panel can keep the form
+// in view at its top while the answer scrolls with the questions below it (ADR 0032).
+
+/** The ask box's state, shared by its form and its answer. */
+export type Ask = {
+  state: AskState;
+  formAction: (formData: FormData) => void;
+  pending: boolean;
+  span: string;
+  locale: Locale;
+  /** Where a reader whose session ended comes back to after logging in. */
+  next: string;
+};
+
+/** The state of a question about `span` (a block's verses, "2:1-5"). */
+export function useAsk(span: string, locale: Locale): Ask {
   const [state, formAction, pending] = useActionState(ask, INITIAL);
-  // Where a reader whose session ended comes back to after logging in.
   const surah = parseSpan(span)?.surah;
   const next = surah ? surahPagePath(locale, surah) : `/${locale}`;
+  return { state, formAction, pending, span, locale, next };
+}
 
+/** The question box and its button, with the verses the question is about. */
+export function AskForm({ ask: { formAction, pending, span, locale, next } }: { ask: Ask }) {
+  const t = useTranslations("qa");
+  const inputId = useId();
   return (
-    <div className="mt-5">
-      <form action={formAction}>
-        <label htmlFor={inputId} className="mb-1 block text-xs font-semibold">
-          {t("askLabel")}
-        </label>
-        <textarea
-          id={inputId}
-          name="question"
-          required
-          rows={2}
-          minLength={QUESTION_MIN}
-          maxLength={QUESTION_MAX}
-          placeholder={t("askPlaceholder")}
-          className="w-full resize-y rounded-md border border-line bg-white px-3 py-2 text-sm"
-        />
-        <input type="hidden" name="span" value={span} />
-        <input type="hidden" name="locale" value={locale} />
-        <input type="hidden" name="next" value={next} />
-        <div className="mt-2 flex items-center justify-between gap-3">
-          <p className="text-xs text-ink-muted">{t("ask.about", { range: spanLabel(span) })}</p>
-          <button
-            type="submit"
-            disabled={pending || !span}
-            className="rounded-md bg-brand px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-60"
-          >
-            {pending ? t("ask.pending") : t("ask.submit")}
-          </button>
-        </div>
-      </form>
-
-      <div aria-live="polite">
-        {state.result && !pending ? (
-          <AskOutcome state={state} result={state.result} locale={locale} next={next} />
-        ) : null}
+    <form action={formAction}>
+      <label htmlFor={inputId} className="mb-1 block text-xs font-semibold">
+        {t("askLabel")}
+      </label>
+      <textarea
+        id={inputId}
+        name="question"
+        required
+        rows={2}
+        minLength={QUESTION_MIN}
+        maxLength={QUESTION_MAX}
+        placeholder={t("askPlaceholder")}
+        className="w-full resize-y rounded-md border border-line bg-white px-3 py-2 text-sm"
+      />
+      <input type="hidden" name="span" value={span} />
+      <input type="hidden" name="locale" value={locale} />
+      <input type="hidden" name="next" value={next} />
+      {/* Wraps with large text, rather than pushing the button past the panel's edge. */}
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <p className="text-xs text-ink-muted">{t("ask.about", { range: spanLabel(span) })}</p>
+        <button
+          type="submit"
+          disabled={pending || !span}
+          className="rounded-md bg-brand px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-60"
+        >
+          {pending ? t("ask.pending") : t("ask.submit")}
+        </button>
       </div>
+    </form>
+  );
+}
 
-      <p className="mt-3 text-xs text-ink-muted">{t("declineNote")}</p>
+/** The last question asked and what came of it, announced when it arrives. */
+export function AskAnswer({ ask: { state, pending, locale, next } }: { ask: Ask }) {
+  return (
+    <div aria-live="polite">
+      {state.result && !pending ? (
+        <AskOutcome state={state} result={state.result} locale={locale} next={next} />
+      ) : null}
+    </div>
+  );
+}
+
+/** What happens when the sources don't support an answer, the search's credit, and privacy. */
+export function AskNotes() {
+  const t = useTranslations("qa");
+  return (
+    <div>
+      <p className="text-xs text-ink-muted">{t("declineNote")}</p>
       <p className="mt-1 text-xs text-ink-muted">
         {t.rich("ask.credit", {
           link: (chunks) => (
