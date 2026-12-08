@@ -4,7 +4,7 @@ import { sourceNumbering, type SourceView } from "./reading/surah-view";
 // Fixed questions on the surah page (ADR 0018): the owner's questions and answers, stored and
 // reviewed like explanations, listed under the reading section they are about. Pure functions, so
 // the Q&A panel (a client component) can import them; reading/surah-page.ts loads the questions.
-// Questions a reader types go to the RetrievalProvider in lib/ai once it exists (#10).
+// Questions a reader types go to lib/services/ask, which uses the RetrievalProvider in lib/ai (ADR 0031).
 
 /** A question with its answer, and the sources behind the answer, numbered within the answer. */
 export type QuestionView = {

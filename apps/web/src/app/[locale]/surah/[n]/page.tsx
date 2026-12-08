@@ -13,6 +13,7 @@ import { SurahHeader } from "@/components/surah/SurahHeader";
 import { SurahPager } from "@/components/surah/SurahPager";
 import { SurahReader } from "@/components/surah/SurahReader";
 import type { Locale } from "@/i18n/locale";
+import { blockSpan } from "@/lib/services/ask/span";
 import { requireUserId } from "@/lib/services/auth/require-user";
 import { feedbackFormUrl } from "@/lib/services/feedback";
 import { questionsForSection } from "@/lib/services/qa";
@@ -23,6 +24,10 @@ import { loadSurahLinks } from "@/lib/services/surah-list";
 import { adjacentSurahs } from "@/lib/services/surah-search";
 
 type SurahPageProps = PageProps<"/[locale]/surah/[n]">;
+
+// A reader's own question (the ask box's server action) searches the books and waits for the
+// model, which can take 10–20 seconds (ADR 0030).
+export const maxDuration = 60;
 
 /** A surah's verses in reading sections, with their explanations. Logged-in users only. */
 export default function SurahPage({ params }: SurahPageProps) {
@@ -90,6 +95,9 @@ async function SurahContent({ params }: Pick<SurahPageProps, "params">) {
             <QaPanel
               variant="panel"
               sectionLabels={Object.fromEntries(sections.map((s) => [s.position, s.label]))}
+              sectionSpans={Object.fromEntries(
+                sections.map((s) => [s.position, blockSpan(s.verses)]),
+              )}
               questions={view.questions}
             />
             <FeedbackButton url={feedbackUrl} />

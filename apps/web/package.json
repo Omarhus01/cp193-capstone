@@ -16,7 +16,8 @@
     "content:import-tanzil": "tsx scripts/import-tanzil.mts",
     "content:import-tanzil-metadata": "tsx scripts/import-tanzil-metadata.mts",
     "content:seed": "tsx scripts/seed-content.mts",
-    "content:find-passages": "tsx scripts/find-passages.mts"
+    "content:find-passages": "tsx scripts/find-passages.mts",
+    "eval:compare-models": "tsx --conditions=react-server scripts/compare-models.mts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -24,7 +25,9 @@
     "next": "16.4.5",
     "next-intl": "^4.14.9",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1",
@@ -37,7 +40,6 @@
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5",
-    "vitest": "^5.0.5",
-    "zod": "^4.6.7"
+    "vitest": "^5.0.5"
   }
 }

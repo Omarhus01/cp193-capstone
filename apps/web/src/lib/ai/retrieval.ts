@@ -1,9 +1,10 @@
-import type { QaResult, Question } from "@/lib/domain/qa";
+import "server-only";
+import type { ProviderOutcome, ReaderQuestion } from "@/lib/domain/qa";
 
 /**
- * Answers questions from the sources, with citations, or declines. Sprint 1 uses the mock in
- * ./mock-retrieval.ts; the RAG service (services/ai/) plugs in here later without page changes.
+ * Turns a reader's question into a draft answer from the sources, or says why there is none.
+ * It doesn't judge the draft: lib/services/ask checks it before a reader sees anything (ADR 0031).
  */
 export interface RetrievalProvider {
-  answer(question: Question): Promise<QaResult>;
+  answer(question: ReaderQuestion): Promise<ProviderOutcome>;
 }

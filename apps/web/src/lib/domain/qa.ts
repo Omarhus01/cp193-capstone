@@ -1,28 +1,93 @@
-/** A verse reference, "<surah>:<verse>" (e.g. "2:60"). */
-export type VerseKey = string;
+import type { Passage, VerseText } from "./content";
+
+/** The language of the page a question is asked on; the answer is written in it. */
+export type AnswerLanguage = "en" | "ko";
+
+/** Whole verses of one surah that a question is about: the reading section in view (1:1–7). */
+export type VerseSpan = { surah: number; from: number; to: number };
 
 /**
- * A question about a verse. Fixed questions, written and validated by the content owner, have
- * an id; questions the user types do not.
+ * A point of the section's published explanation, given to the model as approved background: the
+ * page language's text, with the English on Korean pages, and the verse of a related-verse point.
  */
-export type Question = { verseKey: VerseKey; text: string; fixedQuestionId?: string };
+export type ApprovedPoint = { text: string; english: string | null; verse: string | null };
 
-/** Where a claim comes from: a source page inside the platform and the place in that source. */
-export type Citation = {
-  sourceId: string;
-  title: string;
-  /** Page, volume or hadith number, as the source numbers it. */
-  locator: string;
+/**
+ * A passage the section's published explanation cites, as the model reads it (ADR 0031): the
+ * source record the surah page shows, and its text for the model: the stored excerpt and summary,
+ * and the approved points that cite it.
+ */
+export type ApprovedPassage = { passage: Passage; text: string };
+
+/** A question a reader typed about a span, with the Tanzil text of the span's verses. */
+export type ReaderQuestion = {
+  span: VerseSpan;
+  verses: VerseText[];
+  text: string;
+  language: AnswerLanguage;
+  /** The span's published explanation; empty when it has none. */
+  explanation: ApprovedPoint[];
+  /** The passages that explanation cites, which the answer may cite too; empty when it has none. */
+  approvedPassages: ApprovedPassage[];
 };
 
-export type Answer = { text: string; citations: Citation[] };
+/**
+ * A passage the Athars search returned (ADR 0021), as the search describes it. The source chip is
+ * built from these fields, never from the model's text.
+ */
+export type RetrievedPassage = {
+  /** Athars' id for the passage. */
+  id: string;
+  /** Shamela's id for the book, when the search gives one. */
+  bookId: number | null;
+  bookName: string;
+  author: string;
+  /** Shamela's category of the book (التفسير, كتب السنة…). */
+  category: string;
+  /** The volume, or the book's title for a book in one volume, as Shamela writes it. */
+  partTitle: string | null;
+  /** Shamela's id for the page where the passage starts. */
+  startPageId: number | null;
+  /** The printed pages the passage covers, first and last. */
+  pages: [number, number] | null;
+  textAr: string;
+};
 
-/** An owner-validated answer to a fixed question. */
-export type PreparedAnswer = { fixedQuestionId: string; answer: Answer };
+/** A paragraph of a model's answer, with the labels (P1, P2…) of the passages it cites. */
+export type DraftParagraph = { text: string; cites: string[] };
+
+/** How the provider worked on a question, for the private log. */
+export type ProviderTrace = {
+  /** The model that wrote the answer, as OpenRouter reports it. */
+  model: string | null;
+  /** The English text sent to the search (the question itself when it was not in Korean). */
+  searchQuery: string | null;
+  /** How long the two searches took together, in milliseconds. */
+  searchMs: number | null;
+  /** How many passages the model was given. */
+  passageCount: number;
+};
 
 /**
- * The outcome of a question. The platform declines rather than answer without a source
- * (proposal, #ethicalconsiderations).
+ * What the provider made of a question. A draft is not yet an answer: lib/services/ask checks it
+ * before a reader sees anything (ADR 0031). The labels run over the approved passages first, then
+ * the search's: `approved[i]` is P{i+1}, and `passages[i]` is P{approved.length + i + 1}.
  */
-export type QaResult =
-  { kind: "answered"; answer: Answer } | { kind: "declined"; reason: "noSupportingSources" };
+export type ProviderOutcome = { trace: ProviderTrace } & (
+  | {
+      kind: "draft";
+      paragraphs: DraftParagraph[];
+      approved: ApprovedPassage[];
+      passages: RetrievedPassage[];
+    }
+  /** The model said the passages don't support an answer. */
+  | { kind: "cannotAnswer" }
+  /** The search found no passage in the kept categories. */
+  | { kind: "noPassages" }
+  /** The model's reply was not the JSON it was asked for. */
+  | { kind: "malformed" }
+  /** The search or the model refused because of its rate limit. */
+  | { kind: "busy" }
+  /** The search or the model could not be reached, or failed. */
+  | { kind: "unavailable" }
+);

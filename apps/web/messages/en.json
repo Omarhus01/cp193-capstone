@@ -126,8 +126,40 @@
     "questionsLabel": "Questions about this section",
     "noQuestions": "No questions for this section yet.",
     "askLabel": "Ask your own question",
-    "askPlaceholder": "Coming soon",
-    "declineNote": "If the sources don't support an answer, it says so instead of answering."
+    "askPlaceholder": "Ask about the verses you are reading",
+    "declineNote": "If the sources don't support an answer, it says so instead of answering.",
+    "ask": {
+      "submit": "Ask",
+      "pending": "Searching the sources…",
+      "about": "About {range}",
+      "answerLabel": "Your question and its answer",
+      "youAsked": "You asked about {range}:",
+      "generated": "Written by an AI model from the sources cited below. It is not reviewed like the explanations, so check the sources.",
+      "declined": "The sources we searched don't clearly answer this question, so we won't guess. Try asking it another way, or more directly about these verses.",
+      "limited": "Too many questions at once. Please try again shortly.",
+      "unavailable": "The sources can't be reached right now. Please try again later.",
+      "tooShort": "Please write a longer question.",
+      "tooLong": "Please keep your question under {max} characters.",
+      "notLoggedIn": "Please log in again to ask a question.",
+      "badRequest": "This question couldn't be sent. Please reload the page and try again.",
+      "credit": "Sources found with <link>Athars</link>, built by Ali.",
+      "privacy": "Questions are saved privately to improve answers.",
+      "report": {
+        "button": "Report a problem",
+        "label": "What is wrong with this answer?",
+        "placeholder": "For example: a wrong source, a mistake in the meaning, or a word that should not be used.",
+        "who": "Your note is saved with this answer for the project team. Other readers don't see it.",
+        "submit": "Send report",
+        "pending": "Sending…",
+        "cancel": "Cancel",
+        "saved": "Thank you. Your report was saved for the project team.",
+        "failed": "Your report couldn't be saved. Please try again later.",
+        "empty": "Please write what the problem is.",
+        "tooLong": "Please keep your note under {max} characters.",
+        "notLoggedIn": "Please log in again to send a report.",
+        "badRequest": "This report couldn't be sent. Please reload the page and try again."
+      }
+    }
   },
   "footer": {
     "quranText": "Arabic Quran text: <link>Tanzil Project (tanzil.net)</link>. Every explanation shows its sources."

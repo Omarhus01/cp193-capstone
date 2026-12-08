@@ -41,7 +41,7 @@ const cases: [file: string, source: string, allowed: boolean][] = [
   ["src/lib/ai/x.ts", 'import { getCurrentUserId } from "@/lib/data/auth";', false],
   ["src/lib/domain/x.ts", 'import { getCurrentUserId } from "@/lib/data/auth";', false],
   // Everyone may use the domain types.
-  ["src/components/Example.tsx", 'import type { Citation } from "@/lib/domain/qa";', true],
+  ["src/components/Example.tsx", 'import type { RetrievedPassage } from "@/lib/domain/qa";', true],
   ["src/lib/data/x.ts", 'import type { Credentials } from "@/lib/domain/auth";', true],
 ];
 

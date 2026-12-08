@@ -5,27 +5,34 @@ import { useId, useState } from "react";
 import type { Locale } from "@/i18n/locale";
 import type { Localized } from "@/lib/domain/content";
 import { questionsForSection, type QuestionsBySection, type QuestionView } from "@/lib/services/qa";
+import { AskBox } from "./AskBox";
 import { LocalizedText } from "./LocalizedText";
 import { SourceChips } from "./SourceLink";
 import { useReader } from "./SurahReader";
 
 type QaPanelProps =
   /** The right column on wide screens, following the section in view. */
-  | { variant: "panel"; sectionLabels: Record<number, string>; questions: QuestionsBySection }
+  | {
+      variant: "panel";
+      sectionLabels: Record<number, string>;
+      /** Each block's verses, "1:1-7", for questions the reader asks. */
+      sectionSpans: Record<number, string>;
+      questions: QuestionsBySection;
+    }
   /** Under a section, on phones. */
-  | { variant: "inline"; questions: QuestionView[] };
+  | { variant: "inline"; span: string; questions: QuestionView[] };
 
 /**
  * Questions and answers: the fixed questions of the section (ADR 0018), each opening its answer
- * with the sources behind it. Asking your own question is shown, disabled, as coming soon.
+ * with the sources behind it, then the reader's own question about the section's verses (ADR 0031).
  */
 export function QaPanel(props: QaPanelProps) {
   const t = useTranslations("qa");
   const { currentSection, locale } = useReader();
   const headingId = useId();
-  const inputId = useId();
   const panel = props.variant === "panel";
   const range = panel ? props.sectionLabels[currentSection] : undefined;
+  const span = panel ? (props.sectionSpans[currentSection] ?? "") : props.span;
   const questions = panel ? questionsForSection(props.questions, currentSection) : props.questions;
 
   return (
@@ -39,17 +46,7 @@ export function QaPanel(props: QaPanelProps) {
       {range ? <p className="mt-0.5 text-xs text-ink-muted">{t("readingNow", { range })}</p> : null}
       {/* A new section starts with every answer closed. */}
       <QuestionList key={panel ? currentSection : "inline"} questions={questions} locale={locale} />
-      <label htmlFor={inputId} className="mt-5 mb-1 block text-xs font-semibold">
-        {t("askLabel")}
-      </label>
-      <input
-        id={inputId}
-        type="text"
-        disabled
-        placeholder={t("askPlaceholder")}
-        className="w-full cursor-not-allowed rounded-md border border-line bg-page px-3 py-2 text-sm"
-      />
-      <p className="mt-2 text-xs text-ink-muted">{t("declineNote")}</p>
+      <AskBox span={span} locale={locale} />
     </section>
   );
 }

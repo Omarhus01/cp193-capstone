@@ -171,6 +171,10 @@ NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321 NEXT_PUBLIC_SUPABASE_ANON_KEY=..
   SUPABASE_SERVICE_ROLE_KEY=... E2E_LOCAL_SUPABASE=1 npm run test:e2e
 ```
 
+The ask box's tests (`e2e/ask-question.spec.ts`) need the same local run. They never call Athars or OpenRouter: Playwright also starts `e2e/mock-ai-server.mjs` on port 3101, and the test server's environment points the AI code at it with placeholder keys, overriding the real keys in `.env.local`. The run empties the private question log first, so runs close together don't reach the limit on questions.
+
+`SUPABASE_DB_TEST=1 npm test`, with the same local settings, also runs the database tests (`src/lib/data/*.db.test.ts`), including the question log and its limits.
+
 ### CI
 
 `.github/workflows/ci.yml` runs `format:check`, `lint`, `typecheck`, `npm test` and `npm run build` (with placeholder Supabase values) on every push and pull request. `main` is protected: changes arrive only through a pull request, and the CI job must pass first. See [How I work](#how-i-work) for the workflow.

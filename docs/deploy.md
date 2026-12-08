@@ -20,6 +20,15 @@ The hosted database must be up to date: every migration pushed (`npx supabase db
 
    Never add the secret key (`sb_secret_…`), the legacy `service_role` key, or `SUPABASE_SERVICE_ROLE_KEY` to Vercel: they bypass row level security, and the site doesn't need them. If either variable above is missing, the Vercel build stops with a message naming them, instead of deploying a site whose every page fails.
 
+   **For the "Ask your own question" box:** two server-only keys, also for **Production** ([ADR 0030](decisions/0030-ai-runs-inside-the-nextjs-app.md)). Unlike the variables above they are read when a question is asked, not built into the site, and they never reach the browser. Never give them the `NEXT_PUBLIC_` prefix.
+
+   | Name | Value |
+   |---|---|
+   | `ATHARS_SOURCES_API_KEY` | The Athars search key from Ali, the same value as in `.env.local`. |
+   | `OPENROUTER_API_KEY` | The OpenRouter key, the same value as in `.env.local`. |
+
+   Without them the box still shows, but every question gets the "sources can't be reached right now" message. Redeploy after adding or changing them.
+
    **Optional:** `NEXT_PUBLIC_FEEDBACK_URL`, the link to the user-testing feedback form, for example a Google Form. The surah page's feedback button opens it in a new tab. Without it, the button reads "Feedback form coming soon". Like the other two, it's built into the site, so redeploy after adding or changing it (**Deployments** → the latest → **Redeploy**).
 
 5. Click **Deploy**. When it finishes, note the production domain, `<project>.vercel.app`. Below, `<domain>` means that domain.

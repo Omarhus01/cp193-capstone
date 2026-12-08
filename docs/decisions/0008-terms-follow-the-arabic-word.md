@@ -34,3 +34,4 @@ The Korean terms for إله and رب come from the Islamic terms glossary once t
 - Translators and reviewers check which Arabic word a term translates, not only how it reads in English or Korean.
 - The check can't tell whether a lowercase "god" really translates إله. Reviewers catch that during Arabic review (#7).
 - A sentence that starts with "God" is flagged even when it means a deity. Rephrase it, for example "A god …".
+- Added 2026-12-07 (issue #81): "prophet" is 예언자 in Korean, never 선지자, by the owner's decision. `findBannedTerms` flags 선지자, so the check on generated answers declines it too.

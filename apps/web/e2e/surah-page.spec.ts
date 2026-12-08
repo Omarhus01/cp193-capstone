@@ -703,7 +703,7 @@ test.describe("on a phone", () => {
 
     await expect(page.getByRole("complementary")).toBeHidden();
     await expect(section(page, "1:1–2").getByRole("heading", { name: ko.qa.title })).toBeVisible();
-    await expect(section(page, "1:1–2").getByLabel(ko.qa.askLabel)).toBeDisabled();
+    await expect(section(page, "1:1–2").getByLabel(ko.qa.askLabel)).toBeEnabled();
     // A section without a published explanation has no questions yet.
     await expect(section(page, "1:3").getByRole("heading", { name: ko.qa.title })).toHaveCount(0);
     // Each section lists its own questions; tapping one opens its answer.
@@ -784,7 +784,7 @@ test("the questions panel follows the section in view", async ({ page }) => {
 
   await expect(panel.getByRole("heading", { name: en.qa.title })).toBeVisible();
   await expect(panel.getByText("Reading now: 1:1–2")).toBeVisible();
-  await expect(panel.getByLabel(en.qa.askLabel)).toBeDisabled();
+  await expect(panel.getByLabel(en.qa.askLabel)).toBeEnabled();
 
   await page
     .getByRole("navigation", { name: en.surah.readingSections })
@@ -873,5 +873,5 @@ test("the questions panel lists the section's questions and opens each answer wi
   await nav.getByRole("link", { name: /^1:4–5/ }).click();
   await expect(panel.getByText("Reading now: 1:4–5")).toBeVisible();
   await expect(questions.getByRole("button")).toHaveText(["[question 3 en]"]);
-  await expect(panel.getByLabel(en.qa.askLabel)).toBeDisabled();
+  await expect(panel.getByLabel(en.qa.askLabel)).toBeEnabled();
 });

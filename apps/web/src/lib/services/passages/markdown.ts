@@ -1,4 +1,5 @@
 // The finder's result as one markdown file. Everything in Arabic is the books' own text.
+import { shamelaUrl } from "../shamela";
 import { westernDigits } from "./arabic";
 import { pageHead, pageText, volumeOf } from "./page-text";
 import type { BookResult, ExportPage, FoundBy, VerseRef } from "./types";
@@ -13,10 +14,6 @@ const FOUND_BY: Record<FoundBy, string> = {
   "quoted-heading": "**check:** heading that quotes the verse",
   "page-search": "**check:** verse number in the pages, not the table of contents",
 };
-
-export function shamelaUrl(bookId: number, pageId: number): string {
-  return `https://shamela.ws/book/${bookId}/${pageId}`;
-}
 
 const anchor = ({ book }: BookResult) => `book-${book.id}`;
 
