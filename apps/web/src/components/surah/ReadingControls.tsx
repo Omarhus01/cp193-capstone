@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import type { ReadingPreferences } from "@/lib/services/reading/preferences";
+import type { SwitchPreference } from "@/lib/services/reading/preferences";
 import { useReader } from "./SurahReader";
 
 /** The reader's switches, and a hint about underlined words when the surah has word meanings. */
@@ -21,7 +21,7 @@ export function ReadingControls({ hasWordMeanings }: { hasWordMeanings: boolean 
   );
 }
 
-function Toggle({ preference, label }: { preference: keyof ReadingPreferences; label: string }) {
+function Toggle({ preference, label }: { preference: SwitchPreference; label: string }) {
   const { preferences, setPreference } = useReader();
   const on = preferences[preference];
   return (

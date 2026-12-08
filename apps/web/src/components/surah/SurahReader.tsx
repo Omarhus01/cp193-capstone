@@ -26,7 +26,7 @@ export type OpenWord = { key: string; pinned: boolean; focus: boolean };
 type Reader = {
   locale: Locale;
   preferences: ReadingPreferences;
-  setPreference: (key: keyof ReadingPreferences, value: boolean) => void;
+  setPreference: <K extends keyof ReadingPreferences>(key: K, value: ReadingPreferences[K]) => void;
   /** The position of the reading section the reader is at. */
   currentSection: number;
   /** The reader picked a section to jump to: it stays current until they scroll. */
@@ -71,10 +71,13 @@ export function SurahReader({
   const wrapper = useRef<HTMLDivElement>(null);
   const choice = useRef<Choice | null>(null);
 
-  const setPreference = useCallback((key: keyof ReadingPreferences, value: boolean) => {
-    setPreferences((current) => ({ ...current, [key]: value }));
-    document.cookie = preferenceCookie(key, value);
-  }, []);
+  const setPreference = useCallback(
+    <K extends keyof ReadingPreferences>(key: K, value: ReadingPreferences[K]) => {
+      setPreferences((current) => ({ ...current, [key]: value }));
+      document.cookie = preferenceCookie(key, value);
+    },
+    [],
+  );
 
   const chooseSection = useCallback((position: number) => {
     setCurrentSection(position);
