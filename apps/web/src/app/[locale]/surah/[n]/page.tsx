@@ -9,6 +9,7 @@ import { QaPanel } from "@/components/surah/QaPanel";
 import { ReadingControls } from "@/components/surah/ReadingControls";
 import { ReadingSectionCard } from "@/components/surah/ReadingSectionCard";
 import { ReadingSectionNav } from "@/components/surah/ReadingSectionNav";
+import { RecitationPlayer } from "@/components/surah/RecitationPlayer";
 import { ReviewNote } from "@/components/surah/ReviewNote";
 import { SurahHeader } from "@/components/surah/SurahHeader";
 import { SurahPager } from "@/components/surah/SurahPager";
@@ -78,83 +79,85 @@ async function SurahContent({ params }: Pick<SurahPageProps, "params">) {
       initialPreferences={parsePreferences((name) => cookieStore.get(name)?.value)}
       firstSection={sections[0]?.position ?? 1}
     >
-      <ConversationProvider
-        initial={conversation}
-        locale={locale}
-        next={surahPagePath(locale, surahNumber)}
-      >
-        <ReviewNote />
-        <PageLayout
-          sidebar={
-            <ReadingSectionNav
-              sections={sections.map(
-                ({ position, kind, page, anchor, label, previewAr, published }) => ({
-                  position,
-                  kind,
-                  page,
-                  anchor,
-                  label,
-                  previewAr,
-                  published,
-                }),
-              )}
-            />
-          }
-          aside={
-            // Fits the window under the column's sticky top (top-6, and as much below), so the
-            // panel scrolls inside it and the feedback button stays in view (ADR 0032).
-            <div className="flex max-h-[calc(100dvh-3rem)] flex-col gap-4">
-              <QaPanel
-                variant="panel"
-                sections={Object.fromEntries(
-                  sections.map((s) => [
-                    s.position,
-                    {
-                      label: s.label,
-                      span: blockSpan(s.verses),
-                      explained: Boolean(s.explanation),
-                    },
-                  ]),
+      <RecitationPlayer>
+        <ConversationProvider
+          initial={conversation}
+          locale={locale}
+          next={surahPagePath(locale, surahNumber)}
+        >
+          <ReviewNote />
+          <PageLayout
+            sidebar={
+              <ReadingSectionNav
+                sections={sections.map(
+                  ({ position, kind, page, anchor, label, previewAr, published }) => ({
+                    position,
+                    kind,
+                    page,
+                    anchor,
+                    label,
+                    previewAr,
+                    published,
+                  }),
                 )}
-                questions={view.questions}
               />
-              <div className="shrink-0">
+            }
+            aside={
+              // Fits the window under the column's sticky top (top-6, and as much below), so the
+              // panel scrolls inside it and the feedback button stays in view (ADR 0032).
+              <div className="flex max-h-[calc(100dvh-3rem)] flex-col gap-4">
+                <QaPanel
+                  variant="panel"
+                  sections={Object.fromEntries(
+                    sections.map((s) => [
+                      s.position,
+                      {
+                        label: s.label,
+                        span: blockSpan(s.verses),
+                        explained: Boolean(s.explanation),
+                      },
+                    ]),
+                  )}
+                  questions={view.questions}
+                />
+                <div className="shrink-0">
+                  <FeedbackButton url={feedbackUrl} />
+                </div>
+              </div>
+            }
+          >
+            <div className="flex flex-col gap-6">
+              <SurahHeader
+                surah={view.surah}
+                shownVerseCount={view.shownVerseCount}
+                brief={view.brief}
+                locale={locale}
+                surahs={surahs}
+                neighbours={neighbours}
+              />
+              <ReadingControls hasWordMeanings={Object.keys(view.words).length > 0} />
+              {sections.map((section) => (
+                <ReadingSectionCard
+                  key={section.position}
+                  section={section}
+                  questions={questionsForSection(view.questions, section.position)}
+                  locale={locale}
+                />
+              ))}
+              {/* A reader who has finished the surah can go on to the next one. */}
+              <SurahPager
+                previous={neighbours.previous}
+                next={neighbours.next}
+                label={t("pager.labelEnd")}
+              />
+              {/* On phones the right column is hidden, so the feedback form comes at the end. */}
+              <div className="lg:hidden">
                 <FeedbackButton url={feedbackUrl} />
               </div>
             </div>
-          }
-        >
-          <div className="flex flex-col gap-6">
-            <SurahHeader
-              surah={view.surah}
-              shownVerseCount={view.shownVerseCount}
-              brief={view.brief}
-              locale={locale}
-              surahs={surahs}
-              neighbours={neighbours}
-            />
-            <ReadingControls hasWordMeanings={Object.keys(view.words).length > 0} />
-            {sections.map((section) => (
-              <ReadingSectionCard
-                key={section.position}
-                section={section}
-                questions={questionsForSection(view.questions, section.position)}
-                locale={locale}
-              />
-            ))}
-            {/* A reader who has finished the surah can go on to the next one. */}
-            <SurahPager
-              previous={neighbours.previous}
-              next={neighbours.next}
-              label={t("pager.labelEnd")}
-            />
-            {/* On phones the right column is hidden, so the feedback form comes at the end. */}
-            <div className="lg:hidden">
-              <FeedbackButton url={feedbackUrl} />
-            </div>
-          </div>
-        </PageLayout>
-      </ConversationProvider>
+          </PageLayout>
+        </ConversationProvider>
+      </RecitationPlayer>
     </SurahReader>
   );
 }

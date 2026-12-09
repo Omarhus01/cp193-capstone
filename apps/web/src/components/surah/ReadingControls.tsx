@@ -1,27 +1,35 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import type { ReadingPreferences } from "@/lib/services/reading/preferences";
+import type { SwitchPreference } from "@/lib/services/reading/preferences";
+import { RecitationCredit, ReciterPicker } from "./ReciterPicker";
 import { useReader } from "./SurahReader";
 
-/** The reader's switches, and a hint about underlined words when the surah has word meanings. */
+/**
+ * The reader's switches and reciter, the recitation's credit, and a hint about underlined words when
+ * the surah has word meanings.
+ */
 export function ReadingControls({ hasWordMeanings }: { hasWordMeanings: boolean }) {
   const t = useTranslations("surah");
   const { locale } = useReader();
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      {/* English pages already show the English. */}
-      {locale === "ko" ? <Toggle preference="showEnglish" label={t("showEnglish")} /> : null}
-      <Toggle preference="showPronunciation" label={t("showPronunciation")} />
-      {hasWordMeanings ? (
-        <p className="text-sm text-ink-muted lg:ml-auto">{t("wordHint")}</p>
-      ) : null}
+    <div className="flex flex-col gap-2">
+      <div className="flex flex-wrap items-center gap-3">
+        {/* English pages already show the English. */}
+        {locale === "ko" ? <Toggle preference="showEnglish" label={t("showEnglish")} /> : null}
+        <Toggle preference="showPronunciation" label={t("showPronunciation")} />
+        <ReciterPicker />
+        {hasWordMeanings ? (
+          <p className="text-sm text-ink-muted lg:ml-auto">{t("wordHint")}</p>
+        ) : null}
+      </div>
+      <RecitationCredit />
     </div>
   );
 }
 
-function Toggle({ preference, label }: { preference: keyof ReadingPreferences; label: string }) {
+function Toggle({ preference, label }: { preference: SwitchPreference; label: string }) {
   const { preferences, setPreference } = useReader();
   const on = preferences[preference];
   return (

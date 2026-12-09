@@ -39,6 +39,7 @@ Records are not rewritten when a decision changes. Add a new record and set the 
 | [0031](0031-how-typed-questions-are-answered-and-checked.md) | How readers' own questions are answered, checked, limited and logged | Accepted |
 | [0032](0032-side-columns-fit-the-screen.md) | The side columns fit the screen, and every block can be asked about | Accepted |
 | [0033](0033-one-chat-engine-two-targets-saved-per-reader.md) | One chat for readers' own questions: one engine, two places to ask, saved for each reader | Accepted |
+| [0034](0034-recitation-from-everyayah.md) | Recitation streamed from EveryAyah: four murattal reciters, Husary by default | Accepted |
 
 ## Template
 
