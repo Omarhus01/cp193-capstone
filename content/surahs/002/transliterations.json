@@ -1,0 +1,95 @@
+{
+  "$schema": "../../schema/transliterations.schema.json",
+  "transliterations": [
+    {
+      "verse": "2:1",
+      "language": "en",
+      "text": "Alif-Lām-Mīm",
+      "status": "published",
+      "review": [
+        {
+          "status": "en_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-12"
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "verse": "2:2",
+      "language": "en",
+      "text": "Dhālikal-kitābu lā rayba fīh, hudal-lil-muttaqīn",
+      "status": "published",
+      "review": [
+        {
+          "status": "en_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-12"
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "verse": "2:3",
+      "language": "en",
+      "text": "Alladhīna yuʾminūna bil-ghaybi wa-yuqīmūnaṣ-ṣalāta wa-mimmā razaqnāhum yunfiqūn",
+      "status": "published",
+      "review": [
+        {
+          "status": "en_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-12"
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "verse": "2:4",
+      "language": "en",
+      "text": "Wal-ladhīna yuʾminūna bimā unzila ilayka wa-mā unzila min qablika wa-bil-ākhirati hum yūqinūn",
+      "status": "published",
+      "review": [
+        {
+          "status": "en_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-12"
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "verse": "2:5",
+      "language": "en",
+      "text": "Ulāʾika ʿalā hudam-mir-rabbihim wa-ulāʾika humul-mufliḥūn",
+      "status": "published",
+      "review": [
+        {
+          "status": "en_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-12"
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-12"
+        }
+      ]
+    }
+  ]
+}
