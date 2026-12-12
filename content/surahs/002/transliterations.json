@@ -20,6 +20,24 @@
       ]
     },
     {
+      "verse": "2:1",
+      "language": "ko",
+      "text": "알리프 람 밈",
+      "status": "published",
+      "review": [
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-12"
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-12"
+        }
+      ]
+    },
+    {
       "verse": "2:2",
       "language": "en",
       "text": "Dhālikal-kitābu lā rayba fīh, hudal-lil-muttaqīn",
@@ -27,6 +45,24 @@
       "review": [
         {
           "status": "en_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-12"
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "verse": "2:2",
+      "language": "ko",
+      "text": "달리칼 키타부 라 라이바 피흐 후달 릴무따낀",
+      "status": "published",
+      "review": [
+        {
+          "status": "ko_approved",
           "reviewer": "Omar Ibrahim",
           "date": "2026-12-12"
         },
@@ -56,6 +92,24 @@
       ]
     },
     {
+      "verse": "2:3",
+      "language": "ko",
+      "text": "알라지나 유으미누나 빌가이비 와 유끼무낫 살라타 와 밈마 라자끄나훔 윤피꾼",
+      "status": "published",
+      "review": [
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-12"
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-12"
+        }
+      ]
+    },
+    {
       "verse": "2:4",
       "language": "en",
       "text": "Wal-ladhīna yuʾminūna bimā unzila ilayka wa-mā unzila min qablika wa-bil-ākhirati hum yūqinūn",
@@ -74,6 +128,24 @@
       ]
     },
     {
+      "verse": "2:4",
+      "language": "ko",
+      "text": "왈라지나 유으미누나 비마 운질라 일라이카 와 마 운질라 민 까블리카 와 빌아키라티 훔 유끼눈",
+      "status": "published",
+      "review": [
+        {
+          "status": "ko_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-12"
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-12"
+        }
+      ]
+    },
+    {
       "verse": "2:5",
       "language": "en",
       "text": "Ulāʾika ʿalā hudam-mir-rabbihim wa-ulāʾika humul-mufliḥūn",
@@ -81,6 +153,24 @@
       "review": [
         {
           "status": "en_approved",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-12"
+        },
+        {
+          "status": "published",
+          "reviewer": "Omar Ibrahim",
+          "date": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "verse": "2:5",
+      "language": "ko",
+      "text": "울라이카 알라 후담 미르 랍비힘 와 울라이카 후물 무플리훈",
+      "status": "published",
+      "review": [
+        {
+          "status": "ko_approved",
           "reviewer": "Omar Ibrahim",
           "date": "2026-12-12"
         },
